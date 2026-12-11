@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SUIKHAL-QUMI-ETTIHAD | ERP PRO</title>
+  <title>SUIKHAIL-QUMI-ITTIHAD | ERP PRO</title>
+  <!-- Custom SVG Favicon matching SQI Emblem -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='96' fill='%23ffffff' stroke='%232d3436' stroke-width='5'/%3E%3Ccircle cx='100' cy='100' r='76' fill='none' stroke='%232d3436' stroke-width='4'/%3E%3Ctext x='100' y='88' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%232d3436' letter-spacing='3'%3ESQI%3C/text%3E%3Cpath d='M55 110 L75 98 L102 114 L125 98 L145 110 L132 132 L100 144 L68 132 Z' fill='%230d9488'/%3E%3Cpath d='M72 106 L100 120 L128 106 L120 128 L100 136 L80 128 Z' fill='%232d3436'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
       background-color: #f1f5f9;
       color: #0f172a;
+    }
+
+    .urdu-text {
+      font-family: 'Noto Nastaliq Urdu', serif;
     }
 
     /* Custom Scrollbar */
@@ -74,28 +80,116 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+<body class="antialiased selection:bg-teal-100 selection:text-teal-950">
+
+  <!-- Reusable Hidden SVG Symbol for SQI Custom Emblem -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+    <symbol id="sqi-emblem" viewBox="0 0 240 240">
+      <!-- Outer white circular badge -->
+      <circle cx="120" cy="116" r="112" fill="#ffffff" />
+
+      <!-- Ring of Holding-Hands Silhouettes around outer perimeter -->
+      <g fill="#2d3436">
+        <!-- Top & Side Figures arranged radially -->
+        <g transform="translate(120,116)">
+          <!-- 20 figures around the upper/side circle -->
+          <g transform="rotate(-114) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(-102) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(-90) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(-78) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(-66) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(-54) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(-42) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(-30) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(-18) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(-6) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(6) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(18) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(30) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(42) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(54) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(66) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(78) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(90) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(102) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+          <g transform="rotate(114) translate(0,-97)"><circle cx="0" cy="-6" r="3.2"/><path d="M-4,-1 L4,-1 L6,7 L3,7 L2,2 L2,11 L-0.5,11 L-0.5,5 L-2,11 L-4.5,11 L-2,2 L-6,7 L-7,5 Z"/></g>
+        </g>
+      </g>
+
+      <!-- Main Inner Circle Border -->
+      <circle cx="120" cy="116" r="82" fill="#ffffff" stroke="#2d3436" stroke-width="5.5" />
+
+      <!-- Curved Urdu Motto Arc inside top of circle -->
+      <defs>
+        <path id="topUrduArc" d="M 52,116 A 68,68 0 1,1 188,116" />
+        <path id="bottomRibbonArc" d="M 46,192 Q 120,218 194,192" />
+      </defs>
+      <text font-size="11.5" font-weight="700" fill="#0d9488" letter-spacing="0.5">
+        <textPath href="#topUrduArc" startOffset="50%" text-anchor="middle">
+          وحدت ★ خدمت ★ معاونت ★ مصالحت
+        </textPath>
+      </text>
+
+      <!-- Bold Outline "SQI" Letters -->
+      <text x="120" y="102" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="34" letter-spacing="6" fill="#ffffff" stroke="#2d3436" stroke-width="2.2">
+        SQI
+      </text>
+
+      <!-- Handshake Illustration with Teal Cuffs & Charcoal Hands -->
+      <g transform="translate(56, 108)">
+        <!-- Left Teal Sleeve Cuff -->
+        <polygon points="0,16 17,4 28,36 10,48" fill="#0d9488" />
+        <!-- Right Teal Sleeve Cuff -->
+        <polygon points="128,16 111,4 100,36 118,48" fill="#0d9488" />
+
+        <!-- Right Hand Coming from Right -->
+        <path d="M106,12 L84,4 C77,2 70,5 64,10 L51,21 C47,24 49,30 55,29 L68,24 L95,43 C99,46 96,52 91,50 L87,47 C90,51 86,57 81,54 L76,51 C79,55 75,61 70,58 L64,54 L96,36 Z" fill="#374151" />
+
+        <!-- Left Hand & Clasped Fingers -->
+        <path d="M22,12 L46,4 C53,2 60,4 66,8 L61,13 L48,23 C43,27 46,34 53,33 L67,27 L91,44 C94,46 92,50 88,48 L72,38 L85,49 C88,51 85,55 81,53 L67,43 L78,53 C81,55 78,59 74,57 L62,48 L70,56 C72,58 69,62 65,60 L32,37 Z" fill="#2d3436" />
+
+        <!-- Four Clasped Knuckle Thumb Fingers on Bottom Left -->
+        <rect x="40" y="42" width="14" height="7" rx="3.5" transform="rotate(-38 40 42)" fill="#2d3436" />
+        <rect x="46" y="48" width="15" height="7" rx="3.5" transform="rotate(-38 46 48)" fill="#2d3436" />
+        <rect x="52" y="54" width="15" height="7" rx="3.5" transform="rotate(-38 52 54)" fill="#2d3436" />
+        <rect x="59" y="59" width="13" height="7" rx="3.5" transform="rotate(-38 59 59)" fill="#2d3436" />
+      </g>
+
+      <!-- Bottom Curved Ribbon Banner -->
+      <!-- Ribbon Tails -->
+      <path d="M36,184 L18,196 L30,204 L24,216 L48,205 Z" fill="#0d9488" stroke="#2d3436" stroke-width="2" />
+      <path d="M204,184 L222,196 L210,204 L216,216 L192,205 Z" fill="#0d9488" stroke="#2d3436" stroke-width="2" />
+      <!-- Main Curved Scroll -->
+      <path d="M38,180 Q120,210 202,180 L196,206 Q120,234 44,206 Z" fill="#ffffff" stroke="#2d3436" stroke-width="2.5" />
+      <!-- Ribbon Text -->
+      <text x="120" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#2d3436">
+        ★ سوئی خیل قومی اتحاد ★
+      </text>
+    </symbol>
+  </svg>
 
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- Mobile Top Header -->
-  <header id="mobileHeader" class="lg:hidden sticky top-0 z-30 bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow-md no-print">
-    <div class="flex items-center gap-3">
+  <header id="mobileHeader" class="lg:hidden sticky top-0 z-30 bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between shadow-md no-print">
+    <div class="flex items-center gap-2.5">
       <button onclick="toggleSidebar()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 focus:outline-none" aria-label="Open menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
       </button>
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-inner">SQ</div>
+        <div class="w-10 h-10 rounded-full bg-white p-0.5 shadow-md shrink-0 flex items-center justify-center overflow-hidden">
+          <svg class="w-full h-full"><use href="#sqi-emblem"/></svg>
+        </div>
         <div>
-          <h1 class="text-xs font-extrabold tracking-wide leading-tight">SUIKHAL-QUMI-ETTIHAD</h1>
-          <p class="text-[10px] text-emerald-400 font-medium">MANAGEMENT ERP PRO</p>
+          <h1 class="text-xs font-extrabold tracking-wide leading-tight">SUIKHAIL-QUMI-ITTIHAD</h1>
+          <p class="text-[10px] text-teal-400 font-semibold">MANAGEMENT ERP PRO</p>
         </div>
       </div>
     </div>
-    <button onclick="navigate('add-payment')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg shadow">
+    <button onclick="navigate('add-payment')" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold rounded-lg shadow">
       + Payment
     </button>
   </header>
@@ -106,15 +200,15 @@
   <!-- Sidebar Navigation -->
   <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-72 bg-slate-900 text-slate-300 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col justify-between border-r border-slate-800 no-print">
     <div class="overflow-y-auto flex-1">
-      <!-- Brand Header -->
-      <div class="p-5 border-b border-slate-800/80 flex items-center justify-between">
+      <!-- Brand Header with Custom SQI Emblem -->
+      <div class="p-4 border-b border-slate-800/80 flex items-center justify-between bg-slate-950/40">
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center font-extrabold text-lg shadow-lg shadow-emerald-950/50 shrink-0">
-            SQ
+          <div class="w-14 h-14 rounded-full bg-white p-0.5 shadow-lg shadow-black/40 shrink-0 flex items-center justify-center overflow-hidden ring-2 ring-teal-500/50">
+            <svg class="w-full h-full"><use href="#sqi-emblem"/></svg>
           </div>
           <div>
-            <div class="text-white font-extrabold text-xs tracking-wider leading-snug">SUIKHAL-QUMI-ETTIHAD</div>
-            <div class="text-[11px] font-semibold text-emerald-400 tracking-wide">MANAGEMENT ERP</div>
+            <div class="text-white font-extrabold text-xs tracking-wider leading-snug">SUIKHAIL-QUMI-ITTIHAD</div>
+            <div class="text-[11px] font-bold text-teal-400 tracking-wide">MANAGEMENT ERP</div>
             <div class="text-[10px] text-slate-400 mt-0.5">Professional Edition</div>
           </div>
         </div>
@@ -135,7 +229,11 @@
             </button>
             <button data-nav="members" onclick="navigate('members')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              <span>Members & Supporters</span>
+              <span>Members Directory</span>
+            </button>
+            <button data-nav="supporters" onclick="navigate('supporters')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              <span>Supporters</span>
             </button>
             <button data-nav="units" onclick="navigate('units')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
@@ -187,7 +285,7 @@
     <!-- Sidebar Footer Credit -->
     <div class="p-4 border-t border-slate-800/80 bg-slate-950/50 text-[11px] text-slate-400 leading-relaxed">
       <p class="font-semibold text-slate-300">Application Powered by Usman Qureshi</p>
-      <p class="text-emerald-400 font-medium">Phone: 03463997211</p>
+      <p class="text-teal-400 font-medium">Phone: 03463997211</p>
       <p class="text-slate-500 mt-1">© 2026 All Rights Reserved</p>
     </div>
   </aside>
@@ -202,20 +300,25 @@
       <section id="view-dashboard" class="view-section space-y-6">
         <!-- Top Bar -->
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Offline-First Local Storage ERP
-            </span>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Executive Dashboard</h1>
-            <p class="text-sm text-slate-500">Monthly Payment Collection, Supporter & Expense Overview</p>
+          <div class="flex items-center gap-3.5">
+            <div class="hidden sm:flex w-14 h-14 rounded-full bg-white border border-slate-200 p-0.5 shadow-xs shrink-0 items-center justify-center">
+              <svg class="w-full h-full"><use href="#sqi-emblem"/></svg>
+            </div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 mb-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span> SUIKHAIL-QUMI-ITTIHAD ERP PRO
+              </span>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Executive Dashboard</h1>
+              <p class="text-sm text-slate-500">Monthly Payment Collection, Supporter & Expense Overview</p>
+            </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
             <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
               <label for="dashMonth" class="text-xs font-semibold text-slate-500">Month:</label>
               <input type="month" id="dashMonth" onchange="renderDashboard()" class="bg-transparent text-sm font-bold text-slate-800 focus:outline-none">
             </div>
-            <button onclick="navigate('add-payment')" class="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
+            <button onclick="navigate('add-payment')" class="px-3.5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
               <span>+ Add Payment</span>
             </button>
             <button onclick="navigate('expenses')" class="px-3.5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
@@ -224,8 +327,8 @@
             <button onclick="openMemberModal()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
               <span>+ Add Member</span>
             </button>
-            <button onclick="openUnitModal()" class="px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
-              <span>+ Add Unit</span>
+            <button onclick="openSupporterModal()" class="px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
+              <span>+ Add Supporter</span>
             </button>
           </div>
         </div>
@@ -238,12 +341,12 @@
               <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Members</p>
               <h3 id="kpiTotalMembers" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</h3>
               <div class="flex flex-wrap items-center gap-2 mt-2">
-                <span id="kpiSupportersBadge" class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  0 Supporters (Yes)
-                </span>
-                <span id="kpiUnitsBadge" class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <button onclick="navigate('supporters')" id="kpiSupportersBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 transition">
+                  0 Supporters
+                </button>
+                <button onclick="navigate('units')" id="kpiUnitsBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
                   0 Units
-                </span>
+                </button>
               </div>
             </div>
             <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
@@ -267,10 +370,10 @@
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
             <div>
               <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Received Collection (Month)</p>
-              <h3 id="kpiReceived" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">PKR 0</h3>
+              <h3 id="kpiReceived" class="text-2xl sm:text-3xl font-extrabold text-teal-600 mt-1">PKR 0</h3>
               <p id="kpiAllTimeReceived" class="text-xs text-slate-500 mt-2">All-Time Received: PKR 0</p>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
           </div>
@@ -302,11 +405,11 @@
           <!-- Net Cash in Hand / Balance -->
           <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-5 shadow-md flex items-start justify-between">
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">Net Cash Balance (All-Time)</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-400">Net Cash Balance (All-Time)</p>
               <h3 id="kpiNetBalance" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">PKR 0</h3>
               <p id="kpiMonthNet" class="text-xs text-slate-300 mt-2">Selected Month Net: PKR 0</p>
             </div>
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <div class="w-11 h-11 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
             </div>
           </div>
@@ -320,15 +423,15 @@
                 <h3 class="text-base font-bold text-slate-900">Monthly Collection Progress</h3>
                 <p class="text-xs text-slate-500">Percentage of expected fees collected for selected month</p>
               </div>
-              <span id="dashProgressPercent" class="text-xl font-extrabold text-emerald-600">0%</span>
+              <span id="dashProgressPercent" class="text-xl font-extrabold text-teal-600">0%</span>
             </div>
             <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden p-0.5 border border-slate-200">
-              <div id="dashProgressBar" class="bg-gradient-to-r from-emerald-500 to-emerald-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+              <div id="dashProgressBar" class="bg-gradient-to-r from-teal-500 to-teal-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
             <div class="grid grid-cols-3 gap-3 mt-5 pt-4 border-t border-slate-100 text-center">
-              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
-                <span class="text-xs font-semibold text-emerald-700 block">Fully Paid</span>
-                <span id="statusPaidCount" class="text-xl font-extrabold text-emerald-900">0</span>
+              <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-100">
+                <span class="text-xs font-semibold text-teal-700 block">Fully Paid</span>
+                <span id="statusPaidCount" class="text-xl font-extrabold text-teal-900">0</span>
               </div>
               <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100">
                 <span class="text-xs font-semibold text-amber-700 block">Partial Paid</span>
@@ -346,7 +449,7 @@
             <div>
               <div class="flex items-center justify-between mb-3">
                 <h3 class="text-base font-bold text-slate-900">Expense Breakdown</h3>
-                <button onclick="navigate('expenses')" class="text-xs font-semibold text-emerald-600 hover:underline">Manage →</button>
+                <button onclick="navigate('expenses')" class="text-xs font-semibold text-teal-600 hover:underline">Manage →</button>
               </div>
               <div class="space-y-3">
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
@@ -378,7 +481,7 @@
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
             <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
               <h3 class="text-base font-bold text-slate-900">Recent Collections</h3>
-              <button onclick="navigate('ledger')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">View Ledger →</button>
+              <button onclick="navigate('ledger')" class="text-xs font-semibold text-teal-600 hover:text-teal-700">View Ledger →</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -419,48 +522,43 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- VIEW 2: MEMBERS DIRECTORY & SUPPORTER MANAGEMENT -->
+      <!-- VIEW 2: MEMBERS DIRECTORY (CLEAN - SUPPORTERS MOVED TO DEDICATED SECTION) -->
       <!-- ========================================================= -->
       <section id="view-members" class="view-section hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Members Directory & Supporters</h1>
-            <p class="text-sm text-slate-500">Manage member profiles, toggle Supporter (Yes/No) inline, or add Supporter details</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Members Directory</h1>
+            <p class="text-sm text-slate-500">Manage registered organization members, units, areas, and monthly fee plans</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="navigate('supporters')" class="px-4 py-2.5 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-sm font-semibold rounded-xl transition">
+              View Supporters List →
+            </button>
             <button onclick="openUnitModal()" class="px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-sm font-semibold rounded-xl transition">
               + Add Unit
             </button>
-            <button onclick="openMemberModal()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+            <button onclick="openMemberModal()" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
               + Add New Member
             </button>
           </div>
         </div>
 
         <!-- Filters -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">Search Name / Phone / Supporter</label>
-            <input type="text" id="memberSearch" oninput="renderMembers()" placeholder="Type name..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Search Name / Phone</label>
+            <input type="text" id="memberSearch" oninput="renderMembers()" placeholder="Type member name or phone..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1">Filter by Area</label>
-            <select id="memberAreaFilter" onchange="renderMembers()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="memberAreaFilter" onchange="renderMembers()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="">All Areas</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1">Filter by Unit</label>
-            <select id="memberUnitFilter" onchange="renderMembers()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="memberUnitFilter" onchange="renderMembers()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="">All Units</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">Supporter Status</label>
-            <select id="memberSupporterFilter" onchange="renderMembers()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
-              <option value="">All (Yes & No)</option>
-              <option value="Yes">Supporter: Yes</option>
-              <option value="No">Supporter: No</option>
             </select>
           </div>
         </div>
@@ -471,7 +569,7 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
-                  <th class="py-3.5 px-4">Member Name & Supporter Control</th>
+                  <th class="py-3.5 px-4">Member Name & Contact</th>
                   <th class="py-3.5 px-4">Unit & Area</th>
                   <th class="py-3.5 px-4">Monthly Fee</th>
                   <th class="py-3.5 px-4">Lifetime Paid</th>
@@ -486,7 +584,92 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- VIEW 3: UNITS & MEMBERS LIST (DEDICATED DIRECTORY) -->
+      <!-- VIEW 3: DEDICATED SUPPORTERS DIRECTORY & MEMBER-WISE LIST -->
+      <!-- ========================================================= -->
+      <section id="view-supporters" class="view-section hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Supporters Directory</h1>
+            <p class="text-sm text-slate-500">Separate Supporter management — view Member-wise Supporter lists and add/manage Supporters</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button onclick="window.print()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold rounded-xl transition">
+              Print Supporters List
+            </button>
+            <button onclick="openSupporterModal()" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+              + Add Supporter
+            </button>
+          </div>
+        </div>
+
+        <!-- Supporter KPI Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <p class="text-xs font-bold uppercase text-slate-400">Total Registered Supporters</p>
+            <h3 id="supKpiTotal" class="text-2xl font-extrabold text-teal-600 mt-1">0</h3>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <p class="text-xs font-bold uppercase text-slate-400">Members Having Supporters</p>
+            <h3 id="supKpiSupportedMembers" class="text-2xl font-extrabold text-slate-900 mt-1">0</h3>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+            <p class="text-xs font-bold uppercase text-slate-400">Members Without Supporters</p>
+            <h3 id="supKpiUnsupportedMembers" class="text-2xl font-extrabold text-slate-500 mt-1">0</h3>
+          </div>
+        </div>
+
+        <!-- Search, Filter & View Mode Toggle -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col lg:flex-row lg:items-end justify-between gap-4 no-print">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Search Member or Supporter</label>
+              <input type="text" id="supporterSearchInput" oninput="renderSupportersView()" placeholder="Search member name, supporter name, phone..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Member Supporter Filter</label>
+              <select id="supporterMemberFilterMode" onchange="renderSupportersView()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="all">All Members (Show Supporters if Available)</option>
+                <option value="with-supporters">Only Members With Supporters</option>
+                <option value="without-supporters">Members Without Supporters</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Sub-view Switcher -->
+          <div class="flex rounded-xl bg-slate-100 p-1 shrink-0">
+            <button type="button" id="btnSupViewMemberWise" onclick="switchSupporterSubView('member-wise')" class="px-3.5 py-2 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-xs">
+              Member-wise List
+            </button>
+            <button type="button" id="btnSupViewAllTable" onclick="switchSupporterSubView('all-table')" class="px-3.5 py-2 rounded-lg text-xs font-bold transition text-slate-600">
+              All Supporters Table
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-view A: Member-wise Supporters List (Shows each Member + their Supporters list if any) -->
+        <div id="supporterMemberWiseContainer" class="space-y-4"></div>
+
+        <!-- Sub-view B: Flat Table of All Supporters -->
+        <div id="supporterAllTableContainer" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                  <th class="py-3.5 px-4">Supporter Name & Contact</th>
+                  <th class="py-3.5 px-4">Linked Member</th>
+                  <th class="py-3.5 px-4">Unit & Area</th>
+                  <th class="py-3.5 px-4">Support Notes / Contribution</th>
+                  <th class="py-3.5 px-4 text-right no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="supportersAllTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 4: UNITS & MEMBERS LIST (DEDICATED DIRECTORY) -->
       <!-- ========================================================= -->
       <section id="view-units" class="view-section hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -499,7 +682,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
               <span>Print List</span>
             </button>
-            <button onclick="openMemberModal()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+            <button onclick="openMemberModal()" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
               + Add Member to Unit
             </button>
             <button onclick="openUnitModal()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
@@ -540,7 +723,7 @@
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
             <div>
               <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">Search Units & Members</h3>
-              <input type="text" id="unitDirectorySearch" oninput="renderUnitsDirectory()" placeholder="Search unit, area, or member name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <input type="text" id="unitDirectorySearch" oninput="renderUnitsDirectory()" placeholder="Search unit, area, or member name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
             </div>
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
               <span>Total Registered Units:</span>
@@ -554,19 +737,19 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- VIEW 4: MONTHLY LEDGER -->
+      <!-- VIEW 5: MONTHLY LEDGER -->
       <!-- ========================================================= -->
       <section id="view-ledger" class="view-section hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Monthly Payment Ledger</h1>
-            <p class="text-sm text-slate-500">Track paid, partial, and pending member fees with inline Supporter controls</p>
+            <p class="text-sm text-slate-500">Track paid, partial, and pending monthly member fees</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 no-print">
             <button onclick="window.print()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold rounded-xl transition">
               Print Ledger
             </button>
-            <button onclick="navigate('add-payment')" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+            <button onclick="navigate('add-payment')" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
               + Record Payment
             </button>
           </div>
@@ -576,21 +759,21 @@
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1">Select Month</label>
-            <input type="month" id="ledgerMonth" onchange="renderLedger()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <input type="month" id="ledgerMonth" onchange="renderLedger()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1">Search Member</label>
-            <input type="text" id="ledgerSearch" oninput="renderLedger()" placeholder="Member or Supporter..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <input type="text" id="ledgerSearch" oninput="renderLedger()" placeholder="Member name or area..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1">Unit Filter</label>
-            <select id="ledgerUnitFilter" onchange="renderLedger()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="ledgerUnitFilter" onchange="renderLedger()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="">All Units</option>
             </select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1">Payment Status</label>
-            <select id="ledgerStatusFilter" onchange="renderLedger()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <select id="ledgerStatusFilter" onchange="renderLedger()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
               <option value="">All Statuses</option>
               <option value="Paid">Fully Paid</option>
               <option value="Partial">Partial Paid</option>
@@ -605,7 +788,7 @@
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
-                  <th class="py-3.5 px-4">Member Name & Supporter</th>
+                  <th class="py-3.5 px-4">Member Name</th>
                   <th class="py-3.5 px-4">Unit / Area</th>
                   <th class="py-3.5 px-4">Monthly Fee</th>
                   <th class="py-3.5 px-4">Paid</th>
@@ -621,12 +804,12 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- VIEW 5: ADD PAYMENT -->
+      <!-- VIEW 6: ADD PAYMENT -->
       <!-- ========================================================= -->
       <section id="view-add-payment" class="view-section hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
           <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Record Monthly Payment</h1>
-          <p class="text-sm text-slate-500">Enter member fee payment and generate printable receipt</p>
+          <p class="text-sm text-slate-500">Enter member fee payment and generate printable SQI receipt</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -634,13 +817,13 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Select Member *</label>
-                <select id="payMemberSelect" required onchange="updatePaymentPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <select id="payMemberSelect" required onchange="updatePaymentPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
                   <option value="">-- Choose Member --</option>
                 </select>
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Payment For Month *</label>
-                <input type="month" id="payMonthInput" required onchange="updatePaymentPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <input type="month" id="payMonthInput" required onchange="updatePaymentPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
               </div>
             </div>
 
@@ -652,7 +835,7 @@
               </div>
               <div>
                 <span class="text-[11px] font-semibold text-slate-500 block">Already Paid</span>
-                <span id="stripAlreadyPaid" class="text-sm sm:text-base font-extrabold text-emerald-600">PKR 0</span>
+                <span id="stripAlreadyPaid" class="text-sm sm:text-base font-extrabold text-teal-600">PKR 0</span>
               </div>
               <div>
                 <span class="text-[11px] font-semibold text-slate-500 block">Remaining Due</span>
@@ -663,15 +846,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Amount Received (PKR) *</label>
-                <input type="number" id="payAmountInput" required min="1" step="any" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <input type="number" id="payAmountInput" required min="1" step="any" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Payment Date *</label>
-                <input type="date" id="payDateInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <input type="date" id="payDateInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
               </div>
               <div>
                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Payment Method *</label>
-                <select id="payMethodInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <select id="payMethodInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
                   <option value="Cash">Cash</option>
                   <option value="Bank Transfer">Bank Transfer</option>
                   <option value="JazzCash">JazzCash</option>
@@ -683,11 +866,11 @@
 
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Reference / Remarks</label>
-              <input type="text" id="payRemarksInput" placeholder="e.g., Slip #102, Paid via Supporter, etc." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <input type="text" id="payRemarksInput" placeholder="e.g., Slip #102, Paid via Supporter, etc." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
             </div>
 
             <div class="pt-2 flex flex-wrap items-center gap-3">
-              <button type="submit" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-md transition">
+              <button type="submit" class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold rounded-xl shadow-md transition">
                 Save Payment & View Receipt
               </button>
               <button type="button" onclick="navigate('ledger')" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition">
@@ -699,14 +882,16 @@
           <!-- Helper Info Card -->
           <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
             <div>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold">Quick Tip</span>
-              <h3 class="text-lg font-bold mt-3">Supporter Payments</h3>
+              <div class="w-12 h-12 rounded-full bg-white p-0.5 mb-3">
+                <svg class="w-full h-full"><use href="#sqi-emblem"/></svg>
+              </div>
+              <h3 class="text-lg font-bold">Instant Receipt Generation</h3>
               <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                If a member has a registered Supporter (Yes), the supporter's name will automatically appear on their payment receipt and monthly ledger statement.
+                Every recorded collection generates an official <strong class="text-teal-400">SUIKHAIL-QUMI-ITTIHAD</strong> receipt displaying any linked Supporters for that member.
               </p>
             </div>
             <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700 text-xs space-y-1.5">
-              <p class="font-semibold text-emerald-400">Accepted Payment Channels:</p>
+              <p class="font-semibold text-teal-400">Accepted Payment Channels:</p>
               <p class="text-slate-300">• Cash Handover</p>
               <p class="text-slate-300">• Direct Bank Transfer</p>
               <p class="text-slate-300">• JazzCash / EasyPaisa Mobile Wallet</p>
@@ -716,7 +901,7 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- VIEW 6: EXPENSES MANAGEMENT (INDIVIDUAL & OVERALL + SUMMARY) -->
+      <!-- VIEW 7: EXPENSES MANAGEMENT (INDIVIDUAL & OVERALL + SUMMARY) -->
       <!-- ========================================================= -->
       <section id="view-expenses" class="view-section hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -750,7 +935,7 @@
           </div>
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
             <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Net Available Balance</p>
-            <h3 id="expSummaryNetCash" class="text-2xl font-extrabold text-emerald-600 mt-1">PKR 0</h3>
+            <h3 id="expSummaryNetCash" class="text-2xl font-extrabold text-teal-600 mt-1">PKR 0</h3>
             <p class="text-xs text-slate-500 mt-1">Total Received − Grand Expenses</p>
           </div>
         </div>
@@ -881,7 +1066,7 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- VIEW 7: FINANCIAL REPORTS -->
+      <!-- VIEW 8: FINANCIAL REPORTS -->
       <!-- ========================================================= -->
       <section id="view-reports" class="view-section hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -890,7 +1075,7 @@
             <p class="text-sm text-slate-500">Income vs Expenses analysis, CSV export, and individual member statements</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 no-print">
-            <button onclick="exportFinancialCSV()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+            <button onclick="exportFinancialCSV()" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
               Export CSV Report
             </button>
             <button onclick="window.print()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl shadow-sm transition">
@@ -902,7 +1087,7 @@
         <!-- Overall Balance Sheet Summary -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
-            <span class="text-xs font-bold uppercase text-emerald-600">Total Collections (Income)</span>
+            <span class="text-xs font-bold uppercase text-teal-600">Total Collections (Income)</span>
             <h3 id="repTotalIncome" class="text-2xl font-extrabold text-slate-900 mt-1">PKR 0</h3>
             <p id="repPaymentCount" class="text-xs text-slate-500 mt-1">0 payment transactions</p>
           </div>
@@ -913,7 +1098,7 @@
           </div>
           <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
             <span class="text-xs font-bold uppercase text-indigo-600">Net Surplus / Cash Balance</span>
-            <h3 id="repNetSurplus" class="text-2xl font-extrabold text-emerald-700 mt-1">PKR 0</h3>
+            <h3 id="repNetSurplus" class="text-2xl font-extrabold text-teal-700 mt-1">PKR 0</h3>
             <p class="text-xs text-slate-500 mt-1">Available Organizational Funds</p>
           </div>
         </div>
@@ -942,7 +1127,7 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- VIEW 8: AREA & UNIT SUMMARY -->
+      <!-- VIEW 9: AREA & UNIT SUMMARY -->
       <!-- ========================================================= -->
       <section id="view-area-summary" class="view-section hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -1002,7 +1187,7 @@
       </section>
 
       <!-- ========================================================= -->
-      <!-- VIEW 9: BACKUP, RESTORE & RESET APPLICATION -->
+      <!-- VIEW 10: BACKUP, RESTORE & RESET APPLICATION -->
       <!-- ========================================================= -->
       <section id="view-backup" class="view-section hidden space-y-6">
         <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
@@ -1014,13 +1199,13 @@
           <!-- Backup & Restore Card -->
           <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-5">
             <div>
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Data Safety</span>
+              <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-bold">Data Safety</span>
               <h3 class="text-lg font-bold text-slate-900 mt-2">Backup & Restore Data</h3>
               <p class="text-xs text-slate-500 mt-1">All members, supporters, units, payments, and expenses are stored locally in your browser.</p>
             </div>
 
             <div class="space-y-3">
-              <button onclick="downloadBackupJSON()" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+              <button onclick="downloadBackupJSON()" class="w-full py-3 px-4 bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                 <span>Download Full Backup (.JSON)</span>
               </button>
@@ -1042,8 +1227,8 @@
                 <span id="sysStatMembers" class="text-lg font-extrabold text-slate-900">0</span>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                <span class="text-xs text-slate-500 block">Active Supporters</span>
-                <span id="sysStatSupporters" class="text-lg font-extrabold text-emerald-600">0</span>
+                <span class="text-xs text-slate-500 block">Registered Supporters</span>
+                <span id="sysStatSupporters" class="text-lg font-extrabold text-teal-600">0</span>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
                 <span class="text-xs text-slate-500 block">Registered Units</span>
@@ -1079,12 +1264,12 @@
 
     <!-- Main Footer -->
     <footer class="mt-12 border-t border-slate-200 bg-white py-4 px-6 text-center text-xs text-slate-500 no-print">
-      Application Powered by <span class="font-bold text-slate-800">Usman Qureshi</span> | Phone: <span class="font-semibold text-emerald-700">03463997211</span> | © 2026 All Rights Reserved
+      <span class="font-bold text-slate-800">SUIKHAIL-QUMI-ITTIHAD</span> | Application Powered by <span class="font-bold text-slate-800">Usman Qureshi</span> | Phone: <span class="font-semibold text-teal-700">03463997211</span> | © 2026 All Rights Reserved
     </footer>
   </main>
 
   <!-- ========================================================= -->
-  <!-- MODAL 1: ADD / EDIT MEMBER (WITH SUPPORTER YES/NO & DETAILS) -->
+  <!-- MODAL 1: ADD / EDIT MEMBER (CLEAN MEMBER PROFILE ONLY) -->
   <!-- ========================================================= -->
   <div id="memberModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto no-print">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
@@ -1100,119 +1285,95 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Individual Member Name *</label>
-            <input type="text" id="memNameInput" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Member Full Name *</label>
+            <input type="text" id="memNameInput" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
           </div>
 
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Unit *</label>
-            <input type="text" id="memUnitInput" list="unitDatalist" required placeholder="Select or type Unit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <input type="text" id="memUnitInput" list="unitDatalist" required placeholder="Select or type Unit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
             <datalist id="unitDatalist"></datalist>
           </div>
 
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Area *</label>
-            <input type="text" id="memAreaInput" list="areaDatalist" required placeholder="Select or type Area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <input type="text" id="memAreaInput" list="areaDatalist" required placeholder="Select or type Area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
             <datalist id="areaDatalist"></datalist>
           </div>
 
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Monthly Fee (PKR) *</label>
-            <input type="number" id="memFeeInput" required min="0" step="any" placeholder="1000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <input type="number" id="memFeeInput" required min="0" step="any" placeholder="1000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-teal-500">
           </div>
 
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Phone / Contact</label>
-            <input type="text" id="memPhoneInput" placeholder="03XX-XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <input type="text" id="memPhoneInput" placeholder="03XX-XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
           </div>
 
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Joining Date</label>
-            <input type="date" id="memJoinDateInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-          </div>
-        </div>
-
-        <!-- Supporter Yes / No Option -->
-        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-extrabold uppercase text-emerald-900 block">Supporter Status</span>
-              <span class="text-[11px] text-emerald-700">Does this individual have a Supporter?</span>
-            </div>
-            <select id="memSupporterStatusInput" onchange="toggleMemberModalSupporterFields()" class="px-3.5 py-1.5 rounded-xl border border-emerald-300 bg-white text-sm font-bold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-              <option value="No">No</option>
-              <option value="Yes">Yes</option>
-            </select>
-          </div>
-
-          <div id="memModalSupporterFields" class="hidden pt-2 border-t border-emerald-200/80 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] font-bold text-emerald-900 mb-1">Supporter Name *</label>
-              <input type="text" id="memSupporterNameInput" placeholder="Supporter Full Name" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm">
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-emerald-900 mb-1">Supporter Phone</label>
-              <input type="text" id="memSupporterPhoneInput" placeholder="03XX-XXXXXXX" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm">
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-[11px] font-bold text-emerald-900 mb-1">Supporter Notes / Contribution Info</label>
-              <input type="text" id="memSupporterNotesInput" placeholder="e.g., Sponsors full monthly fee" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm">
-            </div>
+            <input type="date" id="memJoinDateInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
           </div>
         </div>
 
         <div class="pt-2 flex justify-end gap-2.5">
           <button type="button" onclick="closeMemberModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">Cancel</button>
-          <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm">Save Member</button>
+          <button type="submit" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold rounded-xl shadow-sm">Save Member</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 2: QUICK ADD / EDIT SUPPORTER MODAL (DIRECT FROM MEMBER ROW) -->
+  <!-- MODAL 2: ADD / EDIT SUPPORTER (DEDICATED SUPPORTER RECORD) -->
   <!-- ========================================================= -->
   <div id="supporterModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="px-6 py-4 bg-emerald-700 text-white flex items-center justify-between">
+      <div class="px-6 py-4 bg-teal-700 text-white flex items-center justify-between">
         <div>
-          <h3 class="text-base font-bold">Add / Manage Supporter</h3>
-          <p id="supporterModalSubtitle" class="text-xs text-emerald-100">Member: -</p>
+          <h3 id="supporterModalTitle" class="text-base font-bold">Add New Supporter</h3>
+          <p class="text-xs text-teal-100">Link supporter to a registered member</p>
         </div>
-        <button onclick="closeSupporterModal()" class="text-emerald-100 hover:text-white">
+        <button onclick="closeSupporterModal()" class="text-teal-100 hover:text-white">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <form onsubmit="handleSupporterQuickSubmit(event)" class="p-6 space-y-4">
-        <input type="hidden" id="supporterTargetMemberId">
+      <form onsubmit="handleSupporterSubmit(event)" class="p-6 space-y-4">
+        <input type="hidden" id="editSupporterId">
 
         <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Supporter Status</label>
-          <select id="quickSupporterStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold bg-white">
-            <option value="Yes">Yes (Active Supporter)</option>
-            <option value="No">No (Remove Supporter)</option>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Select Linked Member *</label>
+          <select id="supLinkedMemberSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="">-- Choose Member --</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Supporter Name *</label>
-          <input type="text" id="quickSupporterName" required placeholder="Enter Supporter Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Supporter Full Name *</label>
+          <input type="text" id="supNameInput" required placeholder="Enter Supporter Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
         </div>
 
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Supporter Phone Number</label>
-          <input type="text" id="quickSupporterPhone" placeholder="03XX-XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Supporter Phone</label>
+            <input type="text" id="supPhoneInput" placeholder="03XX-XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Added Date</label>
+            <input type="date" id="supDateInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+          </div>
         </div>
 
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Support Details / Remarks</label>
-          <input type="text" id="quickSupporterNotes" placeholder="e.g., Monthly Sponsor / Guardian" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input type="text" id="supNotesInput" placeholder="e.g., Sponsors monthly fee, Family supporter..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
         </div>
 
         <div class="pt-2 flex justify-end gap-2.5">
           <button type="button" onclick="closeSupporterModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">Cancel</button>
-          <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm">Save Supporter</button>
+          <button type="submit" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold rounded-xl shadow-sm">Save Supporter</button>
         </div>
       </form>
     </div>
@@ -1272,7 +1433,7 @@
           You are about to wipe <strong class="text-rose-600">ALL application data</strong> (Members, Supporters, Units, Payments, and Expenses). This action cannot be undone unless you save a backup first.
         </p>
 
-        <button type="button" onclick="downloadBackupJSON()" class="w-full py-2.5 px-4 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold rounded-xl transition">
+        <button type="button" onclick="downloadBackupJSON()" class="w-full py-2.5 px-4 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 text-xs font-bold rounded-xl transition">
           ↓ Download Safety Backup Before Resetting
         </button>
 
@@ -1299,7 +1460,7 @@
       <div class="px-6 py-3.5 bg-slate-900 text-white flex items-center justify-between no-print">
         <span id="printModalHeaderTitle" class="text-sm font-bold">Document Preview</span>
         <div class="flex items-center gap-2">
-          <button onclick="printModalDocument()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg">
+          <button onclick="printModalDocument()" class="px-3.5 py-1.5 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-lg">
             Print Document
           </button>
           <button onclick="closePrintModal()" class="p-1 text-slate-400 hover:text-white">
@@ -1315,7 +1476,8 @@
   <!-- APPLICATION JAVASCRIPT (SELF-CONTAINED OFFLINE-FIRST ERP) -->
   <!-- ========================================================= -->
   <script>
-    const STORAGE_KEY = 'SUIKHAL_QUMI_ETTIHAD_ERP_V2';
+    const STORAGE_KEY = 'SUIKHAIL_QUMI_ITTIHAD_ERP_V3';
+    let currentSupporterSubView = 'member-wise';
 
     // Default Initial State
     function getInitialState() {
@@ -1333,11 +1495,7 @@
             area: 'Central Area',
             monthlyFee: 1000,
             phone: '0300-1234567',
-            joinDate: `${currentMonth}-01`,
-            isSupporter: 'Yes',
-            supporterName: 'Haji Abdul Rehman',
-            supporterPhone: '0321-7654321',
-            supporterNotes: 'Monthly Fee Supporter'
+            joinDate: `${currentMonth}-01`
           },
           {
             id: 'm2',
@@ -1346,11 +1504,17 @@
             area: 'North Area',
             monthlyFee: 1500,
             phone: '0333-9876543',
-            joinDate: `${currentMonth}-01`,
-            isSupporter: 'No',
-            supporterName: '',
-            supporterPhone: '',
-            supporterNotes: ''
+            joinDate: `${currentMonth}-01`
+          }
+        ],
+        supporters: [
+          {
+            id: 's1',
+            memberId: 'm1',
+            name: 'Haji Abdul Rehman',
+            phone: '0321-7654321',
+            addedDate: `${currentMonth}-02`,
+            notes: 'Monthly Fee Supporter'
           }
         ],
         payments: [
@@ -1393,6 +1557,7 @@
         return {
           units: Array.isArray(parsed.units) ? parsed.units : [],
           members: Array.isArray(parsed.members) ? parsed.members : [],
+          supporters: Array.isArray(parsed.supporters) ? parsed.supporters : [],
           payments: Array.isArray(parsed.payments) ? parsed.payments : [],
           expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
         };
@@ -1452,6 +1617,10 @@
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     }
 
+    function getMemberSupporters(memberId) {
+      return appState.supporters.filter(s => s.memberId === memberId);
+    }
+
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
@@ -1459,7 +1628,7 @@
         ? 'bg-rose-600 text-white border-rose-700'
         : type === 'info'
           ? 'bg-slate-800 text-white border-slate-700'
-          : 'bg-emerald-600 text-white border-emerald-700';
+          : 'bg-teal-600 text-white border-teal-700';
 
       toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${colors}`;
       toast.innerHTML = `<span>${escapeHTML(message)}</span>`;
@@ -1495,10 +1664,10 @@
 
       document.querySelectorAll('.nav-item').forEach(btn => {
         if (btn.dataset.nav === viewName) {
-          btn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
           btn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
         } else {
-          btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-teal-600', 'text-white', 'shadow-sm');
           btn.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
         }
       });
@@ -1508,6 +1677,7 @@
 
       if (viewName === 'dashboard') renderDashboard();
       if (viewName === 'members') renderMembers();
+      if (viewName === 'supporters') renderSupportersView();
       if (viewName === 'units') renderUnitsDirectory();
       if (viewName === 'ledger') renderLedger();
       if (viewName === 'add-payment') updatePaymentPreview();
@@ -1559,7 +1729,7 @@
         ledgerUnitFilter.value = cur;
       }
 
-      // Member selects (Add Payment, Add Expense, Filter Expense)
+      // Member selects (Add Payment, Add Expense, Filter Expense, Supporter Linked Member)
       const memberOptions = appState.members
         .slice()
         .sort((a, b) => a.name.localeCompare(b.name))
@@ -1586,52 +1756,43 @@
         expFilterMember.innerHTML = `<option value="">All Members</option>` + memberOptions;
         if (cur) expFilterMember.value = cur;
       }
-    }
 
-    // =========================================================
-    // SUPPORTER INLINE TOGGLE & QUICK MODAL
-    // =========================================================
-    function renderSupporterBadgeControl(member) {
-      const isYes = member.isSupporter === 'Yes';
-      return `
-        <div class="inline-flex flex-wrap items-center gap-1.5 ml-0 sm:ml-2 mt-1 sm:mt-0">
-          <span class="inline-flex items-center rounded-lg border text-[11px] font-bold overflow-hidden ${isYes ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-slate-100 text-slate-600'}">
-            <span class="px-1.5 py-0.5">Supporter:</span>
-            <button type="button" onclick="toggleSupporterYesNo('${member.id}', 'Yes')" class="px-1.5 py-0.5 transition ${isYes ? 'bg-emerald-600 text-white' : 'hover:bg-slate-200 text-slate-600'}" title="Set Supporter Yes">Yes</button>
-            <button type="button" onclick="toggleSupporterYesNo('${member.id}', 'No')" class="px-1.5 py-0.5 transition ${!isYes ? 'bg-slate-700 text-white' : 'hover:bg-emerald-100 text-emerald-800'}" title="Set Supporter No">No</button>
-          </span>
-          <button type="button" onclick="openSupporterModal('${member.id}')" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
-            ${isYes && member.supporterName ? `✎ ${escapeHTML(member.supporterName)}` : '+ Add Supporter'}
-          </button>
-        </div>
-      `;
-    }
-
-    function toggleSupporterYesNo(memberId, status) {
-      const member = appState.members.find(m => m.id === memberId);
-      if (!member) return;
-      member.isSupporter = status;
-      saveState();
-
-      if (status === 'Yes' && !member.supporterName) {
-        openSupporterModal(memberId);
-      } else {
-        showToast(`${member.name}: Supporter set to ${status}`);
+      const supLinkedMemberSelect = document.getElementById('supLinkedMemberSelect');
+      if (supLinkedMemberSelect) {
+        const cur = supLinkedMemberSelect.value;
+        supLinkedMemberSelect.innerHTML = `<option value="">-- Choose Member --</option>` + memberOptions;
+        if (cur) supLinkedMemberSelect.value = cur;
       }
-      rerenderActiveView();
     }
 
-    function openSupporterModal(memberId) {
-      const member = appState.members.find(m => m.id === memberId);
-      if (!member) return;
-      document.getElementById('supporterTargetMemberId').value = member.id;
-      document.getElementById('supporterModalSubtitle').textContent = `Member: ${member.name} (${member.unit})`;
-      document.getElementById('quickSupporterStatus').value = 'Yes';
-      document.getElementById('quickSupporterName').value = member.supporterName || '';
-      document.getElementById('quickSupporterPhone').value = member.supporterPhone || '';
-      document.getElementById('quickSupporterNotes').value = member.supporterNotes || '';
-
+    // =========================================================
+    // DEDICATED SUPPORTERS DIRECTORY & CRUD
+    // =========================================================
+    function openSupporterModal(supporterId = null, prefillMemberId = '') {
+      refreshAllDropdowns();
       const modal = document.getElementById('supporterModal');
+      const title = document.getElementById('supporterModalTitle');
+
+      if (supporterId) {
+        const s = appState.supporters.find(x => x.id === supporterId);
+        if (!s) return;
+        title.textContent = 'Edit Supporter';
+        document.getElementById('editSupporterId').value = s.id;
+        document.getElementById('supLinkedMemberSelect').value = s.memberId;
+        document.getElementById('supNameInput').value = s.name;
+        document.getElementById('supPhoneInput').value = s.phone || '';
+        document.getElementById('supDateInput').value = s.addedDate || getTodayStr();
+        document.getElementById('supNotesInput').value = s.notes || '';
+      } else {
+        title.textContent = 'Add New Supporter';
+        document.getElementById('editSupporterId').value = '';
+        document.getElementById('supLinkedMemberSelect').value = prefillMemberId || '';
+        document.getElementById('supNameInput').value = '';
+        document.getElementById('supPhoneInput').value = '';
+        document.getElementById('supDateInput').value = getTodayStr();
+        document.getElementById('supNotesInput').value = '';
+      }
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -1642,32 +1803,205 @@
       modal.classList.remove('flex');
     }
 
-    function handleSupporterQuickSubmit(e) {
+    function handleSupporterSubmit(e) {
       e.preventDefault();
-      const memberId = document.getElementById('supporterTargetMemberId').value;
-      const member = appState.members.find(m => m.id === memberId);
-      if (!member) return;
+      const id = document.getElementById('editSupporterId').value;
+      const memberId = document.getElementById('supLinkedMemberSelect').value;
+      const name = document.getElementById('supNameInput').value.trim();
+      const phone = document.getElementById('supPhoneInput').value.trim();
+      const addedDate = document.getElementById('supDateInput').value || getTodayStr();
+      const notes = document.getElementById('supNotesInput').value.trim();
 
-      const status = document.getElementById('quickSupporterStatus').value;
-      member.isSupporter = status;
-      if (status === 'Yes') {
-        member.supporterName = document.getElementById('quickSupporterName').value.trim();
-        member.supporterPhone = document.getElementById('quickSupporterPhone').value.trim();
-        member.supporterNotes = document.getElementById('quickSupporterNotes').value.trim();
+      if (!memberId || !name) {
+        showToast('Please select a linked member and enter supporter name.', 'error');
+        return;
+      }
+
+      if (id) {
+        const idx = appState.supporters.findIndex(s => s.id === id);
+        if (idx !== -1) {
+          appState.supporters[idx] = { ...appState.supporters[idx], memberId, name, phone, addedDate, notes };
+          showToast('Supporter updated successfully');
+        }
       } else {
-        member.supporterName = '';
-        member.supporterPhone = '';
-        member.supporterNotes = '';
+        appState.supporters.unshift({
+          id: genId('s'),
+          memberId,
+          name,
+          phone,
+          addedDate,
+          notes
+        });
+        showToast('Supporter added and linked to member');
       }
 
       saveState();
       closeSupporterModal();
-      showToast(`Supporter updated for ${member.name}`);
       rerenderActiveView();
     }
 
+    function deleteSupporter(supporterId) {
+      const s = appState.supporters.find(x => x.id === supporterId);
+      if (!s) return;
+      appState.supporters = appState.supporters.filter(x => x.id !== supporterId);
+      saveState();
+      showToast(`Supporter "${s.name}" removed`, 'info');
+      rerenderActiveView();
+    }
+
+    function switchSupporterSubView(mode) {
+      currentSupporterSubView = mode;
+      const btnMW = document.getElementById('btnSupViewMemberWise');
+      const btnAT = document.getElementById('btnSupViewAllTable');
+      const boxMW = document.getElementById('supporterMemberWiseContainer');
+      const boxAT = document.getElementById('supporterAllTableContainer');
+
+      if (mode === 'member-wise') {
+        btnMW.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btnMW.classList.remove('text-slate-600');
+        btnAT.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btnAT.classList.add('text-slate-600');
+        boxMW.classList.remove('hidden');
+        boxAT.classList.add('hidden');
+      } else {
+        btnAT.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btnAT.classList.remove('text-slate-600');
+        btnMW.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btnMW.classList.add('text-slate-600');
+        boxAT.classList.remove('hidden');
+        boxMW.classList.add('hidden');
+      }
+      renderSupportersView();
+    }
+
+    function renderSupportersView() {
+      const search = (document.getElementById('supporterSearchInput').value || '').toLowerCase().trim();
+      const filterMode = document.getElementById('supporterMemberFilterMode').value;
+
+      // KPIs
+      const totalSupporters = appState.supporters.length;
+      const memberIdsWithSupporters = new Set(appState.supporters.map(s => s.memberId));
+      const supportedCount = appState.members.filter(m => memberIdsWithSupporters.has(m.id)).length;
+      const unsupportedCount = Math.max(0, appState.members.length - supportedCount);
+
+      document.getElementById('supKpiTotal').textContent = totalSupporters;
+      document.getElementById('supKpiSupportedMembers').textContent = supportedCount;
+      document.getElementById('supKpiUnsupportedMembers').textContent = unsupportedCount;
+
+      // 1) Render Member-wise Supporters List
+      const mwContainer = document.getElementById('supporterMemberWiseContainer');
+      const filteredMembers = appState.members.filter(m => {
+        const sups = getMemberSupporters(m.id);
+        if (filterMode === 'with-supporters' && sups.length === 0) return false;
+        if (filterMode === 'without-supporters' && sups.length > 0) return false;
+
+        if (search) {
+          const memberMatch = `${m.name} ${m.unit} ${m.area} ${m.phone || ''}`.toLowerCase().includes(search);
+          const supMatch = sups.some(s => `${s.name} ${s.phone || ''} ${s.notes || ''}`.toLowerCase().includes(search));
+          if (!memberMatch && !supMatch) return false;
+        }
+        return true;
+      });
+
+      if (filteredMembers.length === 0) {
+        mwContainer.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200/80 text-slate-400">
+            No members or supporters match your search/filter.
+          </div>
+        `;
+      } else {
+        mwContainer.innerHTML = filteredMembers.map(m => {
+          const sups = getMemberSupporters(m.id);
+          const hasSup = sups.length > 0;
+
+          const supporterItemsHTML = hasSup
+            ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+                ${sups.map(s => `
+                  <div class="p-3.5 rounded-xl bg-teal-50/60 border border-teal-200/80 flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-teal-600"></span>
+                        <span class="font-bold text-slate-900 text-sm">${escapeHTML(s.name)}</span>
+                      </div>
+                      <div class="text-xs text-slate-600 mt-1 space-y-0.5">
+                        ${s.phone ? `<div>📞 ${escapeHTML(s.phone)}</div>` : ''}
+                        ${s.notes ? `<div class="text-teal-800 font-medium">📝 ${escapeHTML(s.notes)}</div>` : ''}
+                        <div class="text-[11px] text-slate-400">Added: ${escapeHTML(s.addedDate || '-')}</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 no-print shrink-0">
+                      <button onclick="openSupporterModal('${s.id}')" class="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold rounded-lg">Edit</button>
+                      <button onclick="deleteSupporter('${s.id}')" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold rounded-lg">Remove</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>`
+            : `<div class="pt-2.5 border-t border-slate-100 text-xs text-slate-400 flex items-center justify-between">
+                <span>No supporters registered for this member yet.</span>
+              </div>`;
+
+          return `
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base font-extrabold text-slate-900">${escapeHTML(m.name)}</h3>
+                    <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">${escapeHTML(m.unit)}</span>
+                    <span class="text-xs text-slate-500">• ${escapeHTML(m.area)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${hasSup ? 'bg-teal-100 text-teal-800' : 'bg-slate-100 text-slate-500'}">
+                      ${sups.length} ${sups.length === 1 ? 'Supporter' : 'Supporters'}
+                    </span>
+                  </div>
+                </div>
+                <button onclick="openSupporterModal(null, '${m.id}')" class="px-3.5 py-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl shadow-xs transition self-start sm:self-auto no-print">
+                  + Add Supporter for ${escapeHTML(m.name.split(' ')[0])}
+                </button>
+              </div>
+              ${supporterItemsHTML}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 2) Render All Supporters Flat Table
+      const allTableBody = document.getElementById('supportersAllTableBody');
+      const filteredSups = appState.supporters.filter(s => {
+        if (!search) return true;
+        const m = appState.members.find(x => x.id === s.memberId);
+        const hay = `${s.name} ${s.phone || ''} ${s.notes || ''} ${m ? `${m.name} ${m.unit} ${m.area}` : ''}`.toLowerCase();
+        return hay.includes(search);
+      });
+
+      if (filteredSups.length === 0) {
+        allTableBody.innerHTML = `<tr><td colspan="5" class="py-10 px-4 text-center text-slate-400">No supporters registered yet. Click "+ Add Supporter" to add one.</td></tr>`;
+      } else {
+        allTableBody.innerHTML = filteredSups.map(s => {
+          const m = appState.members.find(x => x.id === s.memberId);
+          return `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-slate-900">${escapeHTML(s.name)}</div>
+                ${s.phone ? `<div class="text-xs text-slate-500">📞 ${escapeHTML(s.phone)}</div>` : ''}
+              </td>
+              <td class="py-3.5 px-4">
+                <span class="font-bold text-teal-700">${m ? escapeHTML(m.name) : 'Unlinked Member'}</span>
+              </td>
+              <td class="py-3.5 px-4 text-xs">
+                ${m ? `<span class="font-bold text-indigo-700">${escapeHTML(m.unit)}</span> <span class="text-slate-500 block">${escapeHTML(m.area)}</span>` : '-'}
+              </td>
+              <td class="py-3.5 px-4 text-xs text-slate-600">${escapeHTML(s.notes || '-')}</td>
+              <td class="py-3.5 px-4 text-right no-print whitespace-nowrap space-x-1.5">
+                <button onclick="openSupporterModal('${s.id}')" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">Edit</button>
+                <button onclick="deleteSupporter('${s.id}')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-lg">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
     // =========================================================
-    // MEMBER MODAL & CRUD
+    // MEMBER MODAL & CRUD (CLEAN MEMBER PROFILE ONLY)
     // =========================================================
     function openMemberModal(memberId = null, prefillUnit = '', prefillArea = '') {
       refreshAllDropdowns();
@@ -1677,7 +2011,7 @@
       if (memberId) {
         const m = appState.members.find(x => x.id === memberId);
         if (!m) return;
-        title.textContent = 'Edit Member & Supporter';
+        title.textContent = 'Edit Member';
         document.getElementById('editMemberId').value = m.id;
         document.getElementById('memNameInput').value = m.name;
         document.getElementById('memUnitInput').value = m.unit;
@@ -1685,10 +2019,6 @@
         document.getElementById('memFeeInput').value = m.monthlyFee;
         document.getElementById('memPhoneInput').value = m.phone || '';
         document.getElementById('memJoinDateInput').value = m.joinDate || getTodayStr();
-        document.getElementById('memSupporterStatusInput').value = m.isSupporter || 'No';
-        document.getElementById('memSupporterNameInput').value = m.supporterName || '';
-        document.getElementById('memSupporterPhoneInput').value = m.supporterPhone || '';
-        document.getElementById('memSupporterNotesInput').value = m.supporterNotes || '';
       } else {
         title.textContent = 'Add New Member';
         document.getElementById('editMemberId').value = '';
@@ -1698,13 +2028,8 @@
         document.getElementById('memFeeInput').value = '';
         document.getElementById('memPhoneInput').value = '';
         document.getElementById('memJoinDateInput').value = getTodayStr();
-        document.getElementById('memSupporterStatusInput').value = 'No';
-        document.getElementById('memSupporterNameInput').value = '';
-        document.getElementById('memSupporterPhoneInput').value = '';
-        document.getElementById('memSupporterNotesInput').value = '';
       }
 
-      toggleMemberModalSupporterFields();
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -1713,19 +2038,6 @@
       const modal = document.getElementById('memberModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-    }
-
-    function toggleMemberModalSupporterFields() {
-      const val = document.getElementById('memSupporterStatusInput').value;
-      const box = document.getElementById('memModalSupporterFields');
-      const nameInput = document.getElementById('memSupporterNameInput');
-      if (val === 'Yes') {
-        box.classList.remove('hidden');
-        nameInput.required = true;
-      } else {
-        box.classList.add('hidden');
-        nameInput.required = false;
-      }
     }
 
     function handleMemberSubmit(e) {
@@ -1737,10 +2049,6 @@
       const monthlyFee = Number(document.getElementById('memFeeInput').value) || 0;
       const phone = document.getElementById('memPhoneInput').value.trim();
       const joinDate = document.getElementById('memJoinDateInput').value || getTodayStr();
-      const isSupporter = document.getElementById('memSupporterStatusInput').value;
-      const supporterName = isSupporter === 'Yes' ? document.getElementById('memSupporterNameInput').value.trim() : '';
-      const supporterPhone = isSupporter === 'Yes' ? document.getElementById('memSupporterPhoneInput').value.trim() : '';
-      const supporterNotes = isSupporter === 'Yes' ? document.getElementById('memSupporterNotesInput').value.trim() : '';
 
       // Auto-register Unit if it doesn't exist yet
       if (unit && !appState.units.some(u => u.name.toLowerCase() === unit.toLowerCase())) {
@@ -1757,16 +2065,14 @@
         if (idx !== -1) {
           appState.members[idx] = {
             ...appState.members[idx],
-            name, unit, area, monthlyFee, phone, joinDate,
-            isSupporter, supporterName, supporterPhone, supporterNotes
+            name, unit, area, monthlyFee, phone, joinDate
           };
           showToast('Member updated successfully');
         }
       } else {
         appState.members.push({
           id: genId('m'),
-          name, unit, area, monthlyFee, phone, joinDate,
-          isSupporter, supporterName, supporterPhone, supporterNotes
+          name, unit, area, monthlyFee, phone, joinDate
         });
         showToast('New member registered successfully');
       }
@@ -1830,7 +2136,6 @@
         if (idx !== -1) {
           const oldName = appState.units[idx].name;
           appState.units[idx] = { ...appState.units[idx], name, area, description };
-          // Update assigned members unit name if renamed
           appState.members.forEach(m => {
             if (m.unit === oldName) {
               m.unit = name;
@@ -1887,7 +2192,6 @@
       const container = document.getElementById('unitsDirectoryContainer');
       const query = (document.getElementById('unitDirectorySearch').value || '').toLowerCase().trim();
 
-      // Combine registered units + any orphan unit names on members
       const unitMap = new Map();
       appState.units.forEach(u => {
         unitMap.set(u.name.toLowerCase(), { ...u, members: [] });
@@ -1913,9 +2217,7 @@
       const filtered = allUnits.filter(u => {
         if (!query) return true;
         const unitMatch = u.name.toLowerCase().includes(query) || (u.area || '').toLowerCase().includes(query);
-        const memberMatch = u.members.some(m =>
-          m.name.toLowerCase().includes(query) || (m.supporterName || '').toLowerCase().includes(query)
-        );
+        const memberMatch = u.members.some(m => m.name.toLowerCase().includes(query));
         return unitMatch || memberMatch;
       });
 
@@ -1930,7 +2232,6 @@
 
       container.innerHTML = filtered.map(u => {
         const unitMonthlyTotal = u.members.reduce((sum, m) => sum + (Number(m.monthlyFee) || 0), 0);
-        const supporterCount = u.members.filter(m => m.isSupporter === 'Yes').length;
 
         const memberRows = u.members.length === 0
           ? `<tr><td colspan="5" class="py-5 px-4 text-center text-xs text-slate-400">No members assigned to this unit yet.</td></tr>`
@@ -1938,17 +2239,14 @@
               <tr class="hover:bg-slate-50/80">
                 <td class="py-3 px-4 font-semibold text-slate-700">${idx + 1}</td>
                 <td class="py-3 px-4">
-                  <div class="flex flex-wrap items-center">
-                    <span class="font-bold text-slate-900">${escapeHTML(m.name)}</span>
-                    ${renderSupporterBadgeControl(m)}
-                  </div>
+                  <div class="font-bold text-slate-900">${escapeHTML(m.name)}</div>
                   ${m.phone ? `<div class="text-[11px] text-slate-400 mt-0.5">${escapeHTML(m.phone)}</div>` : ''}
                 </td>
                 <td class="py-3 px-4 text-xs text-slate-600">${escapeHTML(m.area)}</td>
                 <td class="py-3 px-4 font-bold text-slate-900">${formatPKR(m.monthlyFee)}</td>
                 <td class="py-3 px-4 text-right no-print">
                   <button onclick="openMemberModal('${m.id}')" class="text-xs font-semibold text-indigo-600 hover:underline mr-2">Edit</button>
-                  <button onclick="openMemberStatement('${m.id}')" class="text-xs font-semibold text-emerald-600 hover:underline">Statement</button>
+                  <button onclick="openMemberStatement('${m.id}')" class="text-xs font-semibold text-teal-600 hover:underline">Statement</button>
                 </td>
               </tr>
             `).join('');
@@ -1959,16 +2257,16 @@
               <div>
                 <div class="flex items-center gap-2.5">
                   <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs font-extrabold">${escapeHTML(u.name)}</span>
-                  <span class="text-sm font-bold text-emerald-400">${escapeHTML(u.area)}</span>
+                  <span class="text-sm font-bold text-teal-400">${escapeHTML(u.area)}</span>
                 </div>
                 ${u.description ? `<p class="text-xs text-slate-400 mt-1">${escapeHTML(u.description)}</p>` : ''}
               </div>
               <div class="flex flex-wrap items-center gap-3">
                 <div class="text-xs bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
-                  Members: <strong class="text-white">${u.members.length}</strong> | Supporters: <strong class="text-emerald-400">${supporterCount}</strong> | Monthly Target: <strong class="text-amber-300">${formatPKR(unitMonthlyTotal)}</strong>
+                  Members: <strong class="text-white">${u.members.length}</strong> | Monthly Target: <strong class="text-amber-300">${formatPKR(unitMonthlyTotal)}</strong>
                 </div>
                 <div class="flex items-center gap-1.5 no-print">
-                  <button onclick="openMemberModal(null, '${escapeHTML(u.name)}', '${escapeHTML(u.area)}')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition">
+                  <button onclick="openMemberModal(null, '${escapeHTML(u.name)}', '${escapeHTML(u.area)}')" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-lg transition">
                     + Add Member
                   </button>
                   ${u.id ? `
@@ -1983,7 +2281,7 @@
                 <thead>
                   <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
                     <th class="py-2.5 px-4 w-12">#</th>
-                    <th class="py-2.5 px-4">Member Name & Supporter Status</th>
+                    <th class="py-2.5 px-4">Member Name</th>
                     <th class="py-2.5 px-4">Area</th>
                     <th class="py-2.5 px-4">Monthly Fee</th>
                     <th class="py-2.5 px-4 text-right no-print">Actions</th>
@@ -1998,21 +2296,19 @@
     }
 
     // =========================================================
-    // RENDER MEMBERS DIRECTORY
+    // RENDER MEMBERS DIRECTORY (NO SUPPORTER FIELDS HERE)
     // =========================================================
     function renderMembers() {
       const tbody = document.getElementById('membersTableBody');
       const search = (document.getElementById('memberSearch').value || '').toLowerCase().trim();
       const areaFilter = document.getElementById('memberAreaFilter').value;
       const unitFilter = document.getElementById('memberUnitFilter').value;
-      const supFilter = document.getElementById('memberSupporterFilter').value;
 
       const filtered = appState.members.filter(m => {
         if (areaFilter && m.area !== areaFilter) return false;
         if (unitFilter && m.unit !== unitFilter) return false;
-        if (supFilter && (m.isSupporter || 'No') !== supFilter) return false;
         if (search) {
-          const hay = `${m.name} ${m.phone || ''} ${m.unit} ${m.area} ${m.supporterName || ''}`.toLowerCase();
+          const hay = `${m.name} ${m.phone || ''} ${m.unit} ${m.area}`.toLowerCase();
           if (!hay.includes(search)) return false;
         }
         return true;
@@ -2035,24 +2331,18 @@
         return `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="py-3.5 px-4">
-              <div class="flex flex-wrap items-center">
-                <span class="font-bold text-slate-900 text-sm">${escapeHTML(m.name)}</span>
-                ${renderSupporterBadgeControl(m)}
-              </div>
-              <div class="text-xs text-slate-500 mt-1 flex flex-wrap gap-3">
-                ${m.phone ? `<span>📞 ${escapeHTML(m.phone)}</span>` : ''}
-                ${m.isSupporter === 'Yes' && m.supporterPhone ? `<span class="text-emerald-700 font-medium">Supporter Tel: ${escapeHTML(m.supporterPhone)}</span>` : ''}
-              </div>
+              <div class="font-bold text-slate-900 text-sm">${escapeHTML(m.name)}</div>
+              ${m.phone ? `<div class="text-xs text-slate-500 mt-0.5">📞 ${escapeHTML(m.phone)}</div>` : ''}
             </td>
             <td class="py-3.5 px-4">
               <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold text-xs">${escapeHTML(m.unit)}</span>
               <span class="block text-xs text-slate-500 mt-0.5">${escapeHTML(m.area)}</span>
             </td>
             <td class="py-3.5 px-4 font-bold text-slate-900">${formatPKR(m.monthlyFee)}</td>
-            <td class="py-3.5 px-4 font-bold text-emerald-600">${formatPKR(lifetimePaid)}</td>
+            <td class="py-3.5 px-4 font-bold text-teal-600">${formatPKR(lifetimePaid)}</td>
             <td class="py-3.5 px-4 font-bold text-rose-600">${formatPKR(indExpenses)}</td>
             <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
-              <button onclick="openMemberStatement('${m.id}')" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-lg">Statement</button>
+              <button onclick="openMemberStatement('${m.id}')" class="px-2.5 py-1.5 bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-bold rounded-lg">Statement</button>
               <button onclick="openMemberModal('${m.id}')" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">Edit</button>
               <button onclick="deleteMember('${m.id}')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-lg">Delete</button>
             </td>
@@ -2085,7 +2375,7 @@
         if (unitFilter && item.member.unit !== unitFilter) return false;
         if (statusFilter && item.status !== statusFilter) return false;
         if (search) {
-          const hay = `${item.member.name} ${item.member.supporterName || ''} ${item.member.unit} ${item.member.area}`.toLowerCase();
+          const hay = `${item.member.name} ${item.member.unit} ${item.member.area}`.toLowerCase();
           if (!hay.includes(search)) return false;
         }
         return true;
@@ -2098,29 +2388,24 @@
 
       tbody.innerHTML = rows.map(r => {
         const badge = r.status === 'Paid'
-          ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Fully Paid</span>`
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-700 border border-teal-200">Fully Paid</span>`
           : r.status === 'Partial'
             ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Partial</span>`
             : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Pending</span>`;
 
         return `
           <tr class="hover:bg-slate-50/80">
-            <td class="py-3.5 px-4">
-              <div class="flex flex-wrap items-center">
-                <span class="font-bold text-slate-900">${escapeHTML(r.member.name)}</span>
-                ${renderSupporterBadgeControl(r.member)}
-              </div>
-            </td>
+            <td class="py-3.5 px-4 font-bold text-slate-900">${escapeHTML(r.member.name)}</td>
             <td class="py-3.5 px-4 text-xs">
               <span class="font-bold text-indigo-700">${escapeHTML(r.member.unit)}</span>
               <span class="block text-slate-500">${escapeHTML(r.member.area)}</span>
             </td>
             <td class="py-3.5 px-4 font-semibold text-slate-800">${formatPKR(r.fee)}</td>
-            <td class="py-3.5 px-4 font-bold text-emerald-600">${formatPKR(r.paid)}</td>
+            <td class="py-3.5 px-4 font-bold text-teal-600">${formatPKR(r.paid)}</td>
             <td class="py-3.5 px-4 font-bold ${r.balance > 0 ? 'text-amber-600' : 'text-slate-400'}">${formatPKR(r.balance)}</td>
             <td class="py-3.5 px-4">${badge}</td>
             <td class="py-3.5 px-4 text-right no-print whitespace-nowrap space-x-1">
-              ${r.balance > 0 ? `<button onclick="quickPayForMember('${r.member.id}', '${month}', ${r.balance})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg">Pay Due</button>` : ''}
+              ${r.balance > 0 ? `<button onclick="quickPayForMember('${r.member.id}', '${month}', ${r.balance})" class="px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg">Pay Due</button>` : ''}
               <button onclick="openMemberStatement('${r.member.id}')" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">Statement</button>
             </td>
           </tr>
@@ -2283,7 +2568,6 @@
       const typeFilter = document.getElementById('expFilterType').value;
       const memberFilter = document.getElementById('expFilterMember').value;
 
-      // Summary KPIs (All-Time Totals)
       const totalOverall = appState.expenses
         .filter(e => e.type === 'Overall')
         .reduce((s, e) => s + (Number(e.amount) || 0), 0);
@@ -2377,7 +2661,7 @@
       const month = document.getElementById('dashMonth').value || getCurrentMonthStr();
 
       const totalMembers = appState.members.length;
-      const supporterCount = appState.members.filter(m => m.isSupporter === 'Yes').length;
+      const supporterCount = appState.supporters.length;
       const unitCount = new Set([...appState.units.map(u => u.name), ...appState.members.map(m => m.unit)].filter(Boolean)).size;
 
       const expected = appState.members.reduce((s, m) => s + (Number(m.monthlyFee) || 0), 0);
@@ -2415,7 +2699,7 @@
       const netMonth = receivedMonth - monthTotalExp;
 
       document.getElementById('kpiTotalMembers').textContent = totalMembers;
-      document.getElementById('kpiSupportersBadge').textContent = `${supporterCount} Supporters (Yes)`;
+      document.getElementById('kpiSupportersBadge').textContent = `${supporterCount} Supporters`;
       document.getElementById('kpiUnitsBadge').textContent = `${unitCount} Units`;
 
       document.getElementById('kpiExpected').textContent = formatPKR(expected);
@@ -2452,7 +2736,7 @@
               <tr class="hover:bg-slate-50">
                 <td class="py-3 px-4 font-bold text-slate-900">${m ? escapeHTML(m.name) : 'Member'}</td>
                 <td class="py-3 px-4 text-xs text-slate-500">${escapeHTML(p.month)}</td>
-                <td class="py-3 px-4 font-bold text-emerald-600">${formatPKR(p.amount)}</td>
+                <td class="py-3 px-4 font-bold text-teal-600">${formatPKR(p.amount)}</td>
                 <td class="py-3 px-4 text-right">
                   <button onclick="openPaymentReceipt('${p.id}')" class="text-xs font-bold text-indigo-600 hover:underline">Receipt</button>
                 </td>
@@ -2515,29 +2799,30 @@
         return `
           <tr class="hover:bg-slate-50">
             <td class="py-3.5 px-4 font-bold text-slate-900">${formatMonthLabel(ym)}</td>
-            <td class="py-3.5 px-4 font-bold text-emerald-600">${formatPKR(inc)}</td>
+            <td class="py-3.5 px-4 font-bold text-teal-600">${formatPKR(inc)}</td>
             <td class="py-3.5 px-4 text-slate-700">${formatPKR(ov)}</td>
             <td class="py-3.5 px-4 text-indigo-700">${formatPKR(ind)}</td>
             <td class="py-3.5 px-4 font-bold text-rose-600">${formatPKR(totExp)}</td>
-            <td class="py-3.5 px-4 font-extrabold ${net >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${formatPKR(net)}</td>
+            <td class="py-3.5 px-4 font-extrabold ${net >= 0 ? 'text-teal-700' : 'text-rose-700'}">${formatPKR(net)}</td>
           </tr>
         `;
       }).join('');
     }
 
     function exportFinancialCSV() {
-      const headers = ['Record Type', 'Date/Month', 'Member Name', 'Unit', 'Area', 'Supporter', 'Category/Method', 'Amount (PKR)', 'Remarks'];
+      const headers = ['Record Type', 'Date/Month', 'Member Name', 'Unit', 'Area', 'Supporters', 'Category/Method', 'Amount (PKR)', 'Remarks'];
       const rows = [headers];
 
       appState.payments.forEach(p => {
         const m = appState.members.find(x => x.id === p.memberId);
+        const sups = m ? getMemberSupporters(m.id).map(s => s.name).join('; ') : '';
         rows.push([
           'Collection',
           p.month,
           m ? m.name : 'Unknown',
           m ? m.unit : '',
           m ? m.area : '',
-          m && m.isSupporter === 'Yes' ? `Yes (${m.supporterName})` : 'No',
+          sups || 'None',
           p.method,
           p.amount,
           p.remarks || ''
@@ -2564,7 +2849,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `SUIKHAL_QUMI_ETTIHAD_Report_${getTodayStr()}.csv`;
+      a.download = `SUIKHAIL_QUMI_ITTIHAD_Report_${getTodayStr()}.csv`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('CSV Financial Report downloaded');
@@ -2573,7 +2858,6 @@
     function renderAreaSummary() {
       const month = document.getElementById('areaSummaryMonth').value || getCurrentMonthStr();
 
-      // Group by Area
       const areas = [...new Set(appState.members.map(m => m.area || 'Unassigned'))].sort();
       const areaBody = document.getElementById('areaSummaryTableBody');
       areaBody.innerHTML = areas.length === 0
@@ -2590,13 +2874,12 @@
                 <td class="py-3 px-4 font-bold text-slate-900">${escapeHTML(area)}</td>
                 <td class="py-3 px-4">${mems.length}</td>
                 <td class="py-3 px-4">${formatPKR(exp)}</td>
-                <td class="py-3 px-4 font-bold text-emerald-600">${formatPKR(rec)}</td>
+                <td class="py-3 px-4 font-bold text-teal-600">${formatPKR(rec)}</td>
                 <td class="py-3 px-4 font-bold">${rate}%</td>
               </tr>
             `;
           }).join('');
 
-      // Group by Unit
       const units = [...new Set(appState.members.map(m => m.unit || 'Unassigned'))].sort();
       const unitBody = document.getElementById('unitSummaryTableBody');
       unitBody.innerHTML = units.length === 0
@@ -2613,7 +2896,7 @@
                 <td class="py-3 px-4 font-bold text-indigo-700">${escapeHTML(unit)}</td>
                 <td class="py-3 px-4">${mems.length}</td>
                 <td class="py-3 px-4">${formatPKR(exp)}</td>
-                <td class="py-3 px-4 font-bold text-emerald-600">${formatPKR(rec)}</td>
+                <td class="py-3 px-4 font-bold text-teal-600">${formatPKR(rec)}</td>
                 <td class="py-3 px-4 font-bold">${rate}%</td>
               </tr>
             `;
@@ -2627,14 +2910,17 @@
       const p = appState.payments.find(x => x.id === paymentId);
       if (!p) return;
       const m = appState.members.find(x => x.id === p.memberId);
+      const sups = m ? getMemberSupporters(m.id) : [];
 
       document.getElementById('printModalHeaderTitle').textContent = 'Official Payment Receipt';
       document.getElementById('printModalBody').innerHTML = `
         <div class="border-2 border-slate-800 rounded-xl p-6 space-y-5">
           <div class="text-center border-b border-slate-200 pb-4">
-            <div class="inline-flex w-10 h-10 rounded-xl bg-emerald-600 text-white items-center justify-center font-extrabold text-sm mb-2">SQ</div>
-            <h2 class="text-lg font-extrabold text-slate-900 tracking-wide">SUIKHAL-QUMI-ETTIHAD</h2>
-            <p class="text-xs font-semibold text-emerald-700">OFFICIAL PAYMENT RECEIPT</p>
+            <div class="w-16 h-16 mx-auto mb-2">
+              <svg class="w-full h-full"><use href="#sqi-emblem"/></svg>
+            </div>
+            <h2 class="text-lg font-extrabold text-slate-900 tracking-wide">SUIKHAIL-QUMI-ITTIHAD</h2>
+            <p class="text-xs font-bold text-teal-700">OFFICIAL PAYMENT RECEIPT</p>
           </div>
 
           <div class="grid grid-cols-2 gap-3 text-xs">
@@ -2642,16 +2928,16 @@
             <div class="text-right"><span class="text-slate-400 block">Payment Date:</span><strong class="text-slate-900">${escapeHTML(p.date)}</strong></div>
             <div><span class="text-slate-400 block">Member Name:</span><strong class="text-slate-900 text-sm">${m ? escapeHTML(m.name) : 'Member'}</strong></div>
             <div class="text-right"><span class="text-slate-400 block">Unit / Area:</span><strong class="text-slate-900">${m ? `${escapeHTML(m.unit)} - ${escapeHTML(m.area)}` : '-'}</strong></div>
-            <div><span class="text-slate-400 block">Supporter Status:</span><strong class="text-emerald-700">${m && m.isSupporter === 'Yes' ? `Yes (${escapeHTML(m.supporterName)})` : 'No'}</strong></div>
+            <div><span class="text-slate-400 block">Registered Supporters:</span><strong class="text-teal-700">${sups.length > 0 ? sups.map(s => escapeHTML(s.name)).join(', ') : 'None'}</strong></div>
             <div class="text-right"><span class="text-slate-400 block">Billing Month:</span><strong class="text-slate-900">${formatMonthLabel(p.month)}</strong></div>
           </div>
 
-          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+          <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-between">
             <div>
-              <span class="text-xs font-bold text-emerald-800 block">AMOUNT RECEIVED</span>
-              <span class="text-[11px] text-emerald-700">Method: ${escapeHTML(p.method)}</span>
+              <span class="text-xs font-bold text-teal-800 block">AMOUNT RECEIVED</span>
+              <span class="text-[11px] text-teal-700">Method: ${escapeHTML(p.method)}</span>
             </div>
-            <span class="text-2xl font-extrabold text-emerald-900">${formatPKR(p.amount)}</span>
+            <span class="text-2xl font-extrabold text-teal-900">${formatPKR(p.amount)}</span>
           </div>
 
           ${p.remarks ? `<p class="text-xs text-slate-600"><strong>Remarks:</strong> ${escapeHTML(p.remarks)}</p>` : ''}
@@ -2676,7 +2962,10 @@
       document.getElementById('printModalBody').innerHTML = `
         <div class="border-2 border-slate-800 rounded-xl p-6 space-y-5">
           <div class="text-center border-b border-slate-200 pb-4">
-            <h2 class="text-lg font-extrabold text-slate-900 tracking-wide">SUIKHAL-QUMI-ETTIHAD</h2>
+            <div class="w-16 h-16 mx-auto mb-2">
+              <svg class="w-full h-full"><use href="#sqi-emblem"/></svg>
+            </div>
+            <h2 class="text-lg font-extrabold text-slate-900 tracking-wide">SUIKHAIL-QUMI-ITTIHAD</h2>
             <p class="text-xs font-bold text-rose-600 uppercase">${escapeHTML(e.type)} Expense Voucher</p>
           </div>
 
@@ -2714,6 +3003,7 @@
 
       const payments = appState.payments.filter(p => p.memberId === m.id);
       const indExpenses = appState.expenses.filter(e => e.type === 'Individual' && e.memberId === m.id);
+      const sups = getMemberSupporters(m.id);
 
       const totalPaid = payments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
       const totalIndExp = indExpenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
@@ -2721,10 +3011,15 @@
       document.getElementById('printModalHeaderTitle').textContent = `Member Financial Statement - ${m.name}`;
       document.getElementById('printModalBody').innerHTML = `
         <div class="space-y-5">
-          <div class="border-b border-slate-200 pb-4 flex items-start justify-between">
-            <div>
-              <h2 class="text-lg font-extrabold text-slate-900">SUIKHAL-QUMI-ETTIHAD</h2>
-              <p class="text-xs font-bold text-emerald-700">MEMBER FINANCIAL STATEMENT</p>
+          <div class="border-b border-slate-200 pb-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 shrink-0">
+                <svg class="w-full h-full"><use href="#sqi-emblem"/></svg>
+              </div>
+              <div>
+                <h2 class="text-lg font-extrabold text-slate-900">SUIKHAIL-QUMI-ITTIHAD</h2>
+                <p class="text-xs font-bold text-teal-700">MEMBER FINANCIAL STATEMENT</p>
+              </div>
             </div>
             <span class="text-xs text-slate-500">Generated: ${getTodayStr()}</span>
           </div>
@@ -2733,13 +3028,13 @@
             <div><span class="text-slate-400 block">Member Name:</span><strong class="text-slate-900 text-sm">${escapeHTML(m.name)}</strong></div>
             <div><span class="text-slate-400 block">Unit & Area:</span><strong class="text-slate-900">${escapeHTML(m.unit)} (${escapeHTML(m.area)})</strong></div>
             <div><span class="text-slate-400 block">Monthly Fee:</span><strong class="text-slate-900">${formatPKR(m.monthlyFee)}</strong></div>
-            <div><span class="text-slate-400 block">Supporter:</span><strong class="text-emerald-700">${m.isSupporter === 'Yes' ? `Yes — ${escapeHTML(m.supporterName)}` : 'No'}</strong></div>
+            <div><span class="text-slate-400 block">Supporters (${sups.length}):</span><strong class="text-teal-700">${sups.length > 0 ? sups.map(s => escapeHTML(s.name)).join(', ') : 'None'}</strong></div>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
-            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-              <span class="text-[11px] font-bold text-emerald-700 block">Total Contributions Paid</span>
-              <span class="text-lg font-extrabold text-emerald-900">${formatPKR(totalPaid)}</span>
+            <div class="p-3 rounded-xl bg-teal-50 border border-teal-200">
+              <span class="text-[11px] font-bold text-teal-700 block">Total Contributions Paid</span>
+              <span class="text-lg font-extrabold text-teal-900">${formatPKR(totalPaid)}</span>
             </div>
             <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
               <span class="text-[11px] font-bold text-rose-700 block">Individual Expenses / Aid</span>
@@ -2755,7 +3050,7 @@
               </thead>
               <tbody class="divide-y divide-slate-200">
                 ${payments.length === 0 ? `<tr><td colspan="4" class="p-3 text-center text-slate-400">No payments recorded.</td></tr>` : payments.map(p => `
-                  <tr><td class="p-2">${escapeHTML(p.month)}</td><td class="p-2">${escapeHTML(p.date)}</td><td class="p-2">${escapeHTML(p.method)}</td><td class="p-2 text-right font-bold text-emerald-700">${formatPKR(p.amount)}</td></tr>
+                  <tr><td class="p-2">${escapeHTML(p.month)}</td><td class="p-2">${escapeHTML(p.date)}</td><td class="p-2">${escapeHTML(p.method)}</td><td class="p-2 text-right font-bold text-teal-700">${formatPKR(p.amount)}</td></tr>
                 `).join('')}
               </tbody>
             </table>
@@ -2800,14 +3095,14 @@
     // =========================================================
     function renderSystemStats() {
       document.getElementById('sysStatMembers').textContent = appState.members.length;
-      document.getElementById('sysStatSupporters').textContent = appState.members.filter(m => m.isSupporter === 'Yes').length;
+      document.getElementById('sysStatSupporters').textContent = appState.supporters.length;
       document.getElementById('sysStatUnits').textContent = appState.units.length;
       document.getElementById('sysStatTxns').textContent = `${appState.payments.length} / ${appState.expenses.length}`;
     }
 
     function downloadBackupJSON() {
       const payload = {
-        app: 'SUIKHAL-QUMI-ETTIHAD MANAGEMENT ERP PRO',
+        app: 'SUIKHAIL-QUMI-ITTIHAD MANAGEMENT ERP PRO',
         exportedAt: new Date().toISOString(),
         data: appState
       };
@@ -2815,7 +3110,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `SUIKHAL_QUMI_ETTIHAD_Backup_${getTodayStr()}.json`;
+      a.download = `SUIKHAIL_QUMI_ITTIHAD_Backup_${getTodayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Full JSON Backup downloaded');
@@ -2835,6 +3130,7 @@
           appState = {
             units: Array.isArray(data.units) ? data.units : [],
             members: data.members,
+            supporters: Array.isArray(data.supporters) ? data.supporters : [],
             payments: data.payments,
             expenses: Array.isArray(data.expenses) ? data.expenses : []
           };
@@ -2875,6 +3171,7 @@
       appState = {
         units: [],
         members: [],
+        supporters: [],
         payments: [],
         expenses: []
       };
@@ -2891,6 +3188,7 @@
       const viewName = active.id.replace('view-', '');
       if (viewName === 'dashboard') renderDashboard();
       if (viewName === 'members') renderMembers();
+      if (viewName === 'supporters') renderSupportersView();
       if (viewName === 'units') renderUnitsDirectory();
       if (viewName === 'ledger') renderLedger();
       if (viewName === 'expenses') renderExpenses();
