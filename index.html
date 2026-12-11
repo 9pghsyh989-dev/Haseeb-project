@@ -1,226 +1,2919 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SUIKHAL-QUMI-ETTIHAD | ERP PRO</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#14243b">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SQE ERP">
-<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUIKHAL-QUMI-ETTIHAD | ERP PRO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print, #sidebar, #mobileHeader, #toastContainer {
+        display: none !important;
+      }
+      #mainContent {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+        box-shadow: none !important;
+      }
+      .border {
+        border-color: #cbd5e1 !important;
+      }
+      /* When modal print mode is active */
+      body.printing-modal > *:not(#printModalContainer) {
+        display: none !important;
+      }
+      body.printing-modal #printModalContainer {
+        position: static !important;
+        display: block !important;
+        background: white !important;
+        padding: 0 !important;
+      }
+      body.printing-modal #printModalCard {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
 </head>
-<body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <div class="logo">SQ</div>
-    <div><h2>SUIKHAL-QUMI<br>ETTIHAD</h2><small>MANAGEMENT ERP</small></div>
-  </div>
-  <div class="nav-label">MAIN MENU</div>
-  <button class="nav-btn active" onclick="go('dashboard',this)">▦ Dashboard</button>
-  <button class="nav-btn" onclick="go('members',this)">♙ Members Directory</button>
-  <button class="nav-btn" onclick="go('ledger',this)">▤ Monthly Ledger</button>
-  <button class="nav-btn" onclick="go('payment',this)">＋ Add Payment</button>
-  <div class="nav-label">FINANCIAL MANAGEMENT</div>
-  <button class="nav-btn" onclick="go('reports',this)">▥ Financial Reports</button>
-  <button class="nav-btn" onclick="go('areas',this)">⌖ Area Summary</button>
-  <div class="nav-label">SYSTEM</div>
-  <button class="nav-btn" onclick="go('backup',this)">⬇ Backup & Restore</button>
-  <div class="sidebar-bottom">
-    <b>SUIKHAL-QUMI-ETTIHAD</b><br>
-    Monthly Payment Management<br>
-    <span>Professional Edition</span>
-    <hr>
-    Application Powered by<br><b>Usman Qureshi</b><br>
-    Phone: 03463997211
-  </div>
-</aside>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
 
-<main class="main">
-<header class="topbar">
-  <div class="top-left">
-    <button class="mobile-toggle" onclick="$('sidebar').classList.toggle('open')">☰</button>
-    <div>
-      <div class="top-title" id="topTitle">Dashboard Overview</div>
-      <div class="top-sub" id="dateText"></div>
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Mobile Top Header -->
+  <header id="mobileHeader" class="lg:hidden sticky top-0 z-30 bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow-md no-print">
+    <div class="flex items-center gap-3">
+      <button onclick="toggleSidebar()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 focus:outline-none" aria-label="Open menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 flex items-center justify-center font-extrabold text-sm tracking-tight shadow-inner">SQ</div>
+        <div>
+          <h1 class="text-xs font-extrabold tracking-wide leading-tight">SUIKHAL-QUMI-ETTIHAD</h1>
+          <p class="text-[10px] text-emerald-400 font-medium">MANAGEMENT ERP PRO</p>
+        </div>
+      </div>
+    </div>
+    <button onclick="navigate('add-payment')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-lg shadow">
+      + Payment
+    </button>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-30 hidden lg:hidden no-print"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-72 bg-slate-900 text-slate-300 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out flex flex-col justify-between border-r border-slate-800 no-print">
+    <div class="overflow-y-auto flex-1">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-slate-800/80 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white flex items-center justify-center font-extrabold text-lg shadow-lg shadow-emerald-950/50 shrink-0">
+            SQ
+          </div>
+          <div>
+            <div class="text-white font-extrabold text-xs tracking-wider leading-snug">SUIKHAL-QUMI-ETTIHAD</div>
+            <div class="text-[11px] font-semibold text-emerald-400 tracking-wide">MANAGEMENT ERP</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Professional Edition</div>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-3.5 space-y-6">
+        <!-- MAIN MENU -->
+        <div>
+          <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Main Menu</p>
+          <div class="space-y-1">
+            <button data-nav="dashboard" onclick="navigate('dashboard')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              <span>Dashboard</span>
+            </button>
+            <button data-nav="members" onclick="navigate('members')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Members & Supporters</span>
+            </button>
+            <button data-nav="units" onclick="navigate('units')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              <span>Units & Members List</span>
+            </button>
+            <button data-nav="ledger" onclick="navigate('ledger')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+              <span>Monthly Ledger</span>
+            </button>
+            <button data-nav="add-payment" onclick="navigate('add-payment')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+              <span>Add Payment</span>
+            </button>
+            <button data-nav="expenses" onclick="navigate('expenses')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              <span>Expenses & Summary</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- FINANCIAL MANAGEMENT -->
+        <div>
+          <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Financial Management</p>
+          <div class="space-y-1">
+            <button data-nav="reports" onclick="navigate('reports')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              <span>Financial Reports</span>
+            </button>
+            <button data-nav="area-summary" onclick="navigate('area-summary')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Area & Unit Summary</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SYSTEM -->
+        <div>
+          <p class="px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">System</p>
+          <div class="space-y-1">
+            <button data-nav="backup" onclick="navigate('backup')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+              <span>Backup, Restore & Reset</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Sidebar Footer Credit -->
+    <div class="p-4 border-t border-slate-800/80 bg-slate-950/50 text-[11px] text-slate-400 leading-relaxed">
+      <p class="font-semibold text-slate-300">Application Powered by Usman Qureshi</p>
+      <p class="text-emerald-400 font-medium">Phone: 03463997211</p>
+      <p class="text-slate-500 mt-1">© 2026 All Rights Reserved</p>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main id="mainContent" class="lg:ml-72 min-h-screen flex flex-col justify-between">
+    <div class="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: DASHBOARD OVERVIEW -->
+      <!-- ========================================================= -->
+      <section id="view-dashboard" class="view-section space-y-6">
+        <!-- Top Bar -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Offline-First Local Storage ERP
+            </span>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Executive Dashboard</h1>
+            <p class="text-sm text-slate-500">Monthly Payment Collection, Supporter & Expense Overview</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+              <label for="dashMonth" class="text-xs font-semibold text-slate-500">Month:</label>
+              <input type="month" id="dashMonth" onchange="renderDashboard()" class="bg-transparent text-sm font-bold text-slate-800 focus:outline-none">
+            </div>
+            <button onclick="navigate('add-payment')" class="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
+              <span>+ Add Payment</span>
+            </button>
+            <button onclick="navigate('expenses')" class="px-3.5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
+              <span>+ Add Expense</span>
+            </button>
+            <button onclick="openMemberModal()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
+              <span>+ Add Member</span>
+            </button>
+            <button onclick="openUnitModal()" class="px-3.5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5">
+              <span>+ Add Unit</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Total Members & Supporters -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Members</p>
+              <h3 id="kpiTotalMembers" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</h3>
+              <div class="flex flex-wrap items-center gap-2 mt-2">
+                <span id="kpiSupportersBadge" class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  0 Supporters (Yes)
+                </span>
+                <span id="kpiUnitsBadge" class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  0 Units
+                </span>
+              </div>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+          </div>
+
+          <!-- Expected Monthly Collection -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Expected Collection (Month)</p>
+              <h3 id="kpiExpected" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">PKR 0</h3>
+              <p class="text-xs text-slate-500 mt-2">Based on active monthly member fees</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+
+          <!-- Received Collection -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Received Collection (Month)</p>
+              <h3 id="kpiReceived" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">PKR 0</h3>
+              <p id="kpiAllTimeReceived" class="text-xs text-slate-500 mt-2">All-Time Received: PKR 0</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+
+          <!-- Outstanding Balance -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Outstanding Dues (Month)</p>
+              <h3 id="kpiOutstanding" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">PKR 0</h3>
+              <p class="text-xs text-slate-500 mt-2">Pending monthly member balances</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+
+          <!-- Total Expenses (Individual & Overall) -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Expenses (Month)</p>
+              <h3 id="kpiMonthExpenses" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">PKR 0</h3>
+              <p id="kpiExpenseSplit" class="text-xs text-slate-500 mt-2">Overall: PKR 0 | Individual: PKR 0</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+
+          <!-- Net Cash in Hand / Balance -->
+          <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-5 shadow-md flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">Net Cash Balance (All-Time)</p>
+              <h3 id="kpiNetBalance" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">PKR 0</h3>
+              <p id="kpiMonthNet" class="text-xs text-slate-300 mt-2">Selected Month Net: PKR 0</p>
+            </div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collection Progress & Status Breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Monthly Collection Progress</h3>
+                <p class="text-xs text-slate-500">Percentage of expected fees collected for selected month</p>
+              </div>
+              <span id="dashProgressPercent" class="text-xl font-extrabold text-emerald-600">0%</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-4 overflow-hidden p-0.5 border border-slate-200">
+              <div id="dashProgressBar" class="bg-gradient-to-r from-emerald-500 to-emerald-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mt-5 pt-4 border-t border-slate-100 text-center">
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                <span class="text-xs font-semibold text-emerald-700 block">Fully Paid</span>
+                <span id="statusPaidCount" class="text-xl font-extrabold text-emerald-900">0</span>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100">
+                <span class="text-xs font-semibold text-amber-700 block">Partial Paid</span>
+                <span id="statusPartialCount" class="text-xl font-extrabold text-amber-900">0</span>
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-100">
+                <span class="text-xs font-semibold text-rose-700 block">Pending</span>
+                <span id="statusPendingCount" class="text-xl font-extrabold text-rose-900">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expense Summary Mini Card -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-bold text-slate-900">Expense Breakdown</h3>
+                <button onclick="navigate('expenses')" class="text-xs font-semibold text-emerald-600 hover:underline">Manage →</button>
+              </div>
+              <div class="space-y-3">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-slate-500">Overall Organization</p>
+                    <p class="text-[11px] text-slate-400">All-Time Total</p>
+                  </div>
+                  <span id="dashOverallExpTotal" class="text-sm font-extrabold text-slate-900">PKR 0</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-slate-500">Individual Member Aid/Exp</p>
+                    <p class="text-[11px] text-slate-400">All-Time Total</p>
+                  </div>
+                  <span id="dashIndExpTotal" class="text-sm font-extrabold text-rose-600">PKR 0</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-600">Grand Total Expenses</span>
+              <span id="dashGrandExpTotal" class="text-base font-extrabold text-rose-700">PKR 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Payments & Recent Expenses -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Recent Payments -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="text-base font-bold text-slate-900">Recent Collections</h3>
+              <button onclick="navigate('ledger')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">View Ledger →</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200/80">
+                    <th class="py-3 px-4">Member</th>
+                    <th class="py-3 px-4">Month</th>
+                    <th class="py-3 px-4">Amount</th>
+                    <th class="py-3 px-4 text-right">Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="dashRecentPayments" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Expenses -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="text-base font-bold text-slate-900">Recent Expenses</h3>
+              <button onclick="navigate('expenses')" class="text-xs font-semibold text-rose-600 hover:text-rose-700">All Expenses →</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200/80">
+                    <th class="py-3 px-4">Title / Member</th>
+                    <th class="py-3 px-4">Type</th>
+                    <th class="py-3 px-4">Amount</th>
+                    <th class="py-3 px-4 text-right">Date</th>
+                  </tr>
+                </thead>
+                <tbody id="dashRecentExpenses" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: MEMBERS DIRECTORY & SUPPORTER MANAGEMENT -->
+      <!-- ========================================================= -->
+      <section id="view-members" class="view-section hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Members Directory & Supporters</h1>
+            <p class="text-sm text-slate-500">Manage member profiles, toggle Supporter (Yes/No) inline, or add Supporter details</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="openUnitModal()" class="px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-sm font-semibold rounded-xl transition">
+              + Add Unit
+            </button>
+            <button onclick="openMemberModal()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+              + Add New Member
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Search Name / Phone / Supporter</label>
+            <input type="text" id="memberSearch" oninput="renderMembers()" placeholder="Type name..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Filter by Area</label>
+            <select id="memberAreaFilter" onchange="renderMembers()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="">All Areas</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Filter by Unit</label>
+            <select id="memberUnitFilter" onchange="renderMembers()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="">All Units</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Supporter Status</label>
+            <select id="memberSupporterFilter" onchange="renderMembers()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="">All (Yes & No)</option>
+              <option value="Yes">Supporter: Yes</option>
+              <option value="No">Supporter: No</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Members Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                  <th class="py-3.5 px-4">Member Name & Supporter Control</th>
+                  <th class="py-3.5 px-4">Unit & Area</th>
+                  <th class="py-3.5 px-4">Monthly Fee</th>
+                  <th class="py-3.5 px-4">Lifetime Paid</th>
+                  <th class="py-3.5 px-4">Ind. Expenses</th>
+                  <th class="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="membersTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3: UNITS & MEMBERS LIST (DEDICATED DIRECTORY) -->
+      <!-- ========================================================= -->
+      <section id="view-units" class="view-section hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Units & Members List</h1>
+            <p class="text-sm text-slate-500">Create organizational Units, assign Members, and print complete Unit-wise member rosters</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button onclick="window.print()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold rounded-xl transition flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              <span>Print List</span>
+            </button>
+            <button onclick="openMemberModal()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+              + Add Member to Unit
+            </button>
+            <button onclick="openUnitModal()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+              + Add New Unit
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Inline Add Unit Form + Search -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 no-print">
+          <form onsubmit="handleQuickUnitSubmit(event)" class="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-indigo-700">Quick Add Unit</h3>
+              <span class="text-xs text-slate-400">Registers unit for member assignment</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Unit Name / No. *</label>
+                <input type="text" id="quickUnitName" required placeholder="e.g., Unit-01" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Area Name *</label>
+                <input type="text" id="quickUnitArea" required placeholder="e.g., North Sector" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Description / In-Charge</label>
+                <input type="text" id="quickUnitDesc" placeholder="Optional notes" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition">
+                Save Unit
+              </button>
+            </div>
+          </form>
+
+          <!-- Filter Units -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">Search Units & Members</h3>
+              <input type="text" id="unitDirectorySearch" oninput="renderUnitsDirectory()" placeholder="Search unit, area, or member name..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>Total Registered Units:</span>
+              <span id="totalUnitsCountBadge" class="font-extrabold text-indigo-700 text-sm">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Units & Assigned Members Cards -->
+        <div id="unitsDirectoryContainer" class="space-y-4"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 4: MONTHLY LEDGER -->
+      <!-- ========================================================= -->
+      <section id="view-ledger" class="view-section hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Monthly Payment Ledger</h1>
+            <p class="text-sm text-slate-500">Track paid, partial, and pending member fees with inline Supporter controls</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button onclick="window.print()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold rounded-xl transition">
+              Print Ledger
+            </button>
+            <button onclick="navigate('add-payment')" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+              + Record Payment
+            </button>
+          </div>
+        </div>
+
+        <!-- Ledger Filters -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Select Month</label>
+            <input type="month" id="ledgerMonth" onchange="renderLedger()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Search Member</label>
+            <input type="text" id="ledgerSearch" oninput="renderLedger()" placeholder="Member or Supporter..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Unit Filter</label>
+            <select id="ledgerUnitFilter" onchange="renderLedger()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="">All Units</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Payment Status</label>
+            <select id="ledgerStatusFilter" onchange="renderLedger()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="">All Statuses</option>
+              <option value="Paid">Fully Paid</option>
+              <option value="Partial">Partial Paid</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Ledger Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                  <th class="py-3.5 px-4">Member Name & Supporter</th>
+                  <th class="py-3.5 px-4">Unit / Area</th>
+                  <th class="py-3.5 px-4">Monthly Fee</th>
+                  <th class="py-3.5 px-4">Paid</th>
+                  <th class="py-3.5 px-4">Balance</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right no-print">Quick Action</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 5: ADD PAYMENT -->
+      <!-- ========================================================= -->
+      <section id="view-add-payment" class="view-section hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Record Monthly Payment</h1>
+          <p class="text-sm text-slate-500">Enter member fee payment and generate printable receipt</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <form onsubmit="handlePaymentSubmit(event)" class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Select Member *</label>
+                <select id="payMemberSelect" required onchange="updatePaymentPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="">-- Choose Member --</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Payment For Month *</label>
+                <input type="month" id="payMonthInput" required onchange="updatePaymentPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+            </div>
+
+            <!-- Live Fee Summary Strip -->
+            <div id="payMemberFeeStrip" class="hidden grid grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div>
+                <span class="text-[11px] font-semibold text-slate-500 block">Monthly Fee</span>
+                <span id="stripMonthlyFee" class="text-sm sm:text-base font-extrabold text-slate-900">PKR 0</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-slate-500 block">Already Paid</span>
+                <span id="stripAlreadyPaid" class="text-sm sm:text-base font-extrabold text-emerald-600">PKR 0</span>
+              </div>
+              <div>
+                <span class="text-[11px] font-semibold text-slate-500 block">Remaining Due</span>
+                <span id="stripRemainingDue" class="text-sm sm:text-base font-extrabold text-amber-600">PKR 0</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Amount Received (PKR) *</label>
+                <input type="number" id="payAmountInput" required min="1" step="any" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Payment Date *</label>
+                <input type="date" id="payDateInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Payment Method *</label>
+                <select id="payMethodInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="Cash">Cash</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                  <option value="JazzCash">JazzCash</option>
+                  <option value="EasyPaisa">EasyPaisa</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Reference / Remarks</label>
+              <input type="text" id="payRemarksInput" placeholder="e.g., Slip #102, Paid via Supporter, etc." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button type="submit" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-md transition">
+                Save Payment & View Receipt
+              </button>
+              <button type="button" onclick="navigate('ledger')" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition">
+                Cancel
+              </button>
+            </div>
+          </form>
+
+          <!-- Helper Info Card -->
+          <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold">Quick Tip</span>
+              <h3 class="text-lg font-bold mt-3">Supporter Payments</h3>
+              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                If a member has a registered Supporter (Yes), the supporter's name will automatically appear on their payment receipt and monthly ledger statement.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700 text-xs space-y-1.5">
+              <p class="font-semibold text-emerald-400">Accepted Payment Channels:</p>
+              <p class="text-slate-300">• Cash Handover</p>
+              <p class="text-slate-300">• Direct Bank Transfer</p>
+              <p class="text-slate-300">• JazzCash / EasyPaisa Mobile Wallet</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 6: EXPENSES MANAGEMENT (INDIVIDUAL & OVERALL + SUMMARY) -->
+      <!-- ========================================================= -->
+      <section id="view-expenses" class="view-section hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Expenses Management & Summary</h1>
+            <p class="text-sm text-slate-500">Record Overall Organization Expenses & Individual Member Expenses with full summary breakdown</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button onclick="window.print()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold rounded-xl transition">
+              Print Expense Report
+            </button>
+          </div>
+        </div>
+
+        <!-- Expense Summary KPI Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Overall Expenses</p>
+            <h3 id="expSummaryOverall" class="text-2xl font-extrabold text-slate-900 mt-1">PKR 0</h3>
+            <p class="text-xs text-slate-500 mt-1">General / Community Expenses</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Individual Expenses</p>
+            <h3 id="expSummaryIndividual" class="text-2xl font-extrabold text-indigo-600 mt-1">PKR 0</h3>
+            <p class="text-xs text-slate-500 mt-1">Member-Specific Aid / Expenses</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Grand Total Expenses</p>
+            <h3 id="expSummaryGrand" class="text-2xl font-extrabold text-rose-600 mt-1">PKR 0</h3>
+            <p class="text-xs text-slate-500 mt-1">Combined Outflow</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Net Available Balance</p>
+            <h3 id="expSummaryNetCash" class="text-2xl font-extrabold text-emerald-600 mt-1">PKR 0</h3>
+            <p class="text-xs text-slate-500 mt-1">Total Received − Grand Expenses</p>
+          </div>
+        </div>
+
+        <!-- Add Expense Form & Individual Summary Side-by-Side -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 no-print">
+          <!-- Add Expense Form -->
+          <form onsubmit="handleExpenseSubmit(event)" class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="text-base font-bold text-slate-900">+ Add New Expense</h3>
+              <div class="flex rounded-xl bg-slate-100 p-1">
+                <button type="button" id="btnExpTypeOverall" onclick="setExpenseType('Overall')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-900 shadow-xs">
+                  Overall Expense
+                </button>
+                <button type="button" id="btnExpTypeIndividual" onclick="setExpenseType('Individual')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600">
+                  Individual Expense
+                </button>
+              </div>
+            </div>
+
+            <input type="hidden" id="expenseTypeInput" value="Overall">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div id="expenseMemberWrapper" class="hidden">
+                <label class="block text-xs font-bold uppercase text-indigo-700 mb-1.5">Select Member (Individual) *</label>
+                <select id="expenseMemberSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="">-- Choose Member --</option>
+                </select>
+              </div>
+
+              <div id="expenseTitleWrapper" class="sm:col-span-2">
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Expense Title / Category *</label>
+                <input type="text" id="expenseTitleInput" required placeholder="e.g., Office Rent, Event Refreshments, Medical Aid..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Amount (PKR) *</label>
+                <input type="number" id="expenseAmountInput" required min="1" step="any" placeholder="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-rose-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Expense Date *</label>
+                <input type="date" id="expenseDateInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Payment Method *</label>
+                <select id="expenseMethodInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                  <option value="Cash">Cash</option>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                  <option value="JazzCash">JazzCash</option>
+                  <option value="EasyPaisa">EasyPaisa</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Remarks / Description</label>
+              <input type="text" id="expenseRemarksInput" placeholder="Additional expense details or voucher reference..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+            </div>
+
+            <div class="pt-1 flex justify-end">
+              <button type="submit" class="px-6 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold rounded-xl shadow-sm transition">
+                Record Expense
+              </button>
+            </div>
+          </form>
+
+          <!-- Individual Member Expense Summary Card -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Individual Expense Summary</h3>
+                <p class="text-[11px] text-slate-500">Total expense recorded per member</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">Per Member</span>
+            </div>
+            <div id="individualExpenseSummaryList" class="space-y-2.5 overflow-y-auto max-h-72 flex-1 pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Expense Filters & Ledger Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+          <div class="p-4 border-b border-slate-100 grid grid-cols-1 sm:grid-cols-4 gap-3 no-print">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Filter Month</label>
+              <input type="month" id="expFilterMonth" onchange="renderExpenses()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Expense Type</label>
+              <select id="expFilterType" onchange="renderExpenses()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="">All Types (Overall & Individual)</option>
+                <option value="Overall">Overall Expense Only</option>
+                <option value="Individual">Individual Expense Only</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Filter Member</label>
+              <select id="expFilterMember" onchange="renderExpenses()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                <option value="">All Members</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button onclick="resetExpenseFilters()" class="w-full px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
+                Clear Filters
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                  <th class="py-3.5 px-4">Date</th>
+                  <th class="py-3.5 px-4">Type</th>
+                  <th class="py-3.5 px-4">Title / Category</th>
+                  <th class="py-3.5 px-4">Member (If Individual)</th>
+                  <th class="py-3.5 px-4">Method</th>
+                  <th class="py-3.5 px-4">Amount</th>
+                  <th class="py-3.5 px-4 text-right no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="expensesTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 7: FINANCIAL REPORTS -->
+      <!-- ========================================================= -->
+      <section id="view-reports" class="view-section hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Financial Reports & Statements</h1>
+            <p class="text-sm text-slate-500">Income vs Expenses analysis, CSV export, and individual member statements</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button onclick="exportFinancialCSV()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+              Export CSV Report
+            </button>
+            <button onclick="window.print()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl shadow-sm transition">
+              Print Report
+            </button>
+          </div>
+        </div>
+
+        <!-- Overall Balance Sheet Summary -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+            <span class="text-xs font-bold uppercase text-emerald-600">Total Collections (Income)</span>
+            <h3 id="repTotalIncome" class="text-2xl font-extrabold text-slate-900 mt-1">PKR 0</h3>
+            <p id="repPaymentCount" class="text-xs text-slate-500 mt-1">0 payment transactions</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+            <span class="text-xs font-bold uppercase text-rose-600">Total Expenses (Outflow)</span>
+            <h3 id="repTotalExpense" class="text-2xl font-extrabold text-slate-900 mt-1">PKR 0</h3>
+            <p id="repExpenseBreakdown" class="text-xs text-slate-500 mt-1">Overall: PKR 0 | Ind: PKR 0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+            <span class="text-xs font-bold uppercase text-indigo-600">Net Surplus / Cash Balance</span>
+            <h3 id="repNetSurplus" class="text-2xl font-extrabold text-emerald-700 mt-1">PKR 0</h3>
+            <p class="text-xs text-slate-500 mt-1">Available Organizational Funds</p>
+          </div>
+        </div>
+
+        <!-- Monthly Income vs Expense Table -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900">Month-by-Month Income & Expense Statement</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                  <th class="py-3.5 px-4">Month</th>
+                  <th class="py-3.5 px-4">Collections Received</th>
+                  <th class="py-3.5 px-4">Overall Expenses</th>
+                  <th class="py-3.5 px-4">Individual Expenses</th>
+                  <th class="py-3.5 px-4">Total Expenses</th>
+                  <th class="py-3.5 px-4">Net Monthly Balance</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyReportTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 8: AREA & UNIT SUMMARY -->
+      <!-- ========================================================= -->
+      <section id="view-area-summary" class="view-section hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Area & Unit Summary</h1>
+            <p class="text-sm text-slate-500">Performance breakdown across geographical areas and registered units</p>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 no-print">
+            <label for="areaSummaryMonth" class="text-xs font-semibold text-slate-500">Month:</label>
+            <input type="month" id="areaSummaryMonth" onchange="renderAreaSummary()" class="bg-transparent text-sm font-bold text-slate-800 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Area Breakdown -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-100">
+              <h3 class="text-base font-bold text-slate-900">Collection by Area</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                    <th class="py-3 px-4">Area</th>
+                    <th class="py-3 px-4">Members</th>
+                    <th class="py-3 px-4">Expected</th>
+                    <th class="py-3 px-4">Received</th>
+                    <th class="py-3 px-4">Rate</th>
+                  </tr>
+                </thead>
+                <tbody id="areaSummaryTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Unit Breakdown -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-100">
+              <h3 class="text-base font-bold text-slate-900">Collection by Unit</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                    <th class="py-3 px-4">Unit</th>
+                    <th class="py-3 px-4">Members</th>
+                    <th class="py-3 px-4">Expected</th>
+                    <th class="py-3 px-4">Received</th>
+                    <th class="py-3 px-4">Rate</th>
+                  </tr>
+                </thead>
+                <tbody id="unitSummaryTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 9: BACKUP, RESTORE & RESET APPLICATION -->
+      <!-- ========================================================= -->
+      <section id="view-backup" class="view-section hidden space-y-6">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Backup, Restore & Application Reset</h1>
+          <p class="text-sm text-slate-500">Export full JSON backups, restore previous records, or reset the entire application</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Backup & Restore Card -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-5">
+            <div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Data Safety</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-2">Backup & Restore Data</h3>
+              <p class="text-xs text-slate-500 mt-1">All members, supporters, units, payments, and expenses are stored locally in your browser.</p>
+            </div>
+
+            <div class="space-y-3">
+              <button onclick="downloadBackupJSON()" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Download Full Backup (.JSON)</span>
+              </button>
+
+              <label class="w-full py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold rounded-xl transition flex items-center justify-center gap-2 cursor-pointer border border-slate-300 border-dashed">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span>Restore from Backup File (.JSON)</span>
+                <input type="file" id="restoreFileInput" accept=".json" onchange="handleRestoreJSON(event)" class="hidden">
+              </label>
+            </div>
+          </div>
+
+          <!-- System Stats -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-4">
+            <h3 class="text-lg font-bold text-slate-900">System Storage Information</h3>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="text-xs text-slate-500 block">Registered Members</span>
+                <span id="sysStatMembers" class="text-lg font-extrabold text-slate-900">0</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="text-xs text-slate-500 block">Active Supporters</span>
+                <span id="sysStatSupporters" class="text-lg font-extrabold text-emerald-600">0</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="text-xs text-slate-500 block">Registered Units</span>
+                <span id="sysStatUnits" class="text-lg font-extrabold text-indigo-600">0</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+                <span class="text-xs text-slate-500 block">Payments & Expenses</span>
+                <span id="sysStatTxns" class="text-lg font-extrabold text-slate-900">0 / 0</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400">Storage Engine: Browser LocalStorage (Offline-First Persistent)</p>
+          </div>
+        </div>
+
+        <!-- DANGER ZONE: RESET APPLICATION -->
+        <div class="bg-rose-50/70 rounded-2xl p-6 border-2 border-rose-200 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-extrabold uppercase tracking-wider">Danger Zone</span>
+              <h3 class="text-lg font-extrabold text-rose-900">Reset Entire Application</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-rose-700 max-w-2xl">
+              This will permanently erase all Members, Supporters, Units, Monthly Payment Records, and Expenses from this browser. Download a backup first if you want to keep your records.
+            </p>
+          </div>
+          <button onclick="openResetModal()" class="px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold rounded-xl shadow-md transition shrink-0">
+            Reset Application Data
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Main Footer -->
+    <footer class="mt-12 border-t border-slate-200 bg-white py-4 px-6 text-center text-xs text-slate-500 no-print">
+      Application Powered by <span class="font-bold text-slate-800">Usman Qureshi</span> | Phone: <span class="font-semibold text-emerald-700">03463997211</span> | © 2026 All Rights Reserved
+    </footer>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: ADD / EDIT MEMBER (WITH SUPPORTER YES/NO & DETAILS) -->
+  <!-- ========================================================= -->
+  <div id="memberModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 id="memberModalTitle" class="text-base font-bold">Add New Member</h3>
+        <button onclick="closeMemberModal()" class="text-slate-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleMemberSubmit(event)" class="p-6 space-y-4">
+        <input type="hidden" id="editMemberId">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Individual Member Name *</label>
+            <input type="text" id="memNameInput" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Unit *</label>
+            <input type="text" id="memUnitInput" list="unitDatalist" required placeholder="Select or type Unit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <datalist id="unitDatalist"></datalist>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Area *</label>
+            <input type="text" id="memAreaInput" list="areaDatalist" required placeholder="Select or type Area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <datalist id="areaDatalist"></datalist>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Monthly Fee (PKR) *</label>
+            <input type="number" id="memFeeInput" required min="0" step="any" placeholder="1000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Phone / Contact</label>
+            <input type="text" id="memPhoneInput" placeholder="03XX-XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Joining Date</label>
+            <input type="date" id="memJoinDateInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+        </div>
+
+        <!-- Supporter Yes / No Option -->
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-emerald-900 block">Supporter Status</span>
+              <span class="text-[11px] text-emerald-700">Does this individual have a Supporter?</span>
+            </div>
+            <select id="memSupporterStatusInput" onchange="toggleMemberModalSupporterFields()" class="px-3.5 py-1.5 rounded-xl border border-emerald-300 bg-white text-sm font-bold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+
+          <div id="memModalSupporterFields" class="hidden pt-2 border-t border-emerald-200/80 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-emerald-900 mb-1">Supporter Name *</label>
+              <input type="text" id="memSupporterNameInput" placeholder="Supporter Full Name" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-emerald-900 mb-1">Supporter Phone</label>
+              <input type="text" id="memSupporterPhoneInput" placeholder="03XX-XXXXXXX" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-emerald-900 mb-1">Supporter Notes / Contribution Info</label>
+              <input type="text" id="memSupporterNotesInput" placeholder="e.g., Sponsors full monthly fee" class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white text-sm">
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeMemberModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm">Save Member</button>
+        </div>
+      </form>
     </div>
   </div>
-  <span class="admin">ADMIN PANEL</span>
-</header>
 
-<div class="content">
+  <!-- ========================================================= -->
+  <!-- MODAL 2: QUICK ADD / EDIT SUPPORTER MODAL (DIRECT FROM MEMBER ROW) -->
+  <!-- ========================================================= -->
+  <div id="supporterModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-emerald-700 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold">Add / Manage Supporter</h3>
+          <p id="supporterModalSubtitle" class="text-xs text-emerald-100">Member: -</p>
+        </div>
+        <button onclick="closeSupporterModal()" class="text-emerald-100 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
 
-<section class="page active" id="dashboard">
-  <div class="page-heading">
-    <div><h1>Dashboard Overview</h1><p>Welcome to SUIKHAL-QUMI-ETTIHAD management portal.</p></div>
-    <button class="btn btn-blue no-print" onclick="go('payment',navButtons()[3])">＋ Add New Payment</button>
-  </div>
-  <div class="toolbar no-print">
-    <div class="field compact"><label>REPORTING MONTH</label><input type="month" id="dashMonth" onchange="dashboard()"></div>
-    <button class="btn btn-green" onclick="memberModal()">＋ Add Member</button>
-  </div>
-  <div class="stats">
-    <div class="stat"><div class="stat-top"><span class="stat-label">TOTAL MEMBERS</span><span class="stat-icon ic-blue">♙</span></div><h2 id="sMembers">0</h2><small>Registered members</small></div>
-    <div class="stat"><div class="stat-top"><span class="stat-label">EXPECTED COLLECTION</span><span class="stat-icon ic-blue">▤</span></div><h2 id="sExpected">PKR 0</h2><small>Selected month</small></div>
-    <div class="stat"><div class="stat-top"><span class="stat-label">TOTAL RECEIVED</span><span class="stat-icon ic-green">✓</span></div><h2 id="sReceived">PKR 0</h2><small>Payments collected</small></div>
-    <div class="stat"><div class="stat-top"><span class="stat-label">OUTSTANDING</span><span class="stat-icon ic-orange">◷</span></div><h2 id="sPending">PKR 0</h2><small>Remaining payments</small></div>
-  </div>
-  <div class="grid-2">
-    <div class="panel">
-      <div class="panel-head"><div><h3>Collection Performance</h3><p>Monthly financial progress</p></div><span class="status partial" id="collectionRate">0%</span></div>
-      <div class="split"><b>Payment Collection</b><span id="progressAmount">PKR 0</span></div>
-      <div class="progress"><span id="progressBar"></span></div>
-      <div id="performanceInfo" class="muted"></div>
+      <form onsubmit="handleSupporterQuickSubmit(event)" class="p-6 space-y-4">
+        <input type="hidden" id="supporterTargetMemberId">
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Supporter Status</label>
+          <select id="quickSupporterStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold bg-white">
+            <option value="Yes">Yes (Active Supporter)</option>
+            <option value="No">No (Remove Supporter)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Supporter Name *</label>
+          <input type="text" id="quickSupporterName" required placeholder="Enter Supporter Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Supporter Phone Number</label>
+          <input type="text" id="quickSupporterPhone" placeholder="03XX-XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Support Details / Remarks</label>
+          <input type="text" id="quickSupporterNotes" placeholder="e.g., Monthly Sponsor / Guardian" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeSupporterModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-sm">Save Supporter</button>
+        </div>
+      </form>
     </div>
-    <div class="panel">
-      <div class="panel-head"><div><h3>Payment Status</h3><p>Members by payment status</p></div></div>
-      <div class="detail-grid">
-        <div class="detail-box"><small>FULLY PAID</small><b id="fullyPaid">0</b></div>
-        <div class="detail-box"><small>PARTIAL</small><b id="partPaid">0</b></div>
-        <div class="detail-box"><small>PENDING</small><b id="notPaid">0</b></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: ADD / EDIT UNIT MODAL -->
+  <!-- ========================================================= -->
+  <div id="unitModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-indigo-700 text-white flex items-center justify-between">
+        <h3 id="unitModalTitle" class="text-base font-bold">Add New Unit</h3>
+        <button onclick="closeUnitModal()" class="text-indigo-200 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleUnitModalSubmit(event)" class="p-6 space-y-4">
+        <input type="hidden" id="editUnitId">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Unit Name / Number *</label>
+          <input type="text" id="modalUnitName" required placeholder="e.g., Unit-01 / Ward A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Area Name *</label>
+          <input type="text" id="modalUnitArea" required placeholder="e.g., Central Zone" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Description / Unit Head</label>
+          <input type="text" id="modalUnitDesc" placeholder="Optional details" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeUnitModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl shadow-sm">Save Unit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: RESET APPLICATION CONFIRMATION MODAL -->
+  <!-- ========================================================= -->
+  <div id="resetModal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border-2 border-rose-300 overflow-hidden">
+      <div class="px-6 py-4 bg-rose-600 text-white flex items-center justify-between">
+        <h3 class="text-base font-extrabold flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <span>Confirm Application Reset</span>
+        </h3>
+        <button onclick="closeResetModal()" class="text-rose-100 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-slate-700 leading-relaxed">
+          You are about to wipe <strong class="text-rose-600">ALL application data</strong> (Members, Supporters, Units, Payments, and Expenses). This action cannot be undone unless you save a backup first.
+        </p>
+
+        <button type="button" onclick="downloadBackupJSON()" class="w-full py-2.5 px-4 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold rounded-xl transition">
+          ↓ Download Safety Backup Before Resetting
+        </button>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">Type <span class="text-rose-600 font-extrabold">RESET</span> below to confirm:</label>
+          <input type="text" id="resetConfirmInput" placeholder="Type RESET" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold uppercase focus:outline-none focus:ring-2 focus:ring-rose-500">
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeResetModal()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">Cancel</button>
+          <button type="button" onclick="executeApplicationReset()" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold rounded-xl shadow-sm">
+            Confirm & Reset Now
+          </button>
+        </div>
       </div>
     </div>
   </div>
-  <div class="panel">
-    <div class="panel-head"><div><h3>Recent Transactions</h3><p>Latest received payments</p></div><button class="btn btn-light no-print" onclick="go('ledger',navButtons()[2])">View Ledger →</button></div>
-    <div class="table-wrap"><table><thead><tr><th>Member</th><th>Month</th><th>Date</th><th>Method</th><th>Amount</th><th>Receipt</th></tr></thead><tbody id="recent"></tbody></table></div>
-  </div>
-</section>
 
-<section class="page" id="members">
-  <div class="page-heading"><div><h1>Members Directory</h1><p>Manage member profiles and individual monthly fees.</p></div><button class="btn btn-blue" onclick="memberModal()">＋ Add Member</button></div>
-  <div class="panel">
-    <div class="toolbar">
-      <div class="field"><label>SEARCH MEMBERS</label><input id="memberSearch" placeholder="Name, area, unit or member ID..." oninput="members()"></div>
-      <div class="field compact"><label>FILTER AREA</label><select id="areaFilter" onchange="members()"><option value="">All Areas</option></select></div>
+  <!-- ========================================================= -->
+  <!-- MODAL 5: PRINTABLE RECEIPT / MEMBER FINANCIAL STATEMENT MODAL -->
+  <!-- ========================================================= -->
+  <div id="printModalContainer" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div id="printModalCard" class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+      <div class="px-6 py-3.5 bg-slate-900 text-white flex items-center justify-between no-print">
+        <span id="printModalHeaderTitle" class="text-sm font-bold">Document Preview</span>
+        <div class="flex items-center gap-2">
+          <button onclick="printModalDocument()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg">
+            Print Document
+          </button>
+          <button onclick="closePrintModal()" class="p-1 text-slate-400 hover:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="printModalBody" class="p-6 sm:p-8"></div>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>Member</th><th>Area</th><th>Unit</th><th>Monthly Fee</th><th>Lifetime Received</th><th>Actions</th></tr></thead><tbody id="memberRows"></tbody></table></div>
-    <p class="muted" id="memberCount"></p>
   </div>
-</section>
 
-<section class="page" id="ledger">
-  <div class="page-heading"><div><h1>Monthly Payment Ledger</h1><p>Member-wise monthly payment status and balance.</p></div></div>
-  <div class="panel">
-    <div class="toolbar">
-      <div class="field compact"><label>SELECT MONTH</label><input type="month" id="ledgerMonth" onchange="ledger()"></div>
-      <div class="field"><label>SEARCH MEMBER</label><input id="ledgerSearch" placeholder="Search member..." oninput="ledger()"></div>
-      <button class="btn btn-light" onclick="print()">Print</button>
-    </div>
-    <div class="table-wrap"><table><thead><tr><th>Member</th><th>Area</th><th>Unit</th><th>Monthly Fee</th><th>Received</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead><tbody id="ledgerRows"></tbody></table></div>
-  </div>
-</section>
+  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT (SELF-CONTAINED OFFLINE-FIRST ERP) -->
+  <!-- ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'SUIKHAL_QUMI_ETTIHAD_ERP_V2';
 
-<section class="page" id="payment">
-  <div class="page-heading"><div><h1>Payment Entry</h1><p>Record a member's monthly contribution.</p></div></div>
-  <div class="panel form-panel">
-    <div class="panel-head"><div><h3>New Payment Transaction</h3><p>Complete all required payment information.</p></div><span class="status paid">PAYMENT ENTRY</span></div>
-    <div class="form-grid">
-      <div class="field"><label>SELECT MEMBER *</label><select id="payMember" onchange="paymentInfo()"><option value="">Choose Member</option></select></div>
-      <div class="field"><label>PAYMENT MONTH *</label><input type="month" id="payMonth" onchange="paymentInfo()"></div>
-      <div class="field"><label>MONTHLY FEE</label><input id="payFee" disabled placeholder="Automatic"></div>
-      <div class="field"><label>ALREADY RECEIVED</label><input id="payAlready" disabled></div>
-      <div class="field"><label>REMAINING BALANCE</label><input id="payBalance" disabled></div>
-      <div class="field"><label>PAYMENT AMOUNT (PKR) *</label><input type="number" id="payAmount" min=".01" step=".01" placeholder="Enter amount"></div>
-      <div class="field"><label>PAYMENT DATE *</label><input type="date" id="payDate"></div>
-      <div class="field"><label>PAYMENT METHOD</label><select id="payMethod"><option>Cash</option><option>Bank Transfer</option><option>JazzCash</option><option>EasyPaisa</option><option>Other</option></select></div>
-      <div class="field full"><label>REFERENCE / REMARKS</label><input id="payNote" placeholder="Optional remarks"></div>
-    </div>
-    <div class="modal-footer"><button class="btn btn-light" onclick="clearPayment()">Reset</button><button class="btn btn-green" onclick="savePayment()">✓ Confirm Payment</button></div>
-  </div>
-</section>
+    // Default Initial State
+    function getInitialState() {
+      const currentMonth = getCurrentMonthStr();
+      return {
+        units: [
+          { id: 'u1', name: 'Unit-01', area: 'Central Area', description: 'Main Community Sector' },
+          { id: 'u2', name: 'Unit-02', area: 'North Area', description: 'North Wing Block' }
+        ],
+        members: [
+          {
+            id: 'm1',
+            name: 'Muhammad Tariq',
+            unit: 'Unit-01',
+            area: 'Central Area',
+            monthlyFee: 1000,
+            phone: '0300-1234567',
+            joinDate: `${currentMonth}-01`,
+            isSupporter: 'Yes',
+            supporterName: 'Haji Abdul Rehman',
+            supporterPhone: '0321-7654321',
+            supporterNotes: 'Monthly Fee Supporter'
+          },
+          {
+            id: 'm2',
+            name: 'Kamran Ahmed',
+            unit: 'Unit-02',
+            area: 'North Area',
+            monthlyFee: 1500,
+            phone: '0333-9876543',
+            joinDate: `${currentMonth}-01`,
+            isSupporter: 'No',
+            supporterName: '',
+            supporterPhone: '',
+            supporterNotes: ''
+          }
+        ],
+        payments: [
+          {
+            id: 'p1',
+            memberId: 'm1',
+            month: currentMonth,
+            amount: 1000,
+            date: `${currentMonth}-05`,
+            method: 'Cash',
+            remarks: 'Paid via Supporter'
+          }
+        ],
+        expenses: [
+          {
+            id: 'e1',
+            type: 'Overall',
+            memberId: '',
+            title: 'Community Office Utilities & Stationery',
+            amount: 400,
+            date: `${currentMonth}-06`,
+            method: 'Cash',
+            remarks: 'Monthly office maintenance'
+          }
+        ]
+      };
+    }
 
-<section class="page" id="reports">
-  <div class="page-heading"><div><h1>Financial Reports</h1><p>Monthly collection and outstanding balance reports.</p></div></div>
-  <div class="panel">
-    <div class="toolbar">
-      <div class="field compact"><label>REPORT MONTH</label><input type="month" id="reportMonth" onchange="reports()"></div>
-      <button class="btn btn-green" onclick="exportCSV()">↓ Export CSV</button>
-      <button class="btn btn-light" onclick="print()">Print Report</button>
-    </div>
-    <div class="stats">
-      <div class="stat"><small>EXPECTED</small><h2 id="rExpected">0</h2></div>
-      <div class="stat"><small>RECEIVED</small><h2 id="rReceived">0</h2></div>
-      <div class="stat"><small>BALANCE</small><h2 id="rBalance">0</h2></div>
-      <div class="stat"><small>FULLY PAID</small><h2 id="rPaid">0</h2></div>
-    </div>
-    <div class="table-wrap"><table><thead><tr><th>Member</th><th>Area</th><th>Unit</th><th>Fee</th><th>Received</th><th>Balance</th><th>Status</th></tr></thead><tbody id="reportRows"></tbody></table></div>
-  </div>
-</section>
+    let appState = loadState();
 
-<section class="page" id="areas">
-  <div class="page-heading"><div><h1>Area-wise Summary</h1><p>Compare collections across registered areas.</p></div></div>
-  <div class="panel">
-    <div class="toolbar"><div class="field compact"><label>SELECT MONTH</label><input type="month" id="areaMonth" onchange="areaSummary()"></div></div>
-    <div class="table-wrap"><table><thead><tr><th>Area</th><th>Members</th><th>Expected</th><th>Received</th><th>Balance</th><th>Collection %</th></tr></thead><tbody id="areaRows"></tbody></table></div>
-  </div>
-</section>
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const initial = getInitialState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+          return initial;
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          units: Array.isArray(parsed.units) ? parsed.units : [],
+          members: Array.isArray(parsed.members) ? parsed.members : [],
+          payments: Array.isArray(parsed.payments) ? parsed.payments : [],
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+        };
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        return getInitialState();
+      }
+    }
 
-<section class="page" id="backup">
-  <div class="page-heading"><div><h1>Backup & Restore</h1><p>Protect your organization records.</p></div></div>
-  <div class="panel">
-    <h3>Download Full Backup</h3>
-    <p class="muted">All members and payment transactions will be saved in a JSON file.</p>
-    <button class="btn btn-blue" onclick="backup()">↓ Download Backup</button>
-    <hr>
-    <h3>Restore Existing Backup</h3>
-    <p class="muted">Select a previously downloaded JSON backup.</p>
-    <input type="file" id="restoreFile" accept=".json">
-    <br><br><button class="btn btn-green" onclick="restore()">Restore Data</button>
-    <hr>
-    <h3>System Information</h3>
-    <p class="muted">Registered Members: <b id="backupMembers">0</b></p>
-    <p class="muted">Recorded Payments: <b id="backupPayments">0</b></p>
-    <p class="muted">Storage: Browser Local Storage</p>
-  </div>
-</section>
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Storage quota warning! Please download a backup.', 'error');
+      }
+    }
 
-</div>
-<footer class="footer">
-  <strong>SUIKHAL-QUMI-ETTIHAD</strong>
-  <div>Professional Monthly Payment Management ERP</div>
-  <div>Application Powered by <strong>Usman Qureshi</strong></div>
-  <div>Phone: <a href="tel:03463997211">03463997211</a></div>
-  <small>© 2026 All Rights Reserved</small>
-</footer>
-</main>
-</div>
+    // Utility Helpers
+    function getCurrentMonthStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      return `${y}-${m}`;
+    }
 
-<div class="modal" id="memberModal">
-  <div class="modal-box">
-    <div class="modal-head"><h2 id="memberTitle">Add New Member</h2><button class="close" onclick="hide('memberModal')">✕</button></div>
-    <input type="hidden" id="editId">
-    <div class="form-grid">
-      <div class="field"><label>MEMBER NAME *</label><input id="mName" placeholder="Full name"></div>
-      <div class="field"><label>AREA *</label><input id="mArea" placeholder="Area name"></div>
-      <div class="field"><label>UNIT *</label><input id="mUnit" placeholder="Unit / House number"></div>
-      <div class="field"><label>INDIVIDUAL MONTHLY FEE *</label><input id="mFee" type="number" min="0" step=".01" placeholder="PKR"></div>
-      <div class="field"><label>JOINING DATE</label><input id="mJoin" type="date"></div>
-    </div>
-    <div class="modal-footer"><button class="btn btn-light" onclick="hide('memberModal')">Cancel</button><button class="btn btn-blue" onclick="saveMember()">Save Member</button></div>
-  </div>
-</div>
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
-<div class="modal" id="detailModal">
-  <div class="modal-box">
-    <div class="modal-head"><h2>Member Financial Statement</h2><button class="close" onclick="hide('detailModal')">✕</button></div>
-    <div id="detailContent"></div>
-    <div class="modal-footer"><button class="btn btn-light" onclick="hide('detailModal')">Close</button><button class="btn btn-blue" onclick="print()">Print Statement</button></div>
-  </div>
-</div>
+    function formatPKR(num) {
+      const val = Number(num) || 0;
+      return 'PKR ' + val.toLocaleString('en-PK', { maximumFractionDigits: 0 });
+    }
 
-<div class="modal" id="receiptModal">
-  <div class="modal-box">
-    <div class="modal-head"><h2>Payment Receipt</h2><button class="close" onclick="hide('receiptModal')">✕</button></div>
-    <div id="receiptContent"></div>
-    <div class="modal-footer"><button class="btn btn-light" onclick="hide('receiptModal')">Close</button><button class="btn btn-blue" onclick="print()">Print Receipt</button></div>
-  </div>
-</div>
+    function formatMonthLabel(ym) {
+      if (!ym || !ym.includes('-')) return ym || '-';
+      const [y, m] = ym.split('-');
+      const date = new Date(Number(y), Number(m) - 1, 1);
+      return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    }
 
-<script src="script.js"></script>
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function genId(prefix) {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-600 text-white border-rose-700'
+        : type === 'info'
+          ? 'bg-slate-800 text-white border-slate-700'
+          : 'bg-emerald-600 text-white border-emerald-700';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${colors}`;
+      toast.innerHTML = `<span>${escapeHTML(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Navigation & Sidebar
+    function toggleSidebar(forceState) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const isClosed = sidebar.classList.contains('-translate-x-full');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : isClosed;
+
+      if (shouldOpen) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function navigate(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.nav === viewName) {
+          btn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+        }
+      });
+
+      toggleSidebar(false);
+      refreshAllDropdowns();
+
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'members') renderMembers();
+      if (viewName === 'units') renderUnitsDirectory();
+      if (viewName === 'ledger') renderLedger();
+      if (viewName === 'add-payment') updatePaymentPreview();
+      if (viewName === 'expenses') renderExpenses();
+      if (viewName === 'reports') renderReports();
+      if (viewName === 'area-summary') renderAreaSummary();
+      if (viewName === 'backup') renderSystemStats();
+    }
+
+    // Populate Dropdowns & Datalists dynamically
+    function refreshAllDropdowns() {
+      const areas = [...new Set([
+        ...appState.units.map(u => u.area),
+        ...appState.members.map(m => m.area)
+      ].filter(Boolean))].sort();
+
+      const units = [...new Set([
+        ...appState.units.map(u => u.name),
+        ...appState.members.map(m => m.unit)
+      ].filter(Boolean))].sort();
+
+      // Datalists in Member Modal
+      const unitDatalist = document.getElementById('unitDatalist');
+      if (unitDatalist) unitDatalist.innerHTML = units.map(u => `<option value="${escapeHTML(u)}">`).join('');
+
+      const areaDatalist = document.getElementById('areaDatalist');
+      if (areaDatalist) areaDatalist.innerHTML = areas.map(a => `<option value="${escapeHTML(a)}">`).join('');
+
+      // Member Area & Unit filters
+      const memAreaFilter = document.getElementById('memberAreaFilter');
+      if (memAreaFilter) {
+        const cur = memAreaFilter.value;
+        memAreaFilter.innerHTML = `<option value="">All Areas</option>` + areas.map(a => `<option value="${escapeHTML(a)}">${escapeHTML(a)}</option>`).join('');
+        memAreaFilter.value = cur;
+      }
+
+      const memUnitFilter = document.getElementById('memberUnitFilter');
+      if (memUnitFilter) {
+        const cur = memUnitFilter.value;
+        memUnitFilter.innerHTML = `<option value="">All Units</option>` + units.map(u => `<option value="${escapeHTML(u)}">${escapeHTML(u)}</option>`).join('');
+        memUnitFilter.value = cur;
+      }
+
+      // Ledger Unit filter
+      const ledgerUnitFilter = document.getElementById('ledgerUnitFilter');
+      if (ledgerUnitFilter) {
+        const cur = ledgerUnitFilter.value;
+        ledgerUnitFilter.innerHTML = `<option value="">All Units</option>` + units.map(u => `<option value="${escapeHTML(u)}">${escapeHTML(u)}</option>`).join('');
+        ledgerUnitFilter.value = cur;
+      }
+
+      // Member selects (Add Payment, Add Expense, Filter Expense)
+      const memberOptions = appState.members
+        .slice()
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map(m => `<option value="${m.id}">${escapeHTML(m.name)} (${escapeHTML(m.unit)} - ${escapeHTML(m.area)})</option>`)
+        .join('');
+
+      const payMemberSelect = document.getElementById('payMemberSelect');
+      if (payMemberSelect) {
+        const cur = payMemberSelect.value;
+        payMemberSelect.innerHTML = `<option value="">-- Choose Member --</option>` + memberOptions;
+        if (cur) payMemberSelect.value = cur;
+      }
+
+      const expenseMemberSelect = document.getElementById('expenseMemberSelect');
+      if (expenseMemberSelect) {
+        const cur = expenseMemberSelect.value;
+        expenseMemberSelect.innerHTML = `<option value="">-- Choose Member --</option>` + memberOptions;
+        if (cur) expenseMemberSelect.value = cur;
+      }
+
+      const expFilterMember = document.getElementById('expFilterMember');
+      if (expFilterMember) {
+        const cur = expFilterMember.value;
+        expFilterMember.innerHTML = `<option value="">All Members</option>` + memberOptions;
+        if (cur) expFilterMember.value = cur;
+      }
+    }
+
+    // =========================================================
+    // SUPPORTER INLINE TOGGLE & QUICK MODAL
+    // =========================================================
+    function renderSupporterBadgeControl(member) {
+      const isYes = member.isSupporter === 'Yes';
+      return `
+        <div class="inline-flex flex-wrap items-center gap-1.5 ml-0 sm:ml-2 mt-1 sm:mt-0">
+          <span class="inline-flex items-center rounded-lg border text-[11px] font-bold overflow-hidden ${isYes ? 'border-emerald-300 bg-emerald-50 text-emerald-800' : 'border-slate-200 bg-slate-100 text-slate-600'}">
+            <span class="px-1.5 py-0.5">Supporter:</span>
+            <button type="button" onclick="toggleSupporterYesNo('${member.id}', 'Yes')" class="px-1.5 py-0.5 transition ${isYes ? 'bg-emerald-600 text-white' : 'hover:bg-slate-200 text-slate-600'}" title="Set Supporter Yes">Yes</button>
+            <button type="button" onclick="toggleSupporterYesNo('${member.id}', 'No')" class="px-1.5 py-0.5 transition ${!isYes ? 'bg-slate-700 text-white' : 'hover:bg-emerald-100 text-emerald-800'}" title="Set Supporter No">No</button>
+          </span>
+          <button type="button" onclick="openSupporterModal('${member.id}')" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
+            ${isYes && member.supporterName ? `✎ ${escapeHTML(member.supporterName)}` : '+ Add Supporter'}
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleSupporterYesNo(memberId, status) {
+      const member = appState.members.find(m => m.id === memberId);
+      if (!member) return;
+      member.isSupporter = status;
+      saveState();
+
+      if (status === 'Yes' && !member.supporterName) {
+        openSupporterModal(memberId);
+      } else {
+        showToast(`${member.name}: Supporter set to ${status}`);
+      }
+      rerenderActiveView();
+    }
+
+    function openSupporterModal(memberId) {
+      const member = appState.members.find(m => m.id === memberId);
+      if (!member) return;
+      document.getElementById('supporterTargetMemberId').value = member.id;
+      document.getElementById('supporterModalSubtitle').textContent = `Member: ${member.name} (${member.unit})`;
+      document.getElementById('quickSupporterStatus').value = 'Yes';
+      document.getElementById('quickSupporterName').value = member.supporterName || '';
+      document.getElementById('quickSupporterPhone').value = member.supporterPhone || '';
+      document.getElementById('quickSupporterNotes').value = member.supporterNotes || '';
+
+      const modal = document.getElementById('supporterModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSupporterModal() {
+      const modal = document.getElementById('supporterModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleSupporterQuickSubmit(e) {
+      e.preventDefault();
+      const memberId = document.getElementById('supporterTargetMemberId').value;
+      const member = appState.members.find(m => m.id === memberId);
+      if (!member) return;
+
+      const status = document.getElementById('quickSupporterStatus').value;
+      member.isSupporter = status;
+      if (status === 'Yes') {
+        member.supporterName = document.getElementById('quickSupporterName').value.trim();
+        member.supporterPhone = document.getElementById('quickSupporterPhone').value.trim();
+        member.supporterNotes = document.getElementById('quickSupporterNotes').value.trim();
+      } else {
+        member.supporterName = '';
+        member.supporterPhone = '';
+        member.supporterNotes = '';
+      }
+
+      saveState();
+      closeSupporterModal();
+      showToast(`Supporter updated for ${member.name}`);
+      rerenderActiveView();
+    }
+
+    // =========================================================
+    // MEMBER MODAL & CRUD
+    // =========================================================
+    function openMemberModal(memberId = null, prefillUnit = '', prefillArea = '') {
+      refreshAllDropdowns();
+      const modal = document.getElementById('memberModal');
+      const title = document.getElementById('memberModalTitle');
+
+      if (memberId) {
+        const m = appState.members.find(x => x.id === memberId);
+        if (!m) return;
+        title.textContent = 'Edit Member & Supporter';
+        document.getElementById('editMemberId').value = m.id;
+        document.getElementById('memNameInput').value = m.name;
+        document.getElementById('memUnitInput').value = m.unit;
+        document.getElementById('memAreaInput').value = m.area;
+        document.getElementById('memFeeInput').value = m.monthlyFee;
+        document.getElementById('memPhoneInput').value = m.phone || '';
+        document.getElementById('memJoinDateInput').value = m.joinDate || getTodayStr();
+        document.getElementById('memSupporterStatusInput').value = m.isSupporter || 'No';
+        document.getElementById('memSupporterNameInput').value = m.supporterName || '';
+        document.getElementById('memSupporterPhoneInput').value = m.supporterPhone || '';
+        document.getElementById('memSupporterNotesInput').value = m.supporterNotes || '';
+      } else {
+        title.textContent = 'Add New Member';
+        document.getElementById('editMemberId').value = '';
+        document.getElementById('memNameInput').value = '';
+        document.getElementById('memUnitInput').value = prefillUnit || '';
+        document.getElementById('memAreaInput').value = prefillArea || '';
+        document.getElementById('memFeeInput').value = '';
+        document.getElementById('memPhoneInput').value = '';
+        document.getElementById('memJoinDateInput').value = getTodayStr();
+        document.getElementById('memSupporterStatusInput').value = 'No';
+        document.getElementById('memSupporterNameInput').value = '';
+        document.getElementById('memSupporterPhoneInput').value = '';
+        document.getElementById('memSupporterNotesInput').value = '';
+      }
+
+      toggleMemberModalSupporterFields();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMemberModal() {
+      const modal = document.getElementById('memberModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleMemberModalSupporterFields() {
+      const val = document.getElementById('memSupporterStatusInput').value;
+      const box = document.getElementById('memModalSupporterFields');
+      const nameInput = document.getElementById('memSupporterNameInput');
+      if (val === 'Yes') {
+        box.classList.remove('hidden');
+        nameInput.required = true;
+      } else {
+        box.classList.add('hidden');
+        nameInput.required = false;
+      }
+    }
+
+    function handleMemberSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editMemberId').value;
+      const name = document.getElementById('memNameInput').value.trim();
+      const unit = document.getElementById('memUnitInput').value.trim();
+      const area = document.getElementById('memAreaInput').value.trim();
+      const monthlyFee = Number(document.getElementById('memFeeInput').value) || 0;
+      const phone = document.getElementById('memPhoneInput').value.trim();
+      const joinDate = document.getElementById('memJoinDateInput').value || getTodayStr();
+      const isSupporter = document.getElementById('memSupporterStatusInput').value;
+      const supporterName = isSupporter === 'Yes' ? document.getElementById('memSupporterNameInput').value.trim() : '';
+      const supporterPhone = isSupporter === 'Yes' ? document.getElementById('memSupporterPhoneInput').value.trim() : '';
+      const supporterNotes = isSupporter === 'Yes' ? document.getElementById('memSupporterNotesInput').value.trim() : '';
+
+      // Auto-register Unit if it doesn't exist yet
+      if (unit && !appState.units.some(u => u.name.toLowerCase() === unit.toLowerCase())) {
+        appState.units.push({
+          id: genId('u'),
+          name: unit,
+          area: area || 'General Area',
+          description: 'Auto-created via member registration'
+        });
+      }
+
+      if (id) {
+        const idx = appState.members.findIndex(m => m.id === id);
+        if (idx !== -1) {
+          appState.members[idx] = {
+            ...appState.members[idx],
+            name, unit, area, monthlyFee, phone, joinDate,
+            isSupporter, supporterName, supporterPhone, supporterNotes
+          };
+          showToast('Member updated successfully');
+        }
+      } else {
+        appState.members.push({
+          id: genId('m'),
+          name, unit, area, monthlyFee, phone, joinDate,
+          isSupporter, supporterName, supporterPhone, supporterNotes
+        });
+        showToast('New member registered successfully');
+      }
+
+      saveState();
+      closeMemberModal();
+      refreshAllDropdowns();
+      rerenderActiveView();
+    }
+
+    function deleteMember(memberId) {
+      const m = appState.members.find(x => x.id === memberId);
+      if (!m) return;
+      appState.members = appState.members.filter(x => x.id !== memberId);
+      saveState();
+      showToast(`Member "${m.name}" removed`, 'info');
+      refreshAllDropdowns();
+      rerenderActiveView();
+    }
+
+    // =========================================================
+    // UNITS MANAGEMENT & UNITS + MEMBERS LIST
+    // =========================================================
+    function openUnitModal(unitId = null) {
+      const modal = document.getElementById('unitModal');
+      const title = document.getElementById('unitModalTitle');
+      if (unitId) {
+        const u = appState.units.find(x => x.id === unitId);
+        if (!u) return;
+        title.textContent = 'Edit Unit';
+        document.getElementById('editUnitId').value = u.id;
+        document.getElementById('modalUnitName').value = u.name;
+        document.getElementById('modalUnitArea').value = u.area;
+        document.getElementById('modalUnitDesc').value = u.description || '';
+      } else {
+        title.textContent = 'Add New Unit';
+        document.getElementById('editUnitId').value = '';
+        document.getElementById('modalUnitName').value = '';
+        document.getElementById('modalUnitArea').value = '';
+        document.getElementById('modalUnitDesc').value = '';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUnitModal() {
+      const modal = document.getElementById('unitModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleUnitModalSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editUnitId').value;
+      const name = document.getElementById('modalUnitName').value.trim();
+      const area = document.getElementById('modalUnitArea').value.trim();
+      const description = document.getElementById('modalUnitDesc').value.trim();
+
+      if (id) {
+        const idx = appState.units.findIndex(u => u.id === id);
+        if (idx !== -1) {
+          const oldName = appState.units[idx].name;
+          appState.units[idx] = { ...appState.units[idx], name, area, description };
+          // Update assigned members unit name if renamed
+          appState.members.forEach(m => {
+            if (m.unit === oldName) {
+              m.unit = name;
+              if (area) m.area = area;
+            }
+          });
+          showToast('Unit updated');
+        }
+      } else {
+        if (appState.units.some(u => u.name.toLowerCase() === name.toLowerCase())) {
+          showToast('Unit with this name already exists!', 'error');
+          return;
+        }
+        appState.units.push({ id: genId('u'), name, area, description });
+        showToast('New Unit added');
+      }
+
+      saveState();
+      closeUnitModal();
+      refreshAllDropdowns();
+      rerenderActiveView();
+    }
+
+    function handleQuickUnitSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('quickUnitName').value.trim();
+      const area = document.getElementById('quickUnitArea').value.trim();
+      const description = document.getElementById('quickUnitDesc').value.trim();
+
+      if (appState.units.some(u => u.name.toLowerCase() === name.toLowerCase())) {
+        showToast('Unit already exists!', 'error');
+        return;
+      }
+
+      appState.units.push({ id: genId('u'), name, area, description });
+      saveState();
+      e.target.reset();
+      showToast(`Unit "${name}" added`);
+      refreshAllDropdowns();
+      renderUnitsDirectory();
+    }
+
+    function deleteUnit(unitId) {
+      const u = appState.units.find(x => x.id === unitId);
+      if (!u) return;
+      appState.units = appState.units.filter(x => x.id !== unitId);
+      saveState();
+      showToast(`Unit "${u.name}" deleted`, 'info');
+      refreshAllDropdowns();
+      renderUnitsDirectory();
+    }
+
+    function renderUnitsDirectory() {
+      const container = document.getElementById('unitsDirectoryContainer');
+      const query = (document.getElementById('unitDirectorySearch').value || '').toLowerCase().trim();
+
+      // Combine registered units + any orphan unit names on members
+      const unitMap = new Map();
+      appState.units.forEach(u => {
+        unitMap.set(u.name.toLowerCase(), { ...u, members: [] });
+      });
+
+      appState.members.forEach(m => {
+        const key = (m.unit || 'Unassigned').toLowerCase();
+        if (!unitMap.has(key)) {
+          unitMap.set(key, {
+            id: null,
+            name: m.unit || 'Unassigned',
+            area: m.area || 'General',
+            description: '',
+            members: []
+          });
+        }
+        unitMap.get(key).members.push(m);
+      });
+
+      const allUnits = Array.from(unitMap.values());
+      document.getElementById('totalUnitsCountBadge').textContent = allUnits.length;
+
+      const filtered = allUnits.filter(u => {
+        if (!query) return true;
+        const unitMatch = u.name.toLowerCase().includes(query) || (u.area || '').toLowerCase().includes(query);
+        const memberMatch = u.members.some(m =>
+          m.name.toLowerCase().includes(query) || (m.supporterName || '').toLowerCase().includes(query)
+        );
+        return unitMatch || memberMatch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200/80 text-slate-500">
+            No units or members match your search. Click <strong>+ Add New Unit</strong> to create one.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(u => {
+        const unitMonthlyTotal = u.members.reduce((sum, m) => sum + (Number(m.monthlyFee) || 0), 0);
+        const supporterCount = u.members.filter(m => m.isSupporter === 'Yes').length;
+
+        const memberRows = u.members.length === 0
+          ? `<tr><td colspan="5" class="py-5 px-4 text-center text-xs text-slate-400">No members assigned to this unit yet.</td></tr>`
+          : u.members.map((m, idx) => `
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-semibold text-slate-700">${idx + 1}</td>
+                <td class="py-3 px-4">
+                  <div class="flex flex-wrap items-center">
+                    <span class="font-bold text-slate-900">${escapeHTML(m.name)}</span>
+                    ${renderSupporterBadgeControl(m)}
+                  </div>
+                  ${m.phone ? `<div class="text-[11px] text-slate-400 mt-0.5">${escapeHTML(m.phone)}</div>` : ''}
+                </td>
+                <td class="py-3 px-4 text-xs text-slate-600">${escapeHTML(m.area)}</td>
+                <td class="py-3 px-4 font-bold text-slate-900">${formatPKR(m.monthlyFee)}</td>
+                <td class="py-3 px-4 text-right no-print">
+                  <button onclick="openMemberModal('${m.id}')" class="text-xs font-semibold text-indigo-600 hover:underline mr-2">Edit</button>
+                  <button onclick="openMemberStatement('${m.id}')" class="text-xs font-semibold text-emerald-600 hover:underline">Statement</button>
+                </td>
+              </tr>
+            `).join('');
+
+        return `
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="p-4 sm:p-5 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs font-extrabold">${escapeHTML(u.name)}</span>
+                  <span class="text-sm font-bold text-emerald-400">${escapeHTML(u.area)}</span>
+                </div>
+                ${u.description ? `<p class="text-xs text-slate-400 mt-1">${escapeHTML(u.description)}</p>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="text-xs bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700">
+                  Members: <strong class="text-white">${u.members.length}</strong> | Supporters: <strong class="text-emerald-400">${supporterCount}</strong> | Monthly Target: <strong class="text-amber-300">${formatPKR(unitMonthlyTotal)}</strong>
+                </div>
+                <div class="flex items-center gap-1.5 no-print">
+                  <button onclick="openMemberModal(null, '${escapeHTML(u.name)}', '${escapeHTML(u.area)}')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition">
+                    + Add Member
+                  </button>
+                  ${u.id ? `
+                    <button onclick="openUnitModal('${u.id}')" class="px-2.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold rounded-lg">Edit</button>
+                    <button onclick="deleteUnit('${u.id}')" class="px-2.5 py-1.5 bg-rose-600/80 hover:bg-rose-600 text-white text-xs font-semibold rounded-lg">Delete</button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                    <th class="py-2.5 px-4 w-12">#</th>
+                    <th class="py-2.5 px-4">Member Name & Supporter Status</th>
+                    <th class="py-2.5 px-4">Area</th>
+                    <th class="py-2.5 px-4">Monthly Fee</th>
+                    <th class="py-2.5 px-4 text-right no-print">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">${memberRows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // RENDER MEMBERS DIRECTORY
+    // =========================================================
+    function renderMembers() {
+      const tbody = document.getElementById('membersTableBody');
+      const search = (document.getElementById('memberSearch').value || '').toLowerCase().trim();
+      const areaFilter = document.getElementById('memberAreaFilter').value;
+      const unitFilter = document.getElementById('memberUnitFilter').value;
+      const supFilter = document.getElementById('memberSupporterFilter').value;
+
+      const filtered = appState.members.filter(m => {
+        if (areaFilter && m.area !== areaFilter) return false;
+        if (unitFilter && m.unit !== unitFilter) return false;
+        if (supFilter && (m.isSupporter || 'No') !== supFilter) return false;
+        if (search) {
+          const hay = `${m.name} ${m.phone || ''} ${m.unit} ${m.area} ${m.supporterName || ''}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 px-4 text-center text-slate-400">No members found matching your filters.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(m => {
+        const lifetimePaid = appState.payments
+          .filter(p => p.memberId === m.id)
+          .reduce((s, p) => s + (Number(p.amount) || 0), 0);
+
+        const indExpenses = appState.expenses
+          .filter(e => e.type === 'Individual' && e.memberId === m.id)
+          .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3.5 px-4">
+              <div class="flex flex-wrap items-center">
+                <span class="font-bold text-slate-900 text-sm">${escapeHTML(m.name)}</span>
+                ${renderSupporterBadgeControl(m)}
+              </div>
+              <div class="text-xs text-slate-500 mt-1 flex flex-wrap gap-3">
+                ${m.phone ? `<span>📞 ${escapeHTML(m.phone)}</span>` : ''}
+                ${m.isSupporter === 'Yes' && m.supporterPhone ? `<span class="text-emerald-700 font-medium">Supporter Tel: ${escapeHTML(m.supporterPhone)}</span>` : ''}
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold text-xs">${escapeHTML(m.unit)}</span>
+              <span class="block text-xs text-slate-500 mt-0.5">${escapeHTML(m.area)}</span>
+            </td>
+            <td class="py-3.5 px-4 font-bold text-slate-900">${formatPKR(m.monthlyFee)}</td>
+            <td class="py-3.5 px-4 font-bold text-emerald-600">${formatPKR(lifetimePaid)}</td>
+            <td class="py-3.5 px-4 font-bold text-rose-600">${formatPKR(indExpenses)}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1.5">
+              <button onclick="openMemberStatement('${m.id}')" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-lg">Statement</button>
+              <button onclick="openMemberModal('${m.id}')" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">Edit</button>
+              <button onclick="deleteMember('${m.id}')" class="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-lg">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // MONTHLY LEDGER & ADD PAYMENT
+    // =========================================================
+    function renderLedger() {
+      const month = document.getElementById('ledgerMonth').value || getCurrentMonthStr();
+      const search = (document.getElementById('ledgerSearch').value || '').toLowerCase().trim();
+      const unitFilter = document.getElementById('ledgerUnitFilter').value;
+      const statusFilter = document.getElementById('ledgerStatusFilter').value;
+      const tbody = document.getElementById('ledgerTableBody');
+
+      const rows = appState.members.map(m => {
+        const paid = appState.payments
+          .filter(p => p.memberId === m.id && p.month === month)
+          .reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        const fee = Number(m.monthlyFee) || 0;
+        const balance = Math.max(0, fee - paid);
+        let status = 'Pending';
+        if (paid >= fee && fee > 0) status = 'Paid';
+        else if (paid > 0) status = 'Partial';
+        return { member: m, fee, paid, balance, status };
+      }).filter(item => {
+        if (unitFilter && item.member.unit !== unitFilter) return false;
+        if (statusFilter && item.status !== statusFilter) return false;
+        if (search) {
+          const hay = `${item.member.name} ${item.member.supporterName || ''} ${item.member.unit} ${item.member.area}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 px-4 text-center text-slate-400">No ledger entries found for ${formatMonthLabel(month)}.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const badge = r.status === 'Paid'
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Fully Paid</span>`
+          : r.status === 'Partial'
+            ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Partial</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Pending</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3.5 px-4">
+              <div class="flex flex-wrap items-center">
+                <span class="font-bold text-slate-900">${escapeHTML(r.member.name)}</span>
+                ${renderSupporterBadgeControl(r.member)}
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-xs">
+              <span class="font-bold text-indigo-700">${escapeHTML(r.member.unit)}</span>
+              <span class="block text-slate-500">${escapeHTML(r.member.area)}</span>
+            </td>
+            <td class="py-3.5 px-4 font-semibold text-slate-800">${formatPKR(r.fee)}</td>
+            <td class="py-3.5 px-4 font-bold text-emerald-600">${formatPKR(r.paid)}</td>
+            <td class="py-3.5 px-4 font-bold ${r.balance > 0 ? 'text-amber-600' : 'text-slate-400'}">${formatPKR(r.balance)}</td>
+            <td class="py-3.5 px-4">${badge}</td>
+            <td class="py-3.5 px-4 text-right no-print whitespace-nowrap space-x-1">
+              ${r.balance > 0 ? `<button onclick="quickPayForMember('${r.member.id}', '${month}', ${r.balance})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg">Pay Due</button>` : ''}
+              <button onclick="openMemberStatement('${r.member.id}')" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">Statement</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function quickPayForMember(memberId, month, suggestedAmount) {
+      navigate('add-payment');
+      document.getElementById('payMemberSelect').value = memberId;
+      document.getElementById('payMonthInput').value = month;
+      document.getElementById('payAmountInput').value = suggestedAmount;
+      updatePaymentPreview();
+    }
+
+    function updatePaymentPreview() {
+      const memberId = document.getElementById('payMemberSelect').value;
+      const month = document.getElementById('payMonthInput').value || getCurrentMonthStr();
+      const strip = document.getElementById('payMemberFeeStrip');
+
+      const member = appState.members.find(m => m.id === memberId);
+      if (!member) {
+        strip.classList.add('hidden');
+        return;
+      }
+
+      const fee = Number(member.monthlyFee) || 0;
+      const alreadyPaid = appState.payments
+        .filter(p => p.memberId === member.id && p.month === month)
+        .reduce((s, p) => s + (Number(p.amount) || 0), 0);
+      const due = Math.max(0, fee - alreadyPaid);
+
+      document.getElementById('stripMonthlyFee').textContent = formatPKR(fee);
+      document.getElementById('stripAlreadyPaid').textContent = formatPKR(alreadyPaid);
+      document.getElementById('stripRemainingDue').textContent = formatPKR(due);
+      strip.classList.remove('hidden');
+    }
+
+    function handlePaymentSubmit(e) {
+      e.preventDefault();
+      const memberId = document.getElementById('payMemberSelect').value;
+      const month = document.getElementById('payMonthInput').value;
+      const amount = Number(document.getElementById('payAmountInput').value) || 0;
+      const date = document.getElementById('payDateInput').value || getTodayStr();
+      const method = document.getElementById('payMethodInput').value;
+      const remarks = document.getElementById('payRemarksInput').value.trim();
+
+      if (!memberId || amount <= 0) {
+        showToast('Please select a member and enter a valid amount.', 'error');
+        return;
+      }
+
+      const payment = {
+        id: genId('p'),
+        memberId,
+        month,
+        amount,
+        date,
+        method,
+        remarks
+      };
+
+      appState.payments.unshift(payment);
+      saveState();
+
+      document.getElementById('payAmountInput').value = '';
+      document.getElementById('payRemarksInput').value = '';
+      updatePaymentPreview();
+      showToast('Payment recorded successfully!');
+      openPaymentReceipt(payment.id);
+    }
+
+    // =========================================================
+    // EXPENSES MANAGEMENT (INDIVIDUAL & OVERALL + SUMMARY)
+    // =========================================================
+    function setExpenseType(type) {
+      document.getElementById('expenseTypeInput').value = type;
+      const btnOverall = document.getElementById('btnExpTypeOverall');
+      const btnInd = document.getElementById('btnExpTypeIndividual');
+      const memberWrapper = document.getElementById('expenseMemberWrapper');
+      const titleWrapper = document.getElementById('expenseTitleWrapper');
+      const memberSelect = document.getElementById('expenseMemberSelect');
+
+      if (type === 'Individual') {
+        btnInd.classList.add('bg-indigo-600', 'text-white', 'shadow-xs');
+        btnInd.classList.remove('text-slate-600');
+        btnOverall.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+        btnOverall.classList.add('text-slate-600');
+
+        memberWrapper.classList.remove('hidden');
+        titleWrapper.classList.remove('sm:col-span-2');
+        memberSelect.required = true;
+      } else {
+        btnOverall.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btnOverall.classList.remove('text-slate-600');
+        btnInd.classList.remove('bg-indigo-600', 'text-white', 'shadow-xs');
+        btnInd.classList.add('text-slate-600');
+
+        memberWrapper.classList.add('hidden');
+        titleWrapper.classList.add('sm:col-span-2');
+        memberSelect.required = false;
+        memberSelect.value = '';
+      }
+    }
+
+    function handleExpenseSubmit(e) {
+      e.preventDefault();
+      const type = document.getElementById('expenseTypeInput').value;
+      const memberId = type === 'Individual' ? document.getElementById('expenseMemberSelect').value : '';
+      const title = document.getElementById('expenseTitleInput').value.trim();
+      const amount = Number(document.getElementById('expenseAmountInput').value) || 0;
+      const date = document.getElementById('expenseDateInput').value || getTodayStr();
+      const method = document.getElementById('expenseMethodInput').value;
+      const remarks = document.getElementById('expenseRemarksInput').value.trim();
+
+      if (type === 'Individual' && !memberId) {
+        showToast('Please select a member for Individual Expense.', 'error');
+        return;
+      }
+      if (!title || amount <= 0) {
+        showToast('Please enter expense title and valid amount.', 'error');
+        return;
+      }
+
+      appState.expenses.unshift({
+        id: genId('e'),
+        type,
+        memberId,
+        title,
+        amount,
+        date,
+        method,
+        remarks
+      });
+
+      saveState();
+      document.getElementById('expenseTitleInput').value = '';
+      document.getElementById('expenseAmountInput').value = '';
+      document.getElementById('expenseRemarksInput').value = '';
+      showToast(`${type} expense recorded!`);
+      renderExpenses();
+    }
+
+    function deleteExpense(expenseId) {
+      appState.expenses = appState.expenses.filter(e => e.id !== expenseId);
+      saveState();
+      showToast('Expense deleted', 'info');
+      renderExpenses();
+    }
+
+    function resetExpenseFilters() {
+      document.getElementById('expFilterMonth').value = '';
+      document.getElementById('expFilterType').value = '';
+      document.getElementById('expFilterMember').value = '';
+      renderExpenses();
+    }
+
+    function renderExpenses() {
+      const monthFilter = document.getElementById('expFilterMonth').value;
+      const typeFilter = document.getElementById('expFilterType').value;
+      const memberFilter = document.getElementById('expFilterMember').value;
+
+      // Summary KPIs (All-Time Totals)
+      const totalOverall = appState.expenses
+        .filter(e => e.type === 'Overall')
+        .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+      const totalIndividual = appState.expenses
+        .filter(e => e.type === 'Individual')
+        .reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+      const grandTotal = totalOverall + totalIndividual;
+      const totalCollected = appState.payments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+      const netBalance = totalCollected - grandTotal;
+
+      document.getElementById('expSummaryOverall').textContent = formatPKR(totalOverall);
+      document.getElementById('expSummaryIndividual').textContent = formatPKR(totalIndividual);
+      document.getElementById('expSummaryGrand').textContent = formatPKR(grandTotal);
+      document.getElementById('expSummaryNetCash').textContent = formatPKR(netBalance);
+
+      // Individual Expense Summary Per Member
+      const indSummaryList = document.getElementById('individualExpenseSummaryList');
+      const perMemberTotals = {};
+      appState.expenses
+        .filter(e => e.type === 'Individual' && e.memberId)
+        .forEach(e => {
+          perMemberTotals[e.memberId] = (perMemberTotals[e.memberId] || 0) + (Number(e.amount) || 0);
+        });
+
+      const indEntries = Object.entries(perMemberTotals).sort((a, b) => b[1] - a[1]);
+      if (indEntries.length === 0) {
+        indSummaryList.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">No individual member expenses recorded yet.</p>`;
+      } else {
+        indSummaryList.innerHTML = indEntries.map(([mId, total]) => {
+          const m = appState.members.find(x => x.id === mId);
+          const mName = m ? m.name : 'Deleted Member';
+          const mUnit = m ? m.unit : '';
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold text-slate-900">${escapeHTML(mName)}</p>
+                <p class="text-[11px] text-slate-500">${escapeHTML(mUnit)}</p>
+              </div>
+              <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200">${formatPKR(total)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Filtered Table
+      const filtered = appState.expenses.filter(e => {
+        if (monthFilter && !(e.date || '').startsWith(monthFilter)) return false;
+        if (typeFilter && e.type !== typeFilter) return false;
+        if (memberFilter && e.memberId !== memberFilter) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('expensesTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 px-4 text-center text-slate-400">No expenses found for the selected filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(e => {
+        const m = e.memberId ? appState.members.find(x => x.id === e.memberId) : null;
+        const typeBadge = e.type === 'Individual'
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">Individual</span>`
+          : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-300">Overall</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3.5 px-4 text-xs font-semibold text-slate-600 whitespace-nowrap">${escapeHTML(e.date)}</td>
+            <td class="py-3.5 px-4">${typeBadge}</td>
+            <td class="py-3.5 px-4">
+              <div class="font-bold text-slate-900">${escapeHTML(e.title)}</div>
+              ${e.remarks ? `<div class="text-xs text-slate-400">${escapeHTML(e.remarks)}</div>` : ''}
+            </td>
+            <td class="py-3.5 px-4 text-xs font-bold text-indigo-800">${m ? `${escapeHTML(m.name)} (${escapeHTML(m.unit)})` : '<span class="text-slate-400 font-normal">— Organization —</span>'}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-600">${escapeHTML(e.method)}</td>
+            <td class="py-3.5 px-4 font-extrabold text-rose-600 whitespace-nowrap">${formatPKR(e.amount)}</td>
+            <td class="py-3.5 px-4 text-right no-print whitespace-nowrap space-x-1">
+              <button onclick="openExpenseVoucher('${e.id}')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg">Voucher</button>
+              <button onclick="deleteExpense('${e.id}')" class="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold rounded-lg">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // DASHBOARD RENDERING
+    // =========================================================
+    function renderDashboard() {
+      const month = document.getElementById('dashMonth').value || getCurrentMonthStr();
+
+      const totalMembers = appState.members.length;
+      const supporterCount = appState.members.filter(m => m.isSupporter === 'Yes').length;
+      const unitCount = new Set([...appState.units.map(u => u.name), ...appState.members.map(m => m.unit)].filter(Boolean)).size;
+
+      const expected = appState.members.reduce((s, m) => s + (Number(m.monthlyFee) || 0), 0);
+      const monthPayments = appState.payments.filter(p => p.month === month);
+      const receivedMonth = monthPayments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+      const receivedAllTime = appState.payments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+
+      let paidCount = 0;
+      let partialCount = 0;
+      let pendingCount = 0;
+      let outstanding = 0;
+
+      appState.members.forEach(m => {
+        const fee = Number(m.monthlyFee) || 0;
+        const paid = monthPayments
+          .filter(p => p.memberId === m.id)
+          .reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        outstanding += Math.max(0, fee - paid);
+
+        if (paid >= fee && fee > 0) paidCount++;
+        else if (paid > 0) partialCount++;
+        else pendingCount++;
+      });
+
+      const monthExpenses = appState.expenses.filter(e => (e.date || '').startsWith(month));
+      const monthOverallExp = monthExpenses.filter(e => e.type === 'Overall').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const monthIndExp = monthExpenses.filter(e => e.type === 'Individual').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const monthTotalExp = monthOverallExp + monthIndExp;
+
+      const allOverallExp = appState.expenses.filter(e => e.type === 'Overall').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const allIndExp = appState.expenses.filter(e => e.type === 'Individual').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const allGrandExp = allOverallExp + allIndExp;
+
+      const netAllTime = receivedAllTime - allGrandExp;
+      const netMonth = receivedMonth - monthTotalExp;
+
+      document.getElementById('kpiTotalMembers').textContent = totalMembers;
+      document.getElementById('kpiSupportersBadge').textContent = `${supporterCount} Supporters (Yes)`;
+      document.getElementById('kpiUnitsBadge').textContent = `${unitCount} Units`;
+
+      document.getElementById('kpiExpected').textContent = formatPKR(expected);
+      document.getElementById('kpiReceived').textContent = formatPKR(receivedMonth);
+      document.getElementById('kpiAllTimeReceived').textContent = `All-Time Received: ${formatPKR(receivedAllTime)}`;
+      document.getElementById('kpiOutstanding').textContent = formatPKR(outstanding);
+
+      document.getElementById('kpiMonthExpenses').textContent = formatPKR(monthTotalExp);
+      document.getElementById('kpiExpenseSplit').textContent = `Overall: ${formatPKR(monthOverallExp)} | Ind: ${formatPKR(monthIndExp)}`;
+
+      document.getElementById('kpiNetBalance').textContent = formatPKR(netAllTime);
+      document.getElementById('kpiMonthNet').textContent = `Selected Month Net: ${formatPKR(netMonth)}`;
+
+      const pct = expected > 0 ? Math.min(100, Math.round((receivedMonth / expected) * 100)) : 0;
+      document.getElementById('dashProgressPercent').textContent = `${pct}%`;
+      document.getElementById('dashProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('statusPaidCount').textContent = paidCount;
+      document.getElementById('statusPartialCount').textContent = partialCount;
+      document.getElementById('statusPendingCount').textContent = pendingCount;
+
+      document.getElementById('dashOverallExpTotal').textContent = formatPKR(allOverallExp);
+      document.getElementById('dashIndExpTotal').textContent = formatPKR(allIndExp);
+      document.getElementById('dashGrandExpTotal').textContent = formatPKR(allGrandExp);
+
+      // Recent Payments
+      const recentPayBody = document.getElementById('dashRecentPayments');
+      const recentPays = appState.payments.slice(0, 5);
+      recentPayBody.innerHTML = recentPays.length === 0
+        ? `<tr><td colspan="4" class="py-6 px-4 text-center text-xs text-slate-400">No payments recorded yet.</td></tr>`
+        : recentPays.map(p => {
+            const m = appState.members.find(x => x.id === p.memberId);
+            return `
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-slate-900">${m ? escapeHTML(m.name) : 'Member'}</td>
+                <td class="py-3 px-4 text-xs text-slate-500">${escapeHTML(p.month)}</td>
+                <td class="py-3 px-4 font-bold text-emerald-600">${formatPKR(p.amount)}</td>
+                <td class="py-3 px-4 text-right">
+                  <button onclick="openPaymentReceipt('${p.id}')" class="text-xs font-bold text-indigo-600 hover:underline">Receipt</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+      // Recent Expenses
+      const recentExpBody = document.getElementById('dashRecentExpenses');
+      const recentExps = appState.expenses.slice(0, 5);
+      recentExpBody.innerHTML = recentExps.length === 0
+        ? `<tr><td colspan="4" class="py-6 px-4 text-center text-xs text-slate-400">No expenses recorded yet.</td></tr>`
+        : recentExps.map(e => {
+            const m = e.memberId ? appState.members.find(x => x.id === e.memberId) : null;
+            return `
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4">
+                  <div class="font-bold text-slate-900">${escapeHTML(e.title)}</div>
+                  ${m ? `<div class="text-[11px] text-indigo-600 font-semibold">Member: ${escapeHTML(m.name)}</div>` : ''}
+                </td>
+                <td class="py-3 px-4 text-xs">${escapeHTML(e.type)}</td>
+                <td class="py-3 px-4 font-bold text-rose-600">${formatPKR(e.amount)}</td>
+                <td class="py-3 px-4 text-right text-xs text-slate-500">${escapeHTML(e.date)}</td>
+              </tr>
+            `;
+          }).join('');
+    }
+
+    // =========================================================
+    // FINANCIAL REPORTS & AREA/UNIT SUMMARY
+    // =========================================================
+    function renderReports() {
+      const totalInc = appState.payments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+      const overallExp = appState.expenses.filter(e => e.type === 'Overall').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const indExp = appState.expenses.filter(e => e.type === 'Individual').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+      const totalExp = overallExp + indExp;
+
+      document.getElementById('repTotalIncome').textContent = formatPKR(totalInc);
+      document.getElementById('repPaymentCount').textContent = `${appState.payments.length} payment transactions`;
+      document.getElementById('repTotalExpense').textContent = formatPKR(totalExp);
+      document.getElementById('repExpenseBreakdown').textContent = `Overall: ${formatPKR(overallExp)} | Ind: ${formatPKR(indExp)}`;
+      document.getElementById('repNetSurplus').textContent = formatPKR(totalInc - totalExp);
+
+      const monthsSet = new Set([
+        getCurrentMonthStr(),
+        ...appState.payments.map(p => p.month),
+        ...appState.expenses.map(e => (e.date || '').slice(0, 7))
+      ].filter(Boolean));
+
+      const months = Array.from(monthsSet).sort().reverse();
+      const tbody = document.getElementById('monthlyReportTableBody');
+
+      tbody.innerHTML = months.map(ym => {
+        const inc = appState.payments.filter(p => p.month === ym).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        const ov = appState.expenses.filter(e => (e.date || '').startsWith(ym) && e.type === 'Overall').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const ind = appState.expenses.filter(e => (e.date || '').startsWith(ym) && e.type === 'Individual').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        const totExp = ov + ind;
+        const net = inc - totExp;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3.5 px-4 font-bold text-slate-900">${formatMonthLabel(ym)}</td>
+            <td class="py-3.5 px-4 font-bold text-emerald-600">${formatPKR(inc)}</td>
+            <td class="py-3.5 px-4 text-slate-700">${formatPKR(ov)}</td>
+            <td class="py-3.5 px-4 text-indigo-700">${formatPKR(ind)}</td>
+            <td class="py-3.5 px-4 font-bold text-rose-600">${formatPKR(totExp)}</td>
+            <td class="py-3.5 px-4 font-extrabold ${net >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${formatPKR(net)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportFinancialCSV() {
+      const headers = ['Record Type', 'Date/Month', 'Member Name', 'Unit', 'Area', 'Supporter', 'Category/Method', 'Amount (PKR)', 'Remarks'];
+      const rows = [headers];
+
+      appState.payments.forEach(p => {
+        const m = appState.members.find(x => x.id === p.memberId);
+        rows.push([
+          'Collection',
+          p.month,
+          m ? m.name : 'Unknown',
+          m ? m.unit : '',
+          m ? m.area : '',
+          m && m.isSupporter === 'Yes' ? `Yes (${m.supporterName})` : 'No',
+          p.method,
+          p.amount,
+          p.remarks || ''
+        ]);
+      });
+
+      appState.expenses.forEach(e => {
+        const m = e.memberId ? appState.members.find(x => x.id === e.memberId) : null;
+        rows.push([
+          `Expense (${e.type})`,
+          e.date,
+          m ? m.name : 'Organization Overall',
+          m ? m.unit : '',
+          m ? m.area : '',
+          '',
+          `${e.title} (${e.method})`,
+          -Math.abs(Number(e.amount) || 0),
+          e.remarks || ''
+        ]);
+      });
+
+      const csvContent = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SUIKHAL_QUMI_ETTIHAD_Report_${getTodayStr()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV Financial Report downloaded');
+    }
+
+    function renderAreaSummary() {
+      const month = document.getElementById('areaSummaryMonth').value || getCurrentMonthStr();
+
+      // Group by Area
+      const areas = [...new Set(appState.members.map(m => m.area || 'Unassigned'))].sort();
+      const areaBody = document.getElementById('areaSummaryTableBody');
+      areaBody.innerHTML = areas.length === 0
+        ? `<tr><td colspan="5" class="py-8 px-4 text-center text-slate-400">No areas available.</td></tr>`
+        : areas.map(area => {
+            const mems = appState.members.filter(m => (m.area || 'Unassigned') === area);
+            const exp = mems.reduce((s, m) => s + (Number(m.monthlyFee) || 0), 0);
+            const rec = mems.reduce((s, m) => {
+              return s + appState.payments.filter(p => p.memberId === m.id && p.month === month).reduce((x, p) => x + (Number(p.amount) || 0), 0);
+            }, 0);
+            const rate = exp > 0 ? Math.round((rec / exp) * 100) : 0;
+            return `
+              <tr>
+                <td class="py-3 px-4 font-bold text-slate-900">${escapeHTML(area)}</td>
+                <td class="py-3 px-4">${mems.length}</td>
+                <td class="py-3 px-4">${formatPKR(exp)}</td>
+                <td class="py-3 px-4 font-bold text-emerald-600">${formatPKR(rec)}</td>
+                <td class="py-3 px-4 font-bold">${rate}%</td>
+              </tr>
+            `;
+          }).join('');
+
+      // Group by Unit
+      const units = [...new Set(appState.members.map(m => m.unit || 'Unassigned'))].sort();
+      const unitBody = document.getElementById('unitSummaryTableBody');
+      unitBody.innerHTML = units.length === 0
+        ? `<tr><td colspan="5" class="py-8 px-4 text-center text-slate-400">No units available.</td></tr>`
+        : units.map(unit => {
+            const mems = appState.members.filter(m => (m.unit || 'Unassigned') === unit);
+            const exp = mems.reduce((s, m) => s + (Number(m.monthlyFee) || 0), 0);
+            const rec = mems.reduce((s, m) => {
+              return s + appState.payments.filter(p => p.memberId === m.id && p.month === month).reduce((x, p) => x + (Number(p.amount) || 0), 0);
+            }, 0);
+            const rate = exp > 0 ? Math.round((rec / exp) * 100) : 0;
+            return `
+              <tr>
+                <td class="py-3 px-4 font-bold text-indigo-700">${escapeHTML(unit)}</td>
+                <td class="py-3 px-4">${mems.length}</td>
+                <td class="py-3 px-4">${formatPKR(exp)}</td>
+                <td class="py-3 px-4 font-bold text-emerald-600">${formatPKR(rec)}</td>
+                <td class="py-3 px-4 font-bold">${rate}%</td>
+              </tr>
+            `;
+          }).join('');
+    }
+
+    // =========================================================
+    // RECEIPTS & INDIVIDUAL MEMBER STATEMENTS
+    // =========================================================
+    function openPaymentReceipt(paymentId) {
+      const p = appState.payments.find(x => x.id === paymentId);
+      if (!p) return;
+      const m = appState.members.find(x => x.id === p.memberId);
+
+      document.getElementById('printModalHeaderTitle').textContent = 'Official Payment Receipt';
+      document.getElementById('printModalBody').innerHTML = `
+        <div class="border-2 border-slate-800 rounded-xl p-6 space-y-5">
+          <div class="text-center border-b border-slate-200 pb-4">
+            <div class="inline-flex w-10 h-10 rounded-xl bg-emerald-600 text-white items-center justify-center font-extrabold text-sm mb-2">SQ</div>
+            <h2 class="text-lg font-extrabold text-slate-900 tracking-wide">SUIKHAL-QUMI-ETTIHAD</h2>
+            <p class="text-xs font-semibold text-emerald-700">OFFICIAL PAYMENT RECEIPT</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div><span class="text-slate-400 block">Receipt No:</span><strong class="text-slate-900 uppercase">${escapeHTML(p.id.slice(-8))}</strong></div>
+            <div class="text-right"><span class="text-slate-400 block">Payment Date:</span><strong class="text-slate-900">${escapeHTML(p.date)}</strong></div>
+            <div><span class="text-slate-400 block">Member Name:</span><strong class="text-slate-900 text-sm">${m ? escapeHTML(m.name) : 'Member'}</strong></div>
+            <div class="text-right"><span class="text-slate-400 block">Unit / Area:</span><strong class="text-slate-900">${m ? `${escapeHTML(m.unit)} - ${escapeHTML(m.area)}` : '-'}</strong></div>
+            <div><span class="text-slate-400 block">Supporter Status:</span><strong class="text-emerald-700">${m && m.isSupporter === 'Yes' ? `Yes (${escapeHTML(m.supporterName)})` : 'No'}</strong></div>
+            <div class="text-right"><span class="text-slate-400 block">Billing Month:</span><strong class="text-slate-900">${formatMonthLabel(p.month)}</strong></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-emerald-800 block">AMOUNT RECEIVED</span>
+              <span class="text-[11px] text-emerald-700">Method: ${escapeHTML(p.method)}</span>
+            </div>
+            <span class="text-2xl font-extrabold text-emerald-900">${formatPKR(p.amount)}</span>
+          </div>
+
+          ${p.remarks ? `<p class="text-xs text-slate-600"><strong>Remarks:</strong> ${escapeHTML(p.remarks)}</p>` : ''}
+
+          <div class="pt-4 border-t border-slate-200 text-center text-[10px] text-slate-400">
+            Application Powered by Usman Qureshi | Phone: 03463997211 | © 2026 All Rights Reserved
+          </div>
+        </div>
+      `;
+
+      const container = document.getElementById('printModalContainer');
+      container.classList.remove('hidden');
+      container.classList.add('flex');
+    }
+
+    function openExpenseVoucher(expenseId) {
+      const e = appState.expenses.find(x => x.id === expenseId);
+      if (!e) return;
+      const m = e.memberId ? appState.members.find(x => x.id === e.memberId) : null;
+
+      document.getElementById('printModalHeaderTitle').textContent = 'Expense Payment Voucher';
+      document.getElementById('printModalBody').innerHTML = `
+        <div class="border-2 border-slate-800 rounded-xl p-6 space-y-5">
+          <div class="text-center border-b border-slate-200 pb-4">
+            <h2 class="text-lg font-extrabold text-slate-900 tracking-wide">SUIKHAL-QUMI-ETTIHAD</h2>
+            <p class="text-xs font-bold text-rose-600 uppercase">${escapeHTML(e.type)} Expense Voucher</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div><span class="text-slate-400 block">Voucher ID:</span><strong class="text-slate-900 uppercase">${escapeHTML(e.id.slice(-8))}</strong></div>
+            <div class="text-right"><span class="text-slate-400 block">Date:</span><strong class="text-slate-900">${escapeHTML(e.date)}</strong></div>
+            <div class="col-span-2"><span class="text-slate-400 block">Expense Title / Category:</span><strong class="text-slate-900 text-sm">${escapeHTML(e.title)}</strong></div>
+            ${m ? `<div class="col-span-2"><span class="text-slate-400 block">Beneficiary / Associated Member:</span><strong class="text-indigo-700">${escapeHTML(m.name)} (${escapeHTML(m.unit)} - ${escapeHTML(m.area)})</strong></div>` : ''}
+          </div>
+
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-rose-800 block">EXPENSE AMOUNT</span>
+              <span class="text-[11px] text-rose-700">Paid via: ${escapeHTML(e.method)}</span>
+            </div>
+            <span class="text-2xl font-extrabold text-rose-900">${formatPKR(e.amount)}</span>
+          </div>
+
+          ${e.remarks ? `<p class="text-xs text-slate-600"><strong>Remarks:</strong> ${escapeHTML(e.remarks)}</p>` : ''}
+
+          <div class="pt-4 border-t border-slate-200 text-center text-[10px] text-slate-400">
+            Application Powered by Usman Qureshi | Phone: 03463997211 | © 2026 All Rights Reserved
+          </div>
+        </div>
+      `;
+
+      const container = document.getElementById('printModalContainer');
+      container.classList.remove('hidden');
+      container.classList.add('flex');
+    }
+
+    function openMemberStatement(memberId) {
+      const m = appState.members.find(x => x.id === memberId);
+      if (!m) return;
+
+      const payments = appState.payments.filter(p => p.memberId === m.id);
+      const indExpenses = appState.expenses.filter(e => e.type === 'Individual' && e.memberId === m.id);
+
+      const totalPaid = payments.reduce((s, p) => s + (Number(p.amount) || 0), 0);
+      const totalIndExp = indExpenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+
+      document.getElementById('printModalHeaderTitle').textContent = `Member Financial Statement - ${m.name}`;
+      document.getElementById('printModalBody').innerHTML = `
+        <div class="space-y-5">
+          <div class="border-b border-slate-200 pb-4 flex items-start justify-between">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">SUIKHAL-QUMI-ETTIHAD</h2>
+              <p class="text-xs font-bold text-emerald-700">MEMBER FINANCIAL STATEMENT</p>
+            </div>
+            <span class="text-xs text-slate-500">Generated: ${getTodayStr()}</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-2 gap-3 text-xs">
+            <div><span class="text-slate-400 block">Member Name:</span><strong class="text-slate-900 text-sm">${escapeHTML(m.name)}</strong></div>
+            <div><span class="text-slate-400 block">Unit & Area:</span><strong class="text-slate-900">${escapeHTML(m.unit)} (${escapeHTML(m.area)})</strong></div>
+            <div><span class="text-slate-400 block">Monthly Fee:</span><strong class="text-slate-900">${formatPKR(m.monthlyFee)}</strong></div>
+            <div><span class="text-slate-400 block">Supporter:</span><strong class="text-emerald-700">${m.isSupporter === 'Yes' ? `Yes — ${escapeHTML(m.supporterName)}` : 'No'}</strong></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-[11px] font-bold text-emerald-700 block">Total Contributions Paid</span>
+              <span class="text-lg font-extrabold text-emerald-900">${formatPKR(totalPaid)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+              <span class="text-[11px] font-bold text-rose-700 block">Individual Expenses / Aid</span>
+              <span class="text-lg font-extrabold text-rose-900">${formatPKR(totalIndExp)}</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-extrabold uppercase text-slate-600 mb-2">Collection History</h4>
+            <table class="w-full text-left border border-slate-200 text-xs">
+              <thead class="bg-slate-100">
+                <tr><th class="p-2">Month</th><th class="p-2">Date</th><th class="p-2">Method</th><th class="p-2 text-right">Amount</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${payments.length === 0 ? `<tr><td colspan="4" class="p-3 text-center text-slate-400">No payments recorded.</td></tr>` : payments.map(p => `
+                  <tr><td class="p-2">${escapeHTML(p.month)}</td><td class="p-2">${escapeHTML(p.date)}</td><td class="p-2">${escapeHTML(p.method)}</td><td class="p-2 text-right font-bold text-emerald-700">${formatPKR(p.amount)}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-extrabold uppercase text-slate-600 mb-2">Individual Member Expenses</h4>
+            <table class="w-full text-left border border-slate-200 text-xs">
+              <thead class="bg-slate-100">
+                <tr><th class="p-2">Date</th><th class="p-2">Title</th><th class="p-2 text-right">Amount</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${indExpenses.length === 0 ? `<tr><td colspan="3" class="p-3 text-center text-slate-400">No individual expenses recorded.</td></tr>` : indExpenses.map(e => `
+                  <tr><td class="p-2">${escapeHTML(e.date)}</td><td class="p-2">${escapeHTML(e.title)}</td><td class="p-2 text-right font-bold text-rose-600">${formatPKR(e.amount)}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const container = document.getElementById('printModalContainer');
+      container.classList.remove('hidden');
+      container.classList.add('flex');
+    }
+
+    function closePrintModal() {
+      const container = document.getElementById('printModalContainer');
+      container.classList.add('hidden');
+      container.classList.remove('flex');
+      document.body.classList.remove('printing-modal');
+    }
+
+    function printModalDocument() {
+      document.body.classList.add('printing-modal');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-modal'), 500);
+    }
+
+    // =========================================================
+    // BACKUP, RESTORE & RESET APPLICATION
+    // =========================================================
+    function renderSystemStats() {
+      document.getElementById('sysStatMembers').textContent = appState.members.length;
+      document.getElementById('sysStatSupporters').textContent = appState.members.filter(m => m.isSupporter === 'Yes').length;
+      document.getElementById('sysStatUnits').textContent = appState.units.length;
+      document.getElementById('sysStatTxns').textContent = `${appState.payments.length} / ${appState.expenses.length}`;
+    }
+
+    function downloadBackupJSON() {
+      const payload = {
+        app: 'SUIKHAL-QUMI-ETTIHAD MANAGEMENT ERP PRO',
+        exportedAt: new Date().toISOString(),
+        data: appState
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SUIKHAL_QUMI_ETTIHAD_Backup_${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Full JSON Backup downloaded');
+    }
+
+    function handleRestoreJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          const data = parsed.data ? parsed.data : parsed;
+          if (!Array.isArray(data.members) || !Array.isArray(data.payments)) {
+            throw new Error('Invalid backup structure');
+          }
+          appState = {
+            units: Array.isArray(data.units) ? data.units : [],
+            members: data.members,
+            payments: data.payments,
+            expenses: Array.isArray(data.expenses) ? data.expenses : []
+          };
+          saveState();
+          refreshAllDropdowns();
+          renderSystemStats();
+          showToast('Backup restored successfully!');
+          navigate('dashboard');
+        } catch (err) {
+          showToast('Invalid JSON backup file!', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openResetModal() {
+      document.getElementById('resetConfirmInput').value = '';
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function executeApplicationReset() {
+      const typed = (document.getElementById('resetConfirmInput').value || '').trim().toUpperCase();
+      if (typed !== 'RESET') {
+        showToast('Please type RESET in the confirmation box.', 'error');
+        return;
+      }
+
+      appState = {
+        units: [],
+        members: [],
+        payments: [],
+        expenses: []
+      };
+      saveState();
+      closeResetModal();
+      refreshAllDropdowns();
+      showToast('Application has been completely reset to clean state!', 'info');
+      navigate('dashboard');
+    }
+
+    function rerenderActiveView() {
+      const active = document.querySelector('.view-section:not(.hidden)');
+      if (!active) return;
+      const viewName = active.id.replace('view-', '');
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'members') renderMembers();
+      if (viewName === 'units') renderUnitsDirectory();
+      if (viewName === 'ledger') renderLedger();
+      if (viewName === 'expenses') renderExpenses();
+      if (viewName === 'reports') renderReports();
+      if (viewName === 'area-summary') renderAreaSummary();
+      if (viewName === 'backup') renderSystemStats();
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      const curMonth = getCurrentMonthStr();
+      const today = getTodayStr();
+
+      document.getElementById('dashMonth').value = curMonth;
+      document.getElementById('ledgerMonth').value = curMonth;
+      document.getElementById('payMonthInput').value = curMonth;
+      document.getElementById('payDateInput').value = today;
+      document.getElementById('expenseDateInput').value = today;
+      document.getElementById('areaSummaryMonth').value = curMonth;
+
+      refreshAllDropdowns();
+      navigate('dashboard');
+    });
+  </script>
 </body>
 </html>
