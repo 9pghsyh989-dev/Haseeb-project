@@ -453,4 +453,54 @@ function restore() {
 
 /* START APPLICATION */
 fillMemberSelect();
-dashboard();
+dashboard():
+
+/* PWA SERVICE WORKER REGISTRATION */
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("SQE ERP Offline Mode Ready"))
+      .catch(error =>
+        console.error("Service Worker Error:", error)
+      );
+  });
+}
+
+/* ONLINE / OFFLINE STATUS */
+
+window.addEventListener("load", () => {
+  const status = document.createElement("div");
+
+  status.id = "connectionStatus";
+  status.style.cssText = `
+    position:fixed;
+    bottom:15px;
+    right:15px;
+    z-index:9999;
+    padding:10px 15px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:bold;
+    color:white;
+    box-shadow:0 3px 12px #0002;
+  `;
+
+  document.body.appendChild(status);
+
+  function updateConnection() {
+    if (navigator.onLine) {
+      status.textContent = "● ONLINE";
+      status.style.background = "#15966b";
+    } else {
+      status.textContent = "● OFFLINE MODE";
+      status.style.background = "#d99536";
+    }
+  }
+
+  window.addEventListener("online", updateConnection);
+  window.addEventListener("offline", updateConnection);
+
+  updateConnection();
+});
+
