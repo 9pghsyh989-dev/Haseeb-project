@@ -453,7 +453,7 @@ function restore() {
 
 /* START APPLICATION */
 fillMemberSelect();
-dashboard():
+dashboard();
 
 /* PWA SERVICE WORKER REGISTRATION */
 
