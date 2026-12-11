@@ -1,0 +1,12 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#14243b"/>
+  <rect x="45" y="45" width="422" height="422" rx="85" fill="#1d3555"/>
+  <text x="256" y="285"
+        font-family="Arial,sans-serif"
+        font-size="150"
+        font-weight="bold"
+        text-anchor="middle"
+        fill="#ffffff">SQ</text>
+  <path d="M145 340 H367" stroke="#67a5ff" stroke-width="16" stroke-linecap="round"/>
+</svg>
