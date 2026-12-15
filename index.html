@@ -139,7 +139,7 @@
       </button>
       <button onclick="go('memberPayments')" data-page="memberPayments" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-        <span>Member Payments</span>
+        <span>Payment Adjustment</span>
       </button>
       <button onclick="go('memberLedger')" data-page="memberLedger" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
@@ -311,23 +311,32 @@
       </section>
 
       <!-- ══════════════════════════════════════════════════ -->
-      <!-- PAGE: MEMBERS DIRECTORY                            -->
+      <!-- PAGE: MEMBERS DIRECTORY (WITH TYPE FILTER)         -->
       <!-- ══════════════════════════════════════════════════ -->
       <section id="page-members" class="page space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold">Members Directory</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Manage registered organization members</p>
+            <h1 class="text-xl sm:text-2xl font-extrabold">Members & Supporters Directory</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">View, filter and manage all Members and Supporters in one place</p>
           </div>
-          <button onclick="openMemberModal()" class="px-4 py-2.5 bg-primary hover:opacity-90 text-white text-sm font-bold rounded-xl shadow-sm flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
-            <span>Add Member</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="openMemberModal()" class="px-3 py-2 bg-primary hover:opacity-90 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1">
+              <span>+ Member</span>
+            </button>
+            <button onclick="openSupporterModal()" class="px-3 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1">
+              <span>+ Supporter</span>
+            </button>
+          </div>
         </div>
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <input type="text" id="memberSearch" oninput="renderMembers()" placeholder="Search name, ID, area, unit..." class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            <select id="memberTypeFilter" onchange="renderMembers()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+              <option value="">All (Members + Supporters)</option>
+              <option value="member">Members Only</option>
+              <option value="supporter">Supporters Only</option>
+            </select>
             <select id="memberAreaFilter" onchange="renderMembers()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
               <option value="">All Areas</option>
             </select>
@@ -339,7 +348,8 @@
             <table class="w-full text-left">
               <thead class="bg-slate-50 dark:bg-slate-800/50">
                 <tr class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
-                  <th class="px-4 py-3">Member</th>
+                  <th class="px-4 py-3">Name</th>
+                  <th class="px-4 py-3">Type</th>
                   <th class="px-4 py-3">Area / Unit</th>
                   <th class="px-4 py-3">Monthly Fee</th>
                   <th class="px-4 py-3">Total Paid</th>
@@ -354,33 +364,66 @@
       </section>
 
       <!-- ══════════════════════════════════════════════════ -->
-      <!-- PAGE: MEMBER PAYMENTS                              -->
+      <!-- PAGE: PAYMENT ADJUSTMENT (COMBINED)                -->
       <!-- ══════════════════════════════════════════════════ -->
       <section id="page-memberPayments" class="page space-y-5">
         <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold">Member Payment Entry</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Record monthly membership fee payments</p>
+          <h1 class="text-xl sm:text-2xl font-extrabold">Payment Adjustment</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Record Member monthly fees OR Supporter contributions</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <form onsubmit="saveMemberPayment(event)" class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Select Member *</label>
-                <select id="payMemberSelect" required onchange="updatePayPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
-                  <option value="">-- Choose Member --</option>
-                </select>
+          <form onsubmit="savePaymentAdjustment(event)" class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-2">Payment For *</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="payTypeMemberBtn" onclick="switchPaymentType('member')" class="py-3 px-4 rounded-xl border-2 border-primary bg-primary/10 text-primary font-bold text-sm">👤 Member</button>
+                <button type="button" id="payTypeSupporterBtn" onclick="switchPaymentType('supporter')" class="py-3 px-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-bold text-sm">🤝 Supporter</button>
               </div>
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Month *</label>
-                <input type="month" id="payMonthInput" required onchange="updatePayPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+              <input type="hidden" id="paymentTargetType" value="member" />
+            </div>
+
+            <div id="paymentMemberSection" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Select Member *</label>
+                  <select id="payMemberSelect" onchange="updatePayPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                    <option value="">-- Choose Member --</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Month *</label>
+                  <input type="month" id="payMonthInput" onchange="updatePayPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+                </div>
+              </div>
+
+              <div id="payFeePreview" class="hidden grid grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                <div><span class="text-[10px] font-semibold text-slate-500 block uppercase">Fee</span><span id="previewFee" class="text-sm font-extrabold">PKR 0</span></div>
+                <div><span class="text-[10px] font-semibold text-slate-500 block uppercase">Paid</span><span id="previewPaid" class="text-sm font-extrabold text-emerald-600">PKR 0</span></div>
+                <div><span class="text-[10px] font-semibold text-slate-500 block uppercase">Balance</span><span id="previewBalance" class="text-sm font-extrabold text-rose-600">PKR 0</span></div>
               </div>
             </div>
 
-            <div id="payFeePreview" class="hidden grid grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
-              <div><span class="text-[10px] font-semibold text-slate-500 block uppercase">Fee</span><span id="previewFee" class="text-sm font-extrabold">PKR 0</span></div>
-              <div><span class="text-[10px] font-semibold text-slate-500 block uppercase">Paid</span><span id="previewPaid" class="text-sm font-extrabold text-emerald-600">PKR 0</span></div>
-              <div><span class="text-[10px] font-semibold text-slate-500 block uppercase">Balance</span><span id="previewBalance" class="text-sm font-extrabold text-rose-600">PKR 0</span></div>
+            <div id="paymentSupporterSection" class="space-y-4 hidden">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Select Supporter *</label>
+                  <select id="paySupporterSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                    <option value="">-- Choose Supporter --</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Contribution Type *</label>
+                  <select id="paySupporterType" onchange="togglePaymentSupMonth()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+                    <option value="Monthly">Monthly Contribution</option>
+                    <option value="OneTime">One-Time Contribution</option>
+                  </select>
+                </div>
+              </div>
+              <div id="paySupporterMonthWrap">
+                <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Month *</label>
+                <input type="month" id="paySupporterMonth" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -420,11 +463,11 @@
               <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
             <h3 class="text-base font-bold mb-2">Instant Receipt</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">Har payment save karte hi ek official receipt generate hoti hai jise print ya save kar sakte ho.</p>
+            <p class="text-xs text-slate-300 leading-relaxed">Har payment save karte hi receipt banti hai — Member ke liye green, Supporter ke liye teal.</p>
             <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
-              <li>✓ Receipt Number</li>
-              <li>✓ Member Details</li>
-              <li>✓ Payment Summary</li>
+              <li>✓ Member Monthly Fee → Member Receipt</li>
+              <li>✓ Supporter Monthly → Supporter Receipt</li>
+              <li>✓ Supporter One-Time → Supporter Receipt</li>
               <li>✓ Print Ready</li>
             </ul>
           </div>
@@ -596,7 +639,6 @@
           </div>
         </div>
 
-        <!-- Recent Contributions List -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <h3 class="text-sm font-bold">All Supporter Contributions</h3>
@@ -642,7 +684,6 @@
           </div>
         </div>
 
-        <!-- Member Reports -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-200 dark:border-slate-800">
             <h3 class="text-sm font-bold">📋 Member Fee Report</h3>
@@ -664,7 +705,6 @@
           </div>
         </div>
 
-        <!-- Supporter Reports -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-200 dark:border-slate-800">
             <h3 class="text-sm font-bold">💝 Supporter Contributions Report</h3>
@@ -685,7 +725,6 @@
           </div>
         </div>
 
-        <!-- Yearly Summary -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-200 dark:border-slate-800">
             <h3 class="text-sm font-bold">📊 Yearly Summary</h3>
@@ -791,7 +830,7 @@
           <div class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
             <p><b class="text-slate-800 dark:text-slate-200">App:</b> SUIKHAL-QUMI-ETTIHAD ERP PRO</p>
             <p><b class="text-slate-800 dark:text-slate-200">Storage Key:</b> SQE_PRO_ERP_2026</p>
-            <p><b class="text-slate-800 dark:text-slate-200">Version:</b> 1.0 (Fresh)</p>
+            <p><b class="text-slate-800 dark:text-slate-200">Version:</b> 1.1</p>
             <p><b class="text-slate-800 dark:text-slate-200">Developer:</b> Usman Qureshi</p>
             <p><b class="text-slate-800 dark:text-slate-200">Contact:</b> 03463997211</p>
           </div>
@@ -800,7 +839,6 @@
 
     </div>
 
-    <!-- FOOTER -->
     <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
       <b class="text-slate-800 dark:text-slate-200">SUIKHAL-QUMI-ETTIHAD</b> • Powered by <b class="text-slate-800 dark:text-slate-200">Usman Qureshi</b> • 03463997211
     </footer>
@@ -811,7 +849,6 @@
 <!-- MODALS                                                     -->
 <!-- ══════════════════════════════════════════════════════════ -->
 
-<!-- Member Modal -->
 <div id="memberModal" class="modal fixed inset-0 bg-black/60 z-50 items-center justify-center p-4 no-print">
   <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-navy text-white flex items-center justify-between rounded-t-2xl">
@@ -856,7 +893,6 @@
   </div>
 </div>
 
-<!-- Supporter Modal -->
 <div id="supporterModal" class="modal fixed inset-0 bg-black/60 z-50 items-center justify-center p-4 no-print">
   <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-teal-700 text-white flex items-center justify-between rounded-t-2xl">
@@ -893,7 +929,6 @@
   </div>
 </div>
 
-<!-- Receipt Modal -->
 <div id="receiptModal" class="modal fixed inset-0 bg-black/70 z-50 items-center justify-center p-4 no-print">
   <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="p-3 bg-navy text-white flex items-center justify-between no-print rounded-t-2xl">
@@ -909,7 +944,6 @@
   </div>
 </div>
 
-<!-- Member Detail Modal -->
 <div id="memberDetailModal" class="modal fixed inset-0 bg-black/70 z-50 items-center justify-center p-4 no-print">
   <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="p-3 bg-navy text-white flex items-center justify-between rounded-t-2xl">
@@ -922,7 +956,6 @@
   </div>
 </div>
 
-<!-- Supporter Detail Modal -->
 <div id="supporterDetailModal" class="modal fixed inset-0 bg-black/70 z-50 items-center justify-center p-4 no-print">
   <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="p-3 bg-teal-700 text-white flex items-center justify-between rounded-t-2xl">
@@ -935,19 +968,13 @@
   </div>
 </div>
 
-<!-- Toast Container -->
 <div id="toastContainer" class="fixed top-4 right-4 z-[200] space-y-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
-
-<!-- ══════════════════════════════════════════════════════════ -->
-<!-- ═══════════════════ PART 3: JAVASCRIPT ═══════════════════ -->
-<!-- ══════════════════════════════════════════════════════════ -->
 
 <script>
 'use strict';
 
 /* ══════════════════════════════════════════════════════════
-   SUIKHAL-QUMI-ETTIHAD ERP PRO — PART 3A
-   Database, PIN, Helpers, Navigation
+   SUIKHAL-QUMI-ETTIHAD ERP PRO — COMPLETE JAVASCRIPT
    ══════════════════════════════════════════════════════════ */
 
 const DB_KEY = 'SQE_PRO_ERP_2026';
@@ -962,7 +989,6 @@ let db = {
   contributions: []
 };
 
-/* ─── DB LOAD ─── */
 try {
   const raw = localStorage.getItem(DB_KEY);
   if (raw) {
@@ -974,18 +1000,11 @@ try {
       db.contributions = Array.isArray(parsed.contributions) ? parsed.contributions : [];
     }
   }
-} catch (e) {
-  console.error('DB load error:', e);
-}
+} catch (e) { console.error('DB load error:', e); }
 
-/* ─── DB SAVE ─── */
 function saveDB() {
-  try {
-    localStorage.setItem(DB_KEY, JSON.stringify(db));
-  } catch (e) {
-    toast('Storage full! Please backup.', 'error');
-    console.error(e);
-  }
+  try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+  catch (e) { toast('Storage full! Please backup.', 'error'); console.error(e); }
 }
 
 /* ─── HELPERS ─── */
@@ -995,9 +1014,7 @@ function uid(prefix) {
 }
 function todayStr() {
   const d = new Date();
-  return d.getFullYear() + '-' +
-    String(d.getMonth() + 1).padStart(2, '0') + '-' +
-    String(d.getDate()).padStart(2, '0');
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 function currentMonthStr() {
   const d = new Date();
@@ -1008,11 +1025,8 @@ function money(n) {
 }
 function esc(s) {
   return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function monthLabel(ym) {
   if (!ym || !ym.includes('-')) return ym || '—';
@@ -1022,7 +1036,6 @@ function monthLabel(ym) {
 }
 function fmtDate(d) {
   if (!d) return '—';
-  // Input: YYYY-MM-DD → Output: DD-MM-YYYY
   const parts = String(d).split('-');
   if (parts.length === 3) return parts[2] + '-' + parts[1] + '-' + parts[0];
   return d;
@@ -1032,11 +1045,7 @@ function fmtDate(d) {
 function toast(msg, type) {
   const container = $('toastContainer');
   if (!container) return;
-  const colors = {
-    success: 'bg-emerald-600 text-white',
-    error: 'bg-rose-600 text-white',
-    info: 'bg-slate-800 text-white'
-  };
+  const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-slate-800 text-white' };
   const el = document.createElement('div');
   el.className = 'pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-semibold fade-in ' + (colors[type] || colors.success);
   el.textContent = msg;
@@ -1051,16 +1060,11 @@ function toast(msg, type) {
 
 /* ─── PIN / LOCK ─── */
 function getStoredPin() {
-  try {
-    return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
-  } catch (e) {
-    return DEFAULT_PIN;
-  }
+  try { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN; }
+  catch (e) { return DEFAULT_PIN; }
 }
 function setStoredPin(pin) {
-  try {
-    localStorage.setItem(PIN_KEY, pin);
-  } catch (e) {}
+  try { localStorage.setItem(PIN_KEY, pin); } catch (e) {}
 }
 function unlockApp() {
   const input = $('pinInput');
@@ -1086,13 +1090,9 @@ function unlockApp() {
 function changePIN() {
   const oldPin = ($('oldPinInput').value || '').trim();
   const newPin = ($('newPinInput').value || '').trim();
-  if (oldPin !== getStoredPin()) {
-    toast('Current PIN is wrong', 'error');
-    return;
-  }
+  if (oldPin !== getStoredPin()) { toast('Current PIN is wrong', 'error'); return; }
   if (newPin.length < 4 || newPin.length > 6 || !/^\d+$/.test(newPin)) {
-    toast('New PIN must be 4-6 digits', 'error');
-    return;
+    toast('New PIN must be 4-6 digits', 'error'); return;
   }
   setStoredPin(newPin);
   $('oldPinInput').value = '';
@@ -1118,13 +1118,8 @@ function toggleSidebar(force) {
   const bd = $('sidebarBackdrop');
   const isClosed = sb.classList.contains('-translate-x-full');
   const open = typeof force === 'boolean' ? force : isClosed;
-  if (open) {
-    sb.classList.remove('-translate-x-full');
-    bd.classList.remove('hidden');
-  } else {
-    sb.classList.add('-translate-x-full');
-    bd.classList.add('hidden');
-  }
+  if (open) { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); }
+  else { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
 }
 
 /* ─── NAVIGATION ─── */
@@ -1139,10 +1134,9 @@ function go(page) {
 
   toggleSidebar(false);
 
-  // Trigger render for current page
   if (page === 'dashboard') renderDashboard();
   if (page === 'members') renderMembers();
-  if (page === 'memberPayments') { fillMemberSelect(); updatePayPreview(); }
+  if (page === 'memberPayments') { switchPaymentType(currentPaymentType || 'member'); updatePayPreview(); }
   if (page === 'memberLedger') renderLedger();
   if (page === 'supporters') renderSupporters();
   if (page === 'supporterContributions') { fillSupporterSelect(); renderContributions(); }
@@ -1153,27 +1147,17 @@ function go(page) {
 }
 
 /* ─── MODALS ─── */
-function openModal(id) {
-  const m = $(id);
-  if (m) m.classList.add('show');
-}
-function closeModal(id) {
-  const m = $(id);
-  if (m) m.classList.remove('show');
-}
+function openModal(id) { const m = $(id); if (m) m.classList.add('show'); }
+function closeModal(id) { const m = $(id); if (m) m.classList.remove('show'); }
 
 /* ─── MEMBER HELPERS ─── */
-function memberById(id) {
-  return db.members.find(m => m.id === id);
-}
+function memberById(id) { return db.members.find(m => m.id === id); }
 function memberReceived(memberId, month) {
-  return db.payments
-    .filter(p => p.memberId === memberId && p.month === month)
+  return db.payments.filter(p => p.memberId === memberId && p.month === month)
     .reduce((s, p) => s + Number(p.amount || 0), 0);
 }
 function memberTotalPaid(memberId) {
-  return db.payments
-    .filter(p => p.memberId === memberId)
+  return db.payments.filter(p => p.memberId === memberId)
     .reduce((s, p) => s + Number(p.amount || 0), 0);
 }
 function memberStatus(paid, fee) {
@@ -1189,12 +1173,9 @@ function statusBadge(s) {
 }
 
 /* ─── SUPPORTER HELPERS ─── */
-function supporterById(id) {
-  return db.supporters.find(s => s.id === id);
-}
+function supporterById(id) { return db.supporters.find(s => s.id === id); }
 function supporterTotal(supporterId) {
-  return db.contributions
-    .filter(c => c.supporterId === supporterId)
+  return db.contributions.filter(c => c.supporterId === supporterId)
     .reduce((s, c) => s + Number(c.amount || 0), 0);
 }
 function supporterMonthlyTotal(supporterId, month) {
@@ -1220,88 +1201,201 @@ function fillMemberSelect() {
   if (cur && memberById(cur)) sel.value = cur;
 }
 function fillSupporterSelect() {
-  const sel = $('contribSupporterSelect');
-  if (!sel) return;
-  const cur = sel.value;
-  sel.innerHTML = '<option value="">-- Choose Supporter --</option>' +
-    db.supporters.map(s =>
-      '<option value="' + s.id + '">' + esc(s.name) + (s.phone ? ' - ' + esc(s.phone) : '') + '</option>'
-    ).join('');
-  if (cur && supporterById(cur)) sel.value = cur;
+  const sel = $('paySupporterSelect');
+  if (sel) {
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">-- Choose Supporter --</option>' +
+      db.supporters.map(s =>
+        '<option value="' + s.id + '">' + esc(s.name) + (s.phone ? ' - ' + esc(s.phone) : '') + '</option>'
+      ).join('');
+    if (cur && supporterById(cur)) sel.value = cur;
+  }
+  const sel2 = $('contribSupporterSelect');
+  if (sel2) {
+    const cur2 = sel2.value;
+    sel2.innerHTML = '<option value="">-- Choose Supporter --</option>' +
+      db.supporters.map(s =>
+        '<option value="' + s.id + '">' + esc(s.name) + (s.phone ? ' - ' + esc(s.phone) : '') + '</option>'
+      ).join('');
+    if (cur2 && supporterById(cur2)) sel2.value = cur2;
+  }
 }
 
-/* ─── INIT STARTUP ─── */
-function bootApp() {
-  // Set default months & dates
-  const cm = currentMonthStr();
-  const td = todayStr();
-  ['dashMonth', 'payMonthInput', 'ledgerMonth', 'reportMonth', 'contribMonthInput'].forEach(id => {
-    const el = $(id);
-    if (el && !el.value) el.value = cm;
-  });
-  ['payDateInput', 'contribDateInput'].forEach(id => {
-    const el = $(id);
-    if (el && !el.value) el.value = td;
-  });
+/* ─── PAYMENT ADJUSTMENT STATE ─── */
+let currentPaymentType = 'member';
 
-  applyTheme();
-  go('dashboard');
+function switchPaymentType(type) {
+  currentPaymentType = type;
+  const targetInput = $('paymentTargetType');
+  if (targetInput) targetInput.value = type;
+
+  const memberBtn = $('payTypeMemberBtn');
+  const supBtn = $('payTypeSupporterBtn');
+  const memberSec = $('paymentMemberSection');
+  const supSec = $('paymentSupporterSection');
+
+  if (type === 'member') {
+    if (memberBtn) {
+      memberBtn.classList.add('border-primary', 'bg-primary/10', 'text-primary');
+      memberBtn.classList.remove('border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-400');
+    }
+    if (supBtn) {
+      supBtn.classList.remove('border-teal-600', 'bg-teal-50', 'text-teal-700');
+      supBtn.classList.add('border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-400');
+    }
+    if (memberSec) memberSec.classList.remove('hidden');
+    if (supSec) supSec.classList.add('hidden');
+    fillMemberSelect();
+  } else {
+    if (supBtn) {
+      supBtn.classList.add('border-teal-600', 'bg-teal-50', 'text-teal-700');
+      supBtn.classList.remove('border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-400');
+    }
+    if (memberBtn) {
+      memberBtn.classList.remove('border-primary', 'bg-primary/10', 'text-primary');
+      memberBtn.classList.add('border-slate-200', 'dark:border-slate-700', 'text-slate-600', 'dark:text-slate-400');
+    }
+    if (memberSec) memberSec.classList.add('hidden');
+    if (supSec) supSec.classList.remove('hidden');
+    fillSupporterSelect();
+  }
 }
 
-/* ══════════════════════════════════════════════════════════
-   END PART 3A — Next: // PART 3B
-   ══════════════════════════════════════════════════════════ */
+function togglePaymentSupMonth() {
+  const type = $('paySupporterType')?.value || 'Monthly';
+  const wrap = $('paySupporterMonthWrap');
+  const input = $('paySupporterMonth');
+  if (!wrap || !input) return;
+  if (type === 'OneTime') {
+    wrap.style.opacity = '0.4';
+    input.disabled = true;
+    input.required = false;
+  } else {
+    wrap.style.opacity = '1';
+    input.disabled = false;
+    input.required = true;
+    if (!input.value) input.value = currentMonthStr();
+  }
+}
 
-/* ══════════════════════════════════════════════════════════
-   PART 3B — DASHBOARD, MEMBERS, PAYMENTS, LEDGER
-   ══════════════════════════════════════════════════════════ */
+function updatePayPreview() {
+  const sel = $('payMemberSelect');
+  const mo = $('payMonthInput');
+  const wrap = $('payFeePreview');
+  if (!sel || !mo || !wrap) return;
+  const m = memberById(sel.value);
+  if (!m || !mo.value) { wrap.classList.add('hidden'); return; }
+  wrap.classList.remove('hidden');
+  const paid = memberReceived(m.id, mo.value);
+  const fee = Number(m.fee) || 0;
+  const balance = Math.max(0, fee - paid);
+  const pf = $('previewFee'); if (pf) pf.textContent = money(fee);
+  const pp = $('previewPaid'); if (pp) pp.textContent = money(paid);
+  const pb = $('previewBalance'); if (pb) pb.textContent = money(balance);
+}
+
+function savePaymentAdjustment(e) {
+  e.preventDefault();
+  const type = ($('paymentTargetType')?.value || 'member');
+
+  if (type === 'member') {
+    const memberId = $('payMemberSelect').value;
+    const month = $('payMonthInput').value;
+    const amount = Number($('payAmountInput').value);
+    const date = $('payDateInput').value;
+    const method = $('payMethodInput').value;
+    const remarks = ($('payRemarksInput').value || '').trim();
+
+    if (!memberId || !month || !date || !Number.isFinite(amount) || amount <= 0) {
+      toast('Please fill all required fields', 'error'); return;
+    }
+    if (!memberById(memberId)) { toast('Member not found', 'error'); return; }
+
+    const payment = {
+      id: uid('PAY'), memberId, month, amount, date, method, remarks,
+      createdAt: new Date().toISOString()
+    };
+    db.payments.push(payment);
+    saveDB();
+    toast('Member payment saved', 'success');
+    clearPaymentForm();
+    renderDashboard();
+    showMemberReceipt(payment.id);
+  } else {
+    const supporterId = $('paySupporterSelect').value;
+    const contribType = $('paySupporterType').value;
+    const month = contribType === 'Monthly' ? $('paySupporterMonth').value : '';
+    const amount = Number($('payAmountInput').value);
+    const date = $('payDateInput').value;
+    const method = $('payMethodInput').value;
+    const remarks = ($('payRemarksInput').value || '').trim();
+
+    if (!supporterId || !date || !Number.isFinite(amount) || amount <= 0) {
+      toast('Please fill all required fields', 'error'); return;
+    }
+    if (contribType === 'Monthly' && !month) {
+      toast('Month is required for Monthly contributions', 'error'); return;
+    }
+    if (!supporterById(supporterId)) { toast('Supporter not found', 'error'); return; }
+
+    const contrib = {
+      id: uid('CON'), supporterId, type: contribType,
+      month: contribType === 'Monthly' ? month : (month || date.slice(0, 7)),
+      amount, date, method, remarks,
+      createdAt: new Date().toISOString()
+    };
+    db.contributions.push(contrib);
+    saveDB();
+    toast('Supporter contribution saved', 'success');
+    clearPaymentForm();
+    renderDashboard();
+    showSupporterReceipt(contrib.id);
+  }
+}
+
+function clearPaymentForm() {
+  const sel = $('payMemberSelect'); if (sel) sel.value = '';
+  const supSel = $('paySupporterSelect'); if (supSel) supSel.value = '';
+  const amt = $('payAmountInput'); if (amt) amt.value = '';
+  const rem = $('payRemarksInput'); if (rem) rem.value = '';
+  const mo = $('payMonthInput'); if (mo) mo.value = currentMonthStr();
+  const supMo = $('paySupporterMonth'); if (supMo) supMo.value = currentMonthStr();
+  const dt = $('payDateInput'); if (dt) dt.value = todayStr();
+  const supType = $('paySupporterType'); if (supType) supType.value = 'Monthly';
+  togglePaymentSupMonth();
+  updatePayPreview();
+}
 
 /* ─── DASHBOARD ─── */
 function renderDashboard() {
   const monthEl = $('dashMonth');
   const mo = (monthEl && monthEl.value) || currentMonthStr();
 
-  // Total Members & Supporters
-  const elMembers = $('kpiMembers');
-  if (elMembers) elMembers.textContent = db.members.length;
-  const elSup = $('kpiSupporters');
-  if (elSup) elSup.textContent = db.supporters.length;
+  const elMembers = $('kpiMembers'); if (elMembers) elMembers.textContent = db.members.length;
+  const elSup = $('kpiSupporters'); if (elSup) elSup.textContent = db.supporters.length;
 
-  // Member expected & received for this month
-  let expected = 0;
-  let received = 0;
+  let expected = 0, received = 0;
   db.members.forEach(m => {
-    const fee = Number(m.fee) || 0;
-    const paid = memberReceived(m.id, mo);
-    expected += fee;
-    received += paid;
+    expected += Number(m.fee) || 0;
+    received += memberReceived(m.id, mo);
   });
   const pending = Math.max(0, expected - received);
 
-  const elExp = $('kpiExpected');
-  if (elExp) elExp.textContent = money(expected);
-  const elRec = $('kpiReceived');
-  if (elRec) elRec.textContent = money(received);
-  const elPen = $('kpiPending');
-  if (elPen) elPen.textContent = money(pending);
+  const elExp = $('kpiExpected'); if (elExp) elExp.textContent = money(expected);
+  const elRec = $('kpiReceived'); if (elRec) elRec.textContent = money(received);
+  const elPen = $('kpiPending'); if (elPen) elPen.textContent = money(pending);
 
-  // Supporter contributions for this month
-  let supMonthly = 0;
-  let supOneTime = 0;
+  let supMonthly = 0, supOneTime = 0;
   db.contributions.forEach(c => {
     if (c.month === mo) {
       if (c.type === 'Monthly') supMonthly += Number(c.amount || 0);
       else if (c.type === 'OneTime') supOneTime += Number(c.amount || 0);
     }
   });
-  const elSM = $('kpiSupMonthly');
-  if (elSM) elSM.textContent = money(supMonthly);
-  const elSO = $('kpiSupOneTime');
-  if (elSO) elSO.textContent = money(supOneTime);
-  const elST = $('kpiSupTotal');
-  if (elST) elST.textContent = money(supMonthly + supOneTime);
+  const elSM = $('kpiSupMonthly'); if (elSM) elSM.textContent = money(supMonthly);
+  const elSO = $('kpiSupOneTime'); if (elSO) elSO.textContent = money(supOneTime);
+  const elST = $('kpiSupTotal'); if (elST) elST.textContent = money(supMonthly + supOneTime);
 
-  // Recent Member Payments
   const recentPayments = [...db.payments]
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))
     .slice(0, 5);
@@ -1319,7 +1413,6 @@ function renderDashboard() {
     }).join('') : '<div class="text-center text-xs text-slate-400 py-4">No payments recorded yet.</div>';
   }
 
-  // Recent Supporter Contributions
   const recentContribs = [...db.contributions]
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))
     .slice(0, 5);
@@ -1338,13 +1431,17 @@ function renderDashboard() {
   }
 }
 
-/* ─── MEMBERS DIRECTORY ─── */
+/* ─── MEMBERS DIRECTORY (COMBINED FILTER) ─── */
 function renderMembers() {
   const q = ($('memberSearch')?.value || '').toLowerCase();
   const areaFilter = $('memberAreaFilter')?.value || '';
+  const typeFilter = $('memberTypeFilter')?.value || '';
 
-  // Fill area filter
-  const areas = [...new Set(db.members.map(m => m.area).filter(Boolean))].sort();
+  const allAreas = [
+    ...db.members.map(m => m.area).filter(Boolean),
+    ...db.supporters.map(s => s.area).filter(Boolean)
+  ];
+  const areas = [...new Set(allAreas)].sort();
   const af = $('memberAreaFilter');
   if (af) {
     const cur = af.value;
@@ -1353,43 +1450,80 @@ function renderMembers() {
     af.value = areas.includes(cur) ? cur : '';
   }
 
-  const list = db.members.filter(m => {
-    if (areaFilter && m.area !== areaFilter) return false;
+  let combined = [];
+  if (typeFilter !== 'supporter') {
+    db.members.forEach(m => {
+      combined.push({
+        type: 'member', id: m.id, name: m.name,
+        area: m.area || '', unit: m.unit || '', phone: m.phone || '',
+        monthlyFee: Number(m.fee) || 0,
+        totalPaid: memberTotalPaid(m.id)
+      });
+    });
+  }
+  if (typeFilter !== 'member') {
+    db.supporters.forEach(s => {
+      combined.push({
+        type: 'supporter', id: s.id, name: s.name,
+        area: s.area || '', unit: '—', phone: s.phone || '',
+        monthlyFee: 0,
+        totalPaid: supporterTotal(s.id)
+      });
+    });
+  }
+
+  const list = combined.filter(item => {
+    if (areaFilter && item.area !== areaFilter) return false;
     if (!q) return true;
-    return [m.name, m.id, m.area, m.unit, m.phone]
+    return [item.name, item.id, item.area, item.unit, item.phone]
       .some(x => String(x || '').toLowerCase().includes(q));
   });
 
   const tbody = $('membersTableBody');
   if (tbody) {
-    tbody.innerHTML = list.length ? list.map(m => {
-      const total = memberTotalPaid(m.id);
+    tbody.innerHTML = list.length ? list.map(item => {
+      const isMember = item.type === 'member';
+      const typeBadge = isMember
+        ? '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400">Member</span>'
+        : '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-400">Supporter</span>';
+      const avatarBg = isMember ? 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400' : 'bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400';
+      const feeDisplay = isMember ? money(item.monthlyFee) : '—';
+      const totalColor = isMember ? 'text-emerald-600' : 'text-teal-600';
+
+      let actions = '';
+      if (isMember) {
+        actions = '<button onclick="viewMemberDetail(\'' + esc(item.id) + '\')" class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-bold rounded-lg">View</button>' +
+          '<button onclick="openMemberModal(\'' + esc(item.id) + '\')" class="px-2 py-1 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 text-[10px] font-bold rounded-lg">Edit</button>' +
+          '<button onclick="deleteMember(\'' + esc(item.id) + '\')" class="px-2 py-1 bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-400 text-[10px] font-bold rounded-lg">Delete</button>';
+      } else {
+        actions = '<button onclick="viewSupporterDetail(\'' + esc(item.id) + '\')" class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-bold rounded-lg">View</button>' +
+          '<button onclick="openSupporterModal(\'' + esc(item.id) + '\')" class="px-2 py-1 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400 text-[10px] font-bold rounded-lg">Edit</button>' +
+          '<button onclick="deleteSupporter(\'' + esc(item.id) + '\')" class="px-2 py-1 bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-400 text-[10px] font-bold rounded-lg">Delete</button>';
+      }
+
       return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
         '<td class="px-4 py-3">' +
           '<div class="flex items-center gap-2">' +
-            '<div class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex items-center justify-center font-bold text-xs">' + esc((m.name || '?').slice(0,1).toUpperCase()) + '</div>' +
+            '<div class="w-8 h-8 rounded-lg ' + avatarBg + ' flex items-center justify-center font-bold text-xs">' + esc((item.name || '?').slice(0,1).toUpperCase()) + '</div>' +
             '<div>' +
-              '<div class="font-bold">' + esc(m.name) + '</div>' +
-              '<div class="text-[10px] text-slate-500">' + esc(m.id) + (m.phone ? ' • ' + esc(m.phone) : '') + '</div>' +
+              '<div class="font-bold">' + esc(item.name) + '</div>' +
+              '<div class="text-[10px] text-slate-500">' + esc(item.id) + (item.phone ? ' • ' + esc(item.phone) : '') + '</div>' +
             '</div>' +
           '</div>' +
         '</td>' +
-        '<td class="px-4 py-3 text-xs">' + esc(m.area || '—') + ' / ' + esc(m.unit || '—') + '</td>' +
-        '<td class="px-4 py-3 font-bold">' + money(m.fee) + '</td>' +
-        '<td class="px-4 py-3 font-bold text-emerald-600">' + money(total) + '</td>' +
+        '<td class="px-4 py-3">' + typeBadge + '</td>' +
+        '<td class="px-4 py-3 text-xs">' + esc(item.area || '—') + (isMember ? ' / ' + esc(item.unit || '—') : '') + '</td>' +
+        '<td class="px-4 py-3 font-bold">' + feeDisplay + '</td>' +
+        '<td class="px-4 py-3 font-bold ' + totalColor + '">' + money(item.totalPaid) + '</td>' +
         '<td class="px-4 py-3 text-right">' +
-          '<div class="flex justify-end gap-1">' +
-            '<button onclick="viewMemberDetail(\'' + esc(m.id) + '\')" class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-bold rounded-lg">View</button>' +
-            '<button onclick="openMemberModal(\'' + esc(m.id) + '\')" class="px-2 py-1 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 text-[10px] font-bold rounded-lg">Edit</button>' +
-            '<button onclick="deleteMember(\'' + esc(m.id) + '\')" class="px-2 py-1 bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-400 text-[10px] font-bold rounded-lg">Delete</button>' +
-          '</div>' +
+          '<div class="flex justify-end gap-1">' + actions + '</div>' +
         '</td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="5" class="text-center py-6 text-sm text-slate-400">No members found.</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="text-center py-6 text-sm text-slate-400">No records found.</td></tr>';
   }
 
   const ct = $('memberCountText');
-  if (ct) ct.textContent = 'Showing ' + list.length + ' of ' + db.members.length + ' members • Capacity: 500';
+  if (ct) ct.textContent = 'Showing ' + list.length + ' records (' + db.members.length + ' Members, ' + db.supporters.length + ' Supporters) • Capacity: 500';
 }
 
 /* ─── MEMBER MODAL ─── */
@@ -1439,8 +1573,7 @@ function saveMember(e) {
   const join = $('memJoinInput').value || todayStr();
 
   if (!name || !area || !unit || feeVal === '' || !Number.isFinite(fee) || fee < 0) {
-    toast('Please complete all required fields', 'error');
-    return;
+    toast('Please complete all required fields', 'error'); return;
   }
 
   if (id) {
@@ -1450,14 +1583,8 @@ function saveMember(e) {
       toast('Member updated', 'success');
     }
   } else {
-    if (db.members.length >= 500) {
-      toast('500 member limit reached', 'error');
-      return;
-    }
-    db.members.push({
-      id: uid('MEM'),
-      name, area, unit, fee, phone, join
-    });
+    if (db.members.length >= 500) { toast('500 member limit reached', 'error'); return; }
+    db.members.push({ id: uid('MEM'), name, area, unit, fee, phone, join });
     toast('Member added', 'success');
   }
   saveDB();
@@ -1480,8 +1607,7 @@ function deleteMember(id) {
 function viewMemberDetail(id) {
   const m = memberById(id);
   if (!m) return;
-  const payments = db.payments
-    .filter(p => p.memberId === id)
+  const payments = db.payments.filter(p => p.memberId === id)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const total = payments.reduce((s, p) => s + Number(p.amount || 0), 0);
   const cm = currentMonthStr();
@@ -1539,74 +1665,6 @@ function viewMemberDetail(id) {
   openModal('memberDetailModal');
 }
 
-/* ─── MEMBER PAYMENTS ─── */
-function updatePayPreview() {
-  const sel = $('payMemberSelect');
-  const mo = $('payMonthInput');
-  const wrap = $('payFeePreview');
-  if (!sel || !mo || !wrap) return;
-  const m = memberById(sel.value);
-  if (!m || !mo.value) {
-    wrap.classList.add('hidden');
-    return;
-  }
-  wrap.classList.remove('hidden');
-  const paid = memberReceived(m.id, mo.value);
-  const fee = Number(m.fee) || 0;
-  const balance = Math.max(0, fee - paid);
-  const pf = $('previewFee');
-  if (pf) pf.textContent = money(fee);
-  const pp = $('previewPaid');
-  if (pp) pp.textContent = money(paid);
-  const pb = $('previewBalance');
-  if (pb) pb.textContent = money(balance);
-}
-
-function saveMemberPayment(e) {
-  e.preventDefault();
-  const memberId = $('payMemberSelect').value;
-  const month = $('payMonthInput').value;
-  const amount = Number($('payAmountInput').value);
-  const date = $('payDateInput').value;
-  const method = $('payMethodInput').value;
-  const remarks = ($('payRemarksInput').value || '').trim();
-
-  if (!memberId || !month || !date || !Number.isFinite(amount) || amount <= 0) {
-    toast('Please fill all required fields', 'error');
-    return;
-  }
-  if (!memberById(memberId)) {
-    toast('Member not found', 'error');
-    return;
-  }
-
-  const payment = {
-    id: uid('PAY'),
-    memberId, month, amount, date, method, remarks,
-    createdAt: new Date().toISOString()
-  };
-  db.payments.push(payment);
-  saveDB();
-  toast('Payment saved', 'success');
-  clearPaymentForm();
-  renderDashboard();
-  showMemberReceipt(payment.id);
-}
-
-function clearPaymentForm() {
-  const sel = $('payMemberSelect');
-  if (sel) sel.value = '';
-  const amt = $('payAmountInput');
-  if (amt) amt.value = '';
-  const rem = $('payRemarksInput');
-  if (rem) rem.value = '';
-  const mo = $('payMonthInput');
-  if (mo) mo.value = currentMonthStr();
-  const dt = $('payDateInput');
-  if (dt) dt.value = todayStr();
-  updatePayPreview();
-}
-
 /* ─── MEMBER LEDGER ─── */
 function renderLedger() {
   const moEl = $('ledgerMonth');
@@ -1624,8 +1682,7 @@ function renderLedger() {
   }).filter(m => {
     if (statusFilter && m.status !== statusFilter) return false;
     if (!q) return true;
-    return [m.name, m.area, m.unit, m.id]
-      .some(x => String(x || '').toLowerCase().includes(q));
+    return [m.name, m.area, m.unit, m.id].some(x => String(x || '').toLowerCase().includes(q));
   });
 
   const tbody = $('ledgerTableBody');
@@ -1650,29 +1707,18 @@ function renderLedger() {
 
 function quickPay(memberId, month) {
   go('memberPayments');
-  const sel = $('payMemberSelect');
-  if (sel) sel.value = memberId;
-  const mo = $('payMonthInput');
-  if (mo) mo.value = month;
+  switchPaymentType('member');
+  const sel = $('payMemberSelect'); if (sel) sel.value = memberId;
+  const mo = $('payMonthInput'); if (mo) mo.value = month;
   updatePayPreview();
 }
-
-/* ══════════════════════════════════════════════════════════
-   END PART 3B — Next: // PART 3C
-   ══════════════════════════════════════════════════════════ */
-
-/* ══════════════════════════════════════════════════════════
-   PART 3C — SUPPORTERS, CONTRIBUTIONS, RECEIPTS, REPORTS,
-   BACKUP, CSV EXPORT, STARTUP
-   ══════════════════════════════════════════════════════════ */
 
 /* ─── SUPPORTERS DIRECTORY ─── */
 function renderSupporters() {
   const q = ($('supporterSearch')?.value || '').toLowerCase();
   const list = db.supporters.filter(s => {
     if (!q) return true;
-    return [s.name, s.id, s.phone, s.notes]
-      .some(x => String(x || '').toLowerCase().includes(q));
+    return [s.name, s.id, s.phone, s.notes].some(x => String(x || '').toLowerCase().includes(q));
   });
 
   const tbody = $('supportersTableBody');
@@ -1743,10 +1789,7 @@ function saveSupporter(e) {
   const join = $('supJoinInput').value || todayStr();
   const notes = ($('supNotesInput').value || '').trim();
 
-  if (!name) {
-    toast('Supporter name is required', 'error');
-    return;
-  }
+  if (!name) { toast('Supporter name is required', 'error'); return; }
 
   if (id) {
     const idx = db.supporters.findIndex(s => s.id === id);
@@ -1755,16 +1798,14 @@ function saveSupporter(e) {
       toast('Supporter updated', 'success');
     }
   } else {
-    db.supporters.push({
-      id: uid('SUP'),
-      name, phone, join, notes
-    });
+    db.supporters.push({ id: uid('SUP'), name, phone, join, notes });
     toast('Supporter added', 'success');
   }
   saveDB();
   closeModal('supporterModal');
   renderSupporters();
   fillSupporterSelect();
+  renderMembers();
 }
 
 function deleteSupporter(id) {
@@ -1776,16 +1817,15 @@ function deleteSupporter(id) {
   renderSupporters();
   fillSupporterSelect();
   renderContributions();
+  renderMembers();
 }
 
 /* ─── SUPPORTER DETAIL ─── */
 function viewSupporterDetail(id) {
   const s = supporterById(id);
   if (!s) return;
-  const contribs = db.contributions
-    .filter(c => c.supporterId === id)
+  const contribs = db.contributions.filter(c => c.supporterId === id)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-
   const totalMonthly = contribs.filter(c => c.type === 'Monthly').reduce((s2, c) => s2 + Number(c.amount || 0), 0);
   const totalOneTime = contribs.filter(c => c.type === 'OneTime').reduce((s2, c) => s2 + Number(c.amount || 0), 0);
   const total = totalMonthly + totalOneTime;
@@ -1845,10 +1885,7 @@ function toggleContribMonth() {
   if (!wrap) return;
   if (type === 'OneTime') {
     wrap.style.opacity = '0.4';
-    if (monthInput) {
-      monthInput.disabled = true;
-      monthInput.required = false;
-    }
+    if (monthInput) { monthInput.disabled = true; monthInput.required = false; }
   } else {
     wrap.style.opacity = '1';
     if (monthInput) {
@@ -1870,27 +1907,15 @@ function saveSupporterContribution(e) {
   const remarks = ($('contribRemarksInput').value || '').trim();
 
   if (!supporterId || !date || !Number.isFinite(amount) || amount <= 0) {
-    toast('Please fill all required fields', 'error');
-    return;
+    toast('Please fill all required fields', 'error'); return;
   }
-  if (type === 'Monthly' && !month) {
-    toast('Month is required for Monthly contributions', 'error');
-    return;
-  }
-  if (!supporterById(supporterId)) {
-    toast('Supporter not found', 'error');
-    return;
-  }
+  if (type === 'Monthly' && !month) { toast('Month is required for Monthly contributions', 'error'); return; }
+  if (!supporterById(supporterId)) { toast('Supporter not found', 'error'); return; }
 
   const contrib = {
-    id: uid('CON'),
-    supporterId,
-    type,
+    id: uid('CON'), supporterId, type,
     month: type === 'Monthly' ? month : (month || date.slice(0, 7)),
-    amount,
-    date,
-    method,
-    remarks,
+    amount, date, method, remarks,
     createdAt: new Date().toISOString()
   };
   db.contributions.push(contrib);
@@ -1903,18 +1928,12 @@ function saveSupporterContribution(e) {
 }
 
 function clearContribForm() {
-  const sel = $('contribSupporterSelect');
-  if (sel) sel.value = '';
-  const amt = $('contribAmountInput');
-  if (amt) amt.value = '';
-  const rem = $('contribRemarksInput');
-  if (rem) rem.value = '';
-  const dt = $('contribDateInput');
-  if (dt) dt.value = todayStr();
-  const typ = $('contribTypeInput');
-  if (typ) typ.value = 'Monthly';
-  const mo = $('contribMonthInput');
-  if (mo) mo.value = currentMonthStr();
+  const sel = $('contribSupporterSelect'); if (sel) sel.value = '';
+  const amt = $('contribAmountInput'); if (amt) amt.value = '';
+  const rem = $('contribRemarksInput'); if (rem) rem.value = '';
+  const dt = $('contribDateInput'); if (dt) dt.value = todayStr();
+  const typ = $('contribTypeInput'); if (typ) typ.value = 'Monthly';
+  const mo = $('contribMonthInput'); if (mo) mo.value = currentMonthStr();
   toggleContribMonth();
 }
 
@@ -2030,9 +2049,7 @@ function showSupporterReceipt(contribId) {
   openModal('receiptModal');
 }
 
-function printReceipt() {
-  window.print();
-}
+function printReceipt() { window.print(); }
 
 /* ─── REPORTS ─── */
 function renderReports() {
@@ -2040,7 +2057,6 @@ function renderReports() {
   if (moEl && !moEl.value) moEl.value = currentMonthStr();
   const mo = (moEl && moEl.value) || currentMonthStr();
 
-  // Member report for selected month
   const mBody = $('reportMemberTableBody');
   if (mBody) {
     mBody.innerHTML = db.members.length ? db.members.map(m => {
@@ -2058,7 +2074,6 @@ function renderReports() {
     }).join('') : '<tr><td colspan="5" class="text-center py-6 text-sm text-slate-400">No members.</td></tr>';
   }
 
-  // Supporter report for selected month
   const sBody = $('reportSupporterTableBody');
   if (sBody) {
     sBody.innerHTML = db.supporters.length ? db.supporters.map(s => {
@@ -2073,7 +2088,6 @@ function renderReports() {
     }).join('') : '<tr><td colspan="4" class="text-center py-6 text-sm text-slate-400">No supporters.</td></tr>';
   }
 
-  // Yearly summary
   const year = mo.slice(0, 4);
   const yBody = $('reportYearlyTableBody');
   if (yBody) {
@@ -2142,14 +2156,10 @@ function exportSupportersCSV() {
 
 /* ─── BACKUP / RESTORE ─── */
 function renderBackupStats() {
-  const sm = $('backupStatsMembers');
-  if (sm) sm.textContent = db.members.length;
-  const ss = $('backupStatsSupporters');
-  if (ss) ss.textContent = db.supporters.length;
-  const sp = $('backupStatsPayments');
-  if (sp) sp.textContent = db.payments.length;
-  const sc = $('backupStatsContribs');
-  if (sc) sc.textContent = db.contributions.length;
+  const sm = $('backupStatsMembers'); if (sm) sm.textContent = db.members.length;
+  const ss = $('backupStatsSupporters'); if (ss) ss.textContent = db.supporters.length;
+  const sp = $('backupStatsPayments'); if (sp) sp.textContent = db.payments.length;
+  const sc = $('backupStatsContribs'); if (sc) sc.textContent = db.contributions.length;
 }
 
 function downloadBackup() {
@@ -2171,12 +2181,9 @@ function restoreBackup(e) {
   reader.onload = () => {
     try {
       const parsed = JSON.parse(reader.result);
-      // Support both { data: db } and raw db
       const incoming = parsed.data || parsed;
       if (!incoming || typeof incoming !== 'object') throw new Error('Invalid');
-      const valid =
-        Array.isArray(incoming.members) &&
-        Array.isArray(incoming.payments);
+      const valid = Array.isArray(incoming.members) && Array.isArray(incoming.payments);
       if (!valid) throw new Error('Missing members/payments arrays');
       if (!confirm('Replace current data with this backup?')) return;
       db.members = incoming.members;
@@ -2201,25 +2208,35 @@ function restoreBackup(e) {
   reader.readAsText(file);
 }
 
+/* ─── BOOT ─── */
+function bootApp() {
+  const cm = currentMonthStr();
+  const td = todayStr();
+  ['dashMonth', 'payMonthInput', 'ledgerMonth', 'reportMonth', 'contribMonthInput', 'paySupporterMonth'].forEach(id => {
+    const el = $(id);
+    if (el && !el.value) el.value = cm;
+  });
+  ['payDateInput', 'contribDateInput'].forEach(id => {
+    const el = $(id);
+    if (el && !el.value) el.value = td;
+  });
+
+  applyTheme();
+  switchPaymentType('member');
+  togglePaymentSupMonth();
+  toggleContribMonth();
+  go('dashboard');
+}
+
 /* ─── STARTUP ─── */
 function startup() {
-  // PIN screen visible by default; app hidden
-  // Check theme
   applyTheme();
-
-  // Setup Enter key on PIN input
   const pinInput = $('pinInput');
   if (pinInput) {
     pinInput.addEventListener('keydown', function(ev) {
       if (ev.key === 'Enter') unlockApp();
     });
   }
-
-  // Auto-lock when tab becomes hidden (optional - commenting out to avoid annoyance)
-  // document.addEventListener('visibilitychange', function() {
-  //   if (document.hidden) { /* lock */ }
-  // });
-
   console.log('SQE ERP initialized. PIN screen ready.');
 }
 
@@ -2229,7 +2246,6 @@ if (document.readyState === 'loading') {
   startup();
 }
 
-/* ─── SERVICE WORKER REGISTRATION ─── */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js')
