@@ -41,13 +41,49 @@
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
   .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+  /* PRINT — A5 MOBILE FRIENDLY */
   @media print {
     body { background: #fff !important; color: #000 !important; }
     .no-print { display: none !important; }
     .print-only { display: block !important; }
+    @page {
+      size: A5 portrait;
+      margin: 8mm;
+    }
+    html, body {
+      width: 148mm;
+    }
   }
+
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   .fade-in { animation: fadeIn 0.2s ease-out; }
+
+  /* PAID watermark */
+  .paid-watermark {
+    position: relative;
+    overflow: hidden;
+  }
+  .paid-watermark::before {
+    content: 'PAID';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-25deg);
+    font-size: 72px;
+    font-weight: 900;
+    color: rgba(21, 150, 107, 0.08);
+    letter-spacing: 4px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .paid-watermark > * {
+    position: relative;
+    z-index: 1;
+  }
+  .paid-watermark-emergency::before {
+    color: rgba(220, 83, 83, 0.08);
+  }
 </style>
 </head>
 
@@ -203,7 +239,6 @@
           </div>
         </div>
 
-        <!-- KPI Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
             <div class="flex items-center justify-between mb-2">
@@ -294,7 +329,6 @@
           </div>
         </div>
 
-        <!-- Recent Activity -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
             <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
@@ -315,7 +349,7 @@
       </section>
 
       <!-- ══════════════════════════════════════════════════ -->
-      <!-- PAGE: UNITS & PROVINCES MANAGEMENT                 -->
+      <!-- PAGE: UNITS & PROVINCES                            -->
       <!-- ══════════════════════════════════════════════════ -->
       <section id="page-units" class="page space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -329,7 +363,6 @@
           </button>
         </div>
 
-        <!-- Provinces Info -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4">
           <h3 class="text-sm font-bold mb-2">📍 Available Provinces (Fixed)</h3>
           <div class="flex flex-wrap gap-2">
@@ -343,7 +376,6 @@
           </div>
         </div>
 
-        <!-- Units Table -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <h3 class="text-sm font-bold">🏢 Registered Units</h3>
@@ -575,13 +607,13 @@
             <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-4">
               <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
-            <h3 class="text-base font-bold mb-2">Instant Receipt</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">Har payment save karte hi receipt banti hai — Member ke liye green, Supporter ke liye teal, Emergency ke liye red.</p>
+            <h3 class="text-base font-bold mb-2">Smart Receipt</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Har payment save karte hi professional receipt banti hai — auto number, amount in words, photo, PAID watermark, aur WhatsApp share.</p>
             <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
-              <li>✓ Member Monthly Fee → Member Receipt</li>
-              <li>✓ Supporter Monthly → Supporter Receipt</li>
-              <li>✓ 🚨 Emergency Contribution → Emergency Receipt</li>
-              <li>✓ Print Ready</li>
+              <li>✓ Auto Receipt Number</li>
+              <li>✓ Amount in Words</li>
+              <li>✓ Photo + PAID Watermark</li>
+              <li>✓ Print / Download / Copy / Share</li>
             </ul>
           </div>
         </div>
@@ -715,7 +747,7 @@
             <div class="space-y-1.5 text-xs text-teal-100">
               <p>📅 <b>Monthly:</b> Recurring support</p>
               <p>🚨 <b>Emergency:</b> Urgent help</p>
-              <p>🧾 <b>Separate Receipts</b></p>
+              <p>🧾 <b>Smart Receipts</b></p>
             </div>
           </div>
         </div>
@@ -913,7 +945,7 @@
           <div class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
             <p><b class="text-slate-800 dark:text-slate-200">App:</b> SUIKHAL-QUMI-ETTIHAD ERP PRO</p>
             <p><b class="text-slate-800 dark:text-slate-200">Storage Key:</b> SQE_PRO_ERP_2026</p>
-            <p><b class="text-slate-800 dark:text-slate-200">Version:</b> 2.0 (Pro)</p>
+            <p><b class="text-slate-800 dark:text-slate-200">Version:</b> 3.0 (Pro + Photos + Smart Receipts)</p>
             <p><b class="text-slate-800 dark:text-slate-200">Developer:</b> Usman Qureshi</p>
             <p><b class="text-slate-800 dark:text-slate-200">Contact:</b> 03463997211</p>
           </div>
@@ -943,10 +975,27 @@
     </div>
     <form onsubmit="saveMember(event)" class="p-5 space-y-4">
       <input type="hidden" id="editMemberId" />
+      <input type="hidden" id="memPhotoData" />
+
+      <div class="flex flex-col items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div class="relative">
+          <div id="memPhotoPreview" class="w-20 h-20 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex items-center justify-center font-extrabold text-2xl overflow-hidden">
+            <span id="memPhotoInitial">?</span>
+            <img id="memPhotoImg" class="hidden w-full h-full object-cover" alt="Member photo" />
+          </div>
+          <button type="button" onclick="removeMemberPhoto()" id="memPhotoRemoveBtn" class="hidden absolute -top-1 -right-1 w-6 h-6 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs flex items-center justify-center shadow-md">✕</button>
+        </div>
+        <label class="cursor-pointer px-3 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-bold hover:bg-blue-100">
+          📸 Upload Photo
+          <input type="file" accept="image/*" onchange="handleMemberPhoto(event)" class="hidden" />
+        </label>
+        <p class="text-[10px] text-slate-400">Optional — auto compress to 300×300</p>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="sm:col-span-2">
           <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Full Name *</label>
-          <input type="text" id="memNameInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+          <input type="text" id="memNameInput" required oninput="updateMemberInitial()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Province *</label>
@@ -1008,10 +1057,27 @@
     </div>
     <form onsubmit="saveSupporter(event)" class="p-5 space-y-4">
       <input type="hidden" id="editSupporterId" />
+      <input type="hidden" id="supPhotoData" />
+
+      <div class="flex flex-col items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div class="relative">
+          <div id="supPhotoPreview" class="w-20 h-20 rounded-full bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400 flex items-center justify-center font-extrabold text-2xl overflow-hidden">
+            <span id="supPhotoInitial">?</span>
+            <img id="supPhotoImg" class="hidden w-full h-full object-cover" alt="Supporter photo" />
+          </div>
+          <button type="button" onclick="removeSupporterPhoto()" id="supPhotoRemoveBtn" class="hidden absolute -top-1 -right-1 w-6 h-6 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs flex items-center justify-center shadow-md">✕</button>
+        </div>
+        <label class="cursor-pointer px-3 py-1.5 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 rounded-lg text-xs font-bold hover:bg-teal-100">
+          📸 Upload Photo
+          <input type="file" accept="image/*" onchange="handleSupporterPhoto(event)" class="hidden" />
+        </label>
+        <p class="text-[10px] text-slate-400">Optional — auto compress to 300×300</p>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="sm:col-span-2">
           <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Full Name *</label>
-          <input type="text" id="supNameInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+          <input type="text" id="supNameInput" required oninput="updateSupporterInitial()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Province *</label>
@@ -1101,17 +1167,30 @@
 
 <!-- Receipt Modal -->
 <div id="receiptModal" class="modal fixed inset-0 bg-black/70 z-50 items-center justify-center p-4 no-print">
-  <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-    <div class="p-3 bg-navy text-white flex items-center justify-between no-print rounded-t-2xl">
-      <span class="text-sm font-bold">Receipt</span>
-      <div class="flex items-center gap-2">
-        <button onclick="printReceipt()" class="px-3 py-1.5 bg-primary hover:opacity-90 text-white text-xs font-bold rounded-lg">🖨️ Print</button>
-        <button onclick="closeModal('receiptModal')" class="p-1.5 rounded-lg hover:bg-white/10">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+    <div class="p-3 bg-navy text-white flex items-center justify-between rounded-t-2xl no-print">
+      <span class="text-sm font-bold">Smart Receipt</span>
+      <button onclick="closeModal('receiptModal')" class="p-1.5 rounded-lg hover:bg-white/10">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="receiptBody" class="p-5"></div>
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800 no-print">
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="printReceipt()" class="py-2.5 px-3 bg-primary hover:opacity-90 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5">
+          🖨️ Print
+        </button>
+        <button onclick="downloadReceiptImage()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5">
+          📥 Download
+        </button>
+        <button onclick="copyReceiptText()" class="py-2.5 px-3 bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5">
+          📋 Copy Text
+        </button>
+        <button onclick="shareReceiptWhatsApp()" class="py-2.5 px-3 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5">
+          📤 Share
         </button>
       </div>
     </div>
-    <div id="receiptBody" class="p-5"></div>
   </div>
 </div>
 
@@ -1145,14 +1224,15 @@
 <div id="toastContainer" class="fixed top-4 right-4 z-[200] space-y-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
 
 <!-- ══════════════════════════════════════════════════════════ -->
-<!-- ═══════════════════ PART B: JAVASCRIPT ═══════════════════ -->
+<!-- ═══════════════════ PART 2: JAVASCRIPT ═══════════════════ -->
 <!-- ══════════════════════════════════════════════════════════ -->
 
 <script>
 'use strict';
 
 /* ══════════════════════════════════════════════════════════
-   SUIKHAL-QUMI-ETTIHAD ERP PRO — V2.0 PROFESSIONAL
+   SUIKHAL-QUMI-ETTIHAD ERP PRO — V3.0
+   Photos + Smart Receipts + WhatsApp Share + Provinces + Units
    ══════════════════════════════════════════════════════════ */
 
 const DB_KEY = 'SQE_PRO_ERP_2026';
@@ -1170,7 +1250,8 @@ let db = {
   payments: [],
   supporters: [],
   contributions: [],
-  units: []
+  units: [],
+  receiptCounter: {}
 };
 
 try {
@@ -1183,10 +1264,8 @@ try {
       db.supporters = Array.isArray(parsed.supporters) ? parsed.supporters : [];
       db.contributions = Array.isArray(parsed.contributions) ? parsed.contributions : [];
       db.units = Array.isArray(parsed.units) ? parsed.units : [];
-      // Migrate old OneTime → Emergency
-      db.contributions.forEach(c => {
-        if (c.type === 'OneTime') c.type = 'Emergency';
-      });
+      db.receiptCounter = (parsed.receiptCounter && typeof parsed.receiptCounter === 'object') ? parsed.receiptCounter : {};
+      db.contributions.forEach(c => { if (c.type === 'OneTime') c.type = 'Emergency'; });
     }
   }
 } catch (e) { console.error('DB load error:', e); }
@@ -1229,6 +1308,64 @@ function fmtDate(d) {
   if (parts.length === 3) return parts[2] + '-' + parts[1] + '-' + parts[0];
   return d;
 }
+function smartDate(d) {
+  if (!d) return '—';
+  const parts = String(d).split('-');
+  if (parts.length !== 3) return d;
+  const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  return dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+/* ─── AMOUNT IN WORDS ─── */
+function amountInWords(num) {
+  const n = Math.floor(Number(num) || 0);
+  if (n === 0) return 'Zero Rupees Only';
+  const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+    'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+  const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+  function twoDigits(n) {
+    if (n < 20) return ones[n];
+    return tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : '');
+  }
+  function threeDigits(n) {
+    if (n < 100) return twoDigits(n);
+    return ones[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' ' + twoDigits(n % 100) : '');
+  }
+
+  let result = '';
+  const crore = Math.floor(n / 10000000);
+  const lakh = Math.floor((n % 10000000) / 100000);
+  const thousand = Math.floor((n % 100000) / 1000);
+  const rest = n % 1000;
+
+  if (crore) result += threeDigits(crore) + ' Crore ';
+  if (lakh) result += twoDigits(lakh) + ' Lakh ';
+  if (thousand) result += twoDigits(thousand) + ' Thousand ';
+  if (rest) result += threeDigits(rest);
+  result = result.trim() + ' Rupees Only';
+  return result.replace(/\s+/g, ' ');
+}
+
+/* ─── SMART RECEIPT NUMBER ─── */
+function generateReceiptNumber() {
+  const now = new Date();
+  const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  if (!db.receiptCounter) db.receiptCounter = {};
+  db.receiptCounter[ym] = (db.receiptCounter[ym] || 0) + 1;
+  return 'SQE-' + ym + '-' + String(db.receiptCounter[ym]).padStart(3, '0');
+}
+
+function generateVerifyCode(id) {
+  const str = String(id || '') + 'SQE';
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash = hash & hash;
+  }
+  const code = Math.abs(hash).toString(36).toUpperCase().padStart(6, '0').slice(0, 6);
+  return code.slice(0, 3) + '-' + code.slice(3, 6);
+}
 
 /* ─── TOAST ─── */
 function toast(msg, type) {
@@ -1248,22 +1385,13 @@ function toast(msg, type) {
 }
 
 /* ─── PIN ─── */
-function getStoredPin() {
-  try { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN; }
-  catch (e) { return DEFAULT_PIN; }
-}
-function setStoredPin(pin) {
-  try { localStorage.setItem(PIN_KEY, pin); } catch (e) {}
-}
+function getStoredPin() { try { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN; } catch (e) { return DEFAULT_PIN; } }
+function setStoredPin(pin) { try { localStorage.setItem(PIN_KEY, pin); } catch (e) {} }
 function unlockApp() {
   const input = $('pinInput');
   const err = $('pinError');
   const entered = (input.value || '').trim();
-  if (!entered) {
-    err.textContent = 'Enter PIN';
-    err.classList.remove('hidden');
-    return;
-  }
+  if (!entered) { err.textContent = 'Enter PIN'; err.classList.remove('hidden'); return; }
   if (entered === getStoredPin()) {
     $('lockScreen').style.display = 'none';
     $('app').classList.remove('hidden');
@@ -1280,9 +1408,7 @@ function changePIN() {
   const oldPin = ($('oldPinInput').value || '').trim();
   const newPin = ($('newPinInput').value || '').trim();
   if (oldPin !== getStoredPin()) { toast('Current PIN is wrong', 'error'); return; }
-  if (newPin.length < 4 || newPin.length > 6 || !/^\d+$/.test(newPin)) {
-    toast('New PIN must be 4-6 digits', 'error'); return;
-  }
+  if (newPin.length < 4 || newPin.length > 6 || !/^\d+$/.test(newPin)) { toast('New PIN must be 4-6 digits', 'error'); return; }
   setStoredPin(newPin);
   $('oldPinInput').value = '';
   $('newPinInput').value = '';
@@ -1316,13 +1442,10 @@ function go(page) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const target = $('page-' + page);
   if (target) target.classList.add('active');
-
   document.querySelectorAll('.nav-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.page === page);
   });
-
   toggleSidebar(false);
-
   if (page === 'dashboard') renderDashboard();
   if (page === 'members') { fillProvinceFilters(); renderMembers(); }
   if (page === 'supporters') { fillProvinceFilters(); renderSupporters(); }
@@ -1332,7 +1455,6 @@ function go(page) {
   if (page === 'supporterContributions') { fillSupporterSelect(); renderContributions(); }
   if (page === 'reports') renderReports();
   if (page === 'backup') renderBackupStats();
-
   window.scrollTo(0, 0);
 }
 
@@ -1381,7 +1503,6 @@ function supporterEmergencyTotal(supporterId, month) {
 
 /* ─── UNIT HELPERS ─── */
 function unitById(id) { return db.units.find(u => u.id === id); }
-function unitByName(name) { return db.units.find(u => u.name === name); }
 
 /* ─── PROVINCE / UNIT DROPDOWNS ─── */
 function fillProvinceDropdown(selectId, placeholder) {
@@ -1401,23 +1522,18 @@ function fillUnitDropdown(selectId, placeholder) {
     db.units.map(u =>
       '<option value="' + esc(u.name) + '">' + esc(u.name) + (u.province ? ' • ' + esc(u.province) : '') + '</option>'
     ).join('');
-  if (cur) {
-    const exists = db.units.some(u => u.name === cur);
-    if (exists) sel.value = cur;
-  }
+  if (cur && db.units.some(u => u.name === cur)) sel.value = cur;
 }
 
 function fillAllProvinceUnitDropdowns() {
   fillProvinceDropdown('memProvinceInput', '-- Choose Province --');
   fillProvinceDropdown('supProvinceInput', '-- Choose Province --');
   fillProvinceDropdown('unitProvinceInput', '-- Choose Province --');
-
   fillUnitDropdown('memUnitInput', '-- Choose Unit --');
   fillUnitDropdown('supUnitInput', '-- Choose Unit --');
 }
 
 function fillProvinceFilters() {
-  // Members Page
   const mp = $('memberProvinceFilter');
   if (mp) {
     const cur = mp.value;
@@ -1429,7 +1545,6 @@ function fillProvinceFilters() {
       provincesInUse.map(p => '<option value="' + esc(p) + '">' + esc(p) + '</option>').join('');
     mp.value = provincesInUse.includes(cur) ? cur : '';
   }
-
   const mu = $('memberUnitFilter');
   if (mu) {
     const cur = mu.value;
@@ -1441,8 +1556,6 @@ function fillProvinceFilters() {
       unitsInUse.map(u => '<option value="' + esc(u) + '">' + esc(u) + '</option>').join('');
     mu.value = unitsInUse.includes(cur) ? cur : '';
   }
-
-  // Supporters Page
   const sp = $('supporterProvinceFilter');
   if (sp) {
     const cur = sp.value;
@@ -1451,7 +1564,6 @@ function fillProvinceFilters() {
       provincesInUse.map(p => '<option value="' + esc(p) + '">' + esc(p) + '</option>').join('');
     sp.value = provincesInUse.includes(cur) ? cur : '';
   }
-
   const su = $('supporterUnitFilter');
   if (su) {
     const cur = su.value;
@@ -1473,7 +1585,6 @@ function fillMemberSelect() {
     ).join('');
   if (cur && memberById(cur)) sel.value = cur;
 }
-
 function fillSupporterSelect() {
   const sel = $('paySupporterSelect');
   if (sel) {
@@ -1495,19 +1606,130 @@ function fillSupporterSelect() {
   }
 }
 
+/* ─── PHOTO PROCESSING ─── */
+function processPhoto(file, callback) {
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { toast('Please select an image file', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const MAX = 300;
+      let w = img.width, h = img.height;
+      if (w > h) { if (w > MAX) { h = Math.round(h * MAX / w); w = MAX; } }
+      else { if (h > MAX) { w = Math.round(w * MAX / h); h = MAX; } }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      callback(dataUrl);
+    };
+    img.onerror = function() { toast('Invalid image', 'error'); };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleMemberPhoto(event) {
+  const file = event.target.files[0];
+  processPhoto(file, function(dataUrl) {
+    $('memPhotoData').value = dataUrl;
+    showMemberPhotoPreview(dataUrl);
+  });
+  event.target.value = '';
+}
+function handleSupporterPhoto(event) {
+  const file = event.target.files[0];
+  processPhoto(file, function(dataUrl) {
+    $('supPhotoData').value = dataUrl;
+    showSupporterPhotoPreview(dataUrl);
+  });
+  event.target.value = '';
+}
+
+function showMemberPhotoPreview(dataUrl) {
+  const img = $('memPhotoImg');
+  const initial = $('memPhotoInitial');
+  const removeBtn = $('memPhotoRemoveBtn');
+  if (!img) return;
+  if (dataUrl) {
+    img.src = dataUrl;
+    img.classList.remove('hidden');
+    if (initial) initial.classList.add('hidden');
+    if (removeBtn) removeBtn.classList.remove('hidden');
+  } else {
+    img.classList.add('hidden');
+    img.removeAttribute('src');
+    if (initial) initial.classList.remove('hidden');
+    if (removeBtn) removeBtn.classList.add('hidden');
+  }
+}
+function showSupporterPhotoPreview(dataUrl) {
+  const img = $('supPhotoImg');
+  const initial = $('supPhotoInitial');
+  const removeBtn = $('supPhotoRemoveBtn');
+  if (!img) return;
+  if (dataUrl) {
+    img.src = dataUrl;
+    img.classList.remove('hidden');
+    if (initial) initial.classList.add('hidden');
+    if (removeBtn) removeBtn.classList.remove('hidden');
+  } else {
+    img.classList.add('hidden');
+    img.removeAttribute('src');
+    if (initial) initial.classList.remove('hidden');
+    if (removeBtn) removeBtn.classList.add('hidden');
+  }
+}
+
+function removeMemberPhoto() {
+  $('memPhotoData').value = '';
+  showMemberPhotoPreview('');
+  updateMemberInitial();
+}
+function removeSupporterPhoto() {
+  $('supPhotoData').value = '';
+  showSupporterPhotoPreview('');
+  updateSupporterInitial();
+}
+function updateMemberInitial() {
+  const name = ($('memNameInput')?.value || '').trim();
+  const initial = $('memPhotoInitial');
+  if (initial && !$('memPhotoData').value) {
+    initial.textContent = name ? name.slice(0,1).toUpperCase() : '?';
+  }
+}
+function updateSupporterInitial() {
+  const name = ($('supNameInput')?.value || '').trim();
+  const initial = $('supPhotoInitial');
+  if (initial && !$('supPhotoData').value) {
+    initial.textContent = name ? name.slice(0,1).toUpperCase() : '?';
+  }
+}
+
+/* ─── AVATAR HTML ─── */
+function avatarHtml(person, sizeClass, bgClass) {
+  const sz = sizeClass || 'w-8 h-8';
+  const bg = bgClass || 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400';
+  if (person && person.photo) {
+    return '<div class="' + sz + ' rounded-lg overflow-hidden flex-shrink-0"><img src="' + person.photo + '" alt="" class="w-full h-full object-cover" /></div>';
+  }
+  const initial = (person && person.name ? person.name.slice(0,1).toUpperCase() : '?');
+  return '<div class="' + sz + ' rounded-lg ' + bg + ' flex items-center justify-center font-bold text-xs flex-shrink-0">' + esc(initial) + '</div>';
+}
+
 /* ─── UNITS MANAGEMENT ─── */
 function renderUnits() {
   const tbody = $('unitsTableBody');
   if (!tbody) return;
-
   const list = db.units;
   if (!list.length) {
     tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-sm text-slate-400">No units registered. Click "+ Add Unit" to create one.</td></tr>';
-    const ct = $('unitCountText');
-    if (ct) ct.textContent = '0 units registered';
+    const ct = $('unitCountText'); if (ct) ct.textContent = '0 units registered';
     return;
   }
-
   tbody.innerHTML = list.map(u => {
     const membersInUnit = db.members.filter(m => m.unit === u.name).length;
     const supportersInUnit = db.supporters.filter(s => s.unit === u.name).length;
@@ -1526,7 +1748,6 @@ function renderUnits() {
       '</td>' +
     '</tr>';
   }).join('');
-
   const ct = $('unitCountText');
   if (ct) ct.textContent = list.length + ' unit' + (list.length !== 1 ? 's' : '') + ' registered';
 }
@@ -1539,7 +1760,6 @@ function openUnitModal(id) {
   const province = $('unitProvinceInput');
   const area = $('unitAreaInput');
   const desc = $('unitDescInput');
-
   if (id) {
     const u = unitById(id);
     if (!u) return;
@@ -1567,29 +1787,14 @@ function saveUnit(e) {
   const province = ($('unitProvinceInput').value || '').trim();
   const area = ($('unitAreaInput').value || '').trim();
   const description = ($('unitDescInput').value || '').trim();
-
-  if (!name || !province || !area) {
-    toast('Please fill all required fields', 'error'); return;
-  }
-
-  // Check duplicate name (unless editing same unit)
+  if (!name || !province || !area) { toast('Please fill all required fields', 'error'); return; }
   const duplicate = db.units.find(u => u.name.toLowerCase() === name.toLowerCase() && u.id !== id);
-  if (duplicate) {
-    toast('Unit with this name already exists', 'error'); return;
-  }
-
+  if (duplicate) { toast('Unit with this name already exists', 'error'); return; }
   if (id) {
     const idx = db.units.findIndex(u => u.id === id);
-    if (idx !== -1) {
-      db.units[idx] = { ...db.units[idx], name, province, area, description };
-      toast('Unit updated', 'success');
-    }
+    if (idx !== -1) { db.units[idx] = { ...db.units[idx], name, province, area, description }; toast('Unit updated', 'success'); }
   } else {
-    db.units.push({
-      id: uid('UNIT'),
-      name, province, area, description,
-      createdAt: new Date().toISOString()
-    });
+    db.units.push({ id: uid('UNIT'), name, province, area, description, createdAt: new Date().toISOString() });
     toast('Unit added', 'success');
   }
   saveDB();
@@ -1601,16 +1806,13 @@ function saveUnit(e) {
 function deleteUnit(id) {
   const u = unitById(id);
   if (!u) return;
-
   const membersInUnit = db.members.filter(m => m.unit === u.name).length;
   const supportersInUnit = db.supporters.filter(s => s.unit === u.name).length;
-
   if (membersInUnit > 0 || supportersInUnit > 0) {
-    if (!confirm('This unit has ' + membersInUnit + ' member(s) and ' + supportersInUnit + ' supporter(s). Delete anyway? (Members/Supporters will keep their unit name as text.)')) return;
+    if (!confirm('This unit has ' + membersInUnit + ' member(s) and ' + supportersInUnit + ' supporter(s). Delete anyway?')) return;
   } else {
     if (!confirm('Delete this unit?')) return;
   }
-
   db.units = db.units.filter(u2 => u2.id !== id);
   saveDB();
   toast('Unit deleted', 'info');
@@ -1625,12 +1827,10 @@ function switchPaymentType(type) {
   currentPaymentType = type;
   const targetInput = $('paymentTargetType');
   if (targetInput) targetInput.value = type;
-
   const memberBtn = $('payTypeMemberBtn');
   const supBtn = $('payTypeSupporterBtn');
   const memberSec = $('paymentMemberSection');
   const supSec = $('paymentSupporterSection');
-
   if (type === 'member') {
     if (memberBtn) {
       memberBtn.classList.add('border-primary', 'bg-primary/10', 'text-primary');
@@ -1664,7 +1864,6 @@ function togglePaymentSupMonth() {
   const input = $('paySupporterMonth');
   const emWrap = $('paySupporterEmergencyWrap');
   const emInput = $('paySupporterEmergencyReason');
-
   if (type === 'Emergency') {
     if (wrap) wrap.classList.add('hidden');
     if (input) { input.disabled = true; input.required = false; }
@@ -1672,11 +1871,7 @@ function togglePaymentSupMonth() {
     if (emInput) emInput.required = true;
   } else {
     if (wrap) wrap.classList.remove('hidden');
-    if (input) {
-      input.disabled = false;
-      input.required = true;
-      if (!input.value) input.value = currentMonthStr();
-    }
+    if (input) { input.disabled = false; input.required = true; if (!input.value) input.value = currentMonthStr(); }
     if (emWrap) emWrap.classList.add('hidden');
     if (emInput) emInput.required = false;
   }
@@ -1688,7 +1883,6 @@ function toggleContribMonth() {
   const input = $('contribMonthInput');
   const emWrap = $('contribEmergencyWrapper');
   const emInput = $('contribEmergencyReason');
-
   if (type === 'Emergency') {
     if (wrap) wrap.classList.add('hidden');
     if (input) { input.disabled = true; input.required = false; }
@@ -1696,11 +1890,7 @@ function toggleContribMonth() {
     if (emInput) emInput.required = true;
   } else {
     if (wrap) wrap.classList.remove('hidden');
-    if (input) {
-      input.disabled = false;
-      input.required = true;
-      if (!input.value) input.value = currentMonthStr();
-    }
+    if (input) { input.disabled = false; input.required = true; if (!input.value) input.value = currentMonthStr(); }
     if (emWrap) emWrap.classList.add('hidden');
     if (emInput) emInput.required = false;
   }
@@ -1725,7 +1915,6 @@ function updatePayPreview() {
 function savePaymentAdjustment(e) {
   e.preventDefault();
   const type = ($('paymentTargetType')?.value || 'member');
-
   if (type === 'member') {
     const memberId = $('payMemberSelect').value;
     const month = $('payMonthInput').value;
@@ -1733,14 +1922,11 @@ function savePaymentAdjustment(e) {
     const date = $('payDateInput').value;
     const method = $('payMethodInput').value;
     const remarks = ($('payRemarksInput').value || '').trim();
-
-    if (!memberId || !month || !date || !Number.isFinite(amount) || amount <= 0) {
-      toast('Please fill all required fields', 'error'); return;
-    }
+    if (!memberId || !month || !date || !Number.isFinite(amount) || amount <= 0) { toast('Please fill all required fields', 'error'); return; }
     if (!memberById(memberId)) { toast('Member not found', 'error'); return; }
-
     const payment = {
-      id: uid('PAY'), memberId, month, amount, date, method, remarks,
+      id: uid('PAY'), receiptNo: generateReceiptNumber(),
+      memberId, month, amount, date, method, remarks,
       createdAt: new Date().toISOString()
     };
     db.payments.push(payment);
@@ -1756,12 +1942,8 @@ function savePaymentAdjustment(e) {
     const date = $('payDateInput').value;
     const method = $('payMethodInput').value;
     const remarks = ($('payRemarksInput').value || '').trim();
-
-    if (!supporterId || !date || !Number.isFinite(amount) || amount <= 0) {
-      toast('Please fill all required fields', 'error'); return;
-    }
+    if (!supporterId || !date || !Number.isFinite(amount) || amount <= 0) { toast('Please fill all required fields', 'error'); return; }
     if (!supporterById(supporterId)) { toast('Supporter not found', 'error'); return; }
-
     let month, emergencyReason = '';
     if (contribType === 'Monthly') {
       month = $('paySupporterMonth').value;
@@ -1771,11 +1953,10 @@ function savePaymentAdjustment(e) {
       if (!emergencyReason) { toast('Emergency reason is required', 'error'); return; }
       month = date.slice(0, 7);
     }
-
     const contrib = {
-      id: uid('CON'), supporterId, type: contribType,
-      month, amount, date, method, remarks,
-      emergencyReason,
+      id: uid('CON'), receiptNo: generateReceiptNumber(),
+      supporterId, type: contribType,
+      month, amount, date, method, remarks, emergencyReason,
       createdAt: new Date().toISOString()
     };
     db.contributions.push(contrib);
@@ -1805,21 +1986,14 @@ function clearPaymentForm() {
 function renderDashboard() {
   const monthEl = $('dashMonth');
   const mo = (monthEl && monthEl.value) || currentMonthStr();
-
   const elMembers = $('kpiMembers'); if (elMembers) elMembers.textContent = db.members.length;
   const elSup = $('kpiSupporters'); if (elSup) elSup.textContent = db.supporters.length;
-
   let expected = 0, received = 0;
-  db.members.forEach(m => {
-    expected += Number(m.fee) || 0;
-    received += memberReceived(m.id, mo);
-  });
+  db.members.forEach(m => { expected += Number(m.fee) || 0; received += memberReceived(m.id, mo); });
   const pending = Math.max(0, expected - received);
-
   const elExp = $('kpiExpected'); if (elExp) elExp.textContent = money(expected);
   const elRec = $('kpiReceived'); if (elRec) elRec.textContent = money(received);
   const elPen = $('kpiPending'); if (elPen) elPen.textContent = money(pending);
-
   let supMonthly = 0, supEmergency = 0;
   db.contributions.forEach(c => {
     if (c.month === mo) {
@@ -1831,9 +2005,7 @@ function renderDashboard() {
   const elSE = $('kpiSupEmergency'); if (elSE) elSE.textContent = money(supEmergency);
   const elST = $('kpiSupTotal'); if (elST) elST.textContent = money(supMonthly + supEmergency);
 
-  const recentPayments = [...db.payments]
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .slice(0, 5);
+  const recentPayments = [...db.payments].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 5);
   const elRP = $('recentMemberPayments');
   if (elRP) {
     elRP.innerHTML = recentPayments.length ? recentPayments.map(p => {
@@ -1848,9 +2020,7 @@ function renderDashboard() {
     }).join('') : '<div class="text-center text-xs text-slate-400 py-4">No payments recorded yet.</div>';
   }
 
-  const recentContribs = [...db.contributions]
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-    .slice(0, 5);
+  const recentContribs = [...db.contributions].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 5);
   const elRC = $('recentSupporterContribs');
   if (elRC) {
     elRC.innerHTML = recentContribs.length ? recentContribs.map(c => {
@@ -1869,7 +2039,7 @@ function renderDashboard() {
   }
 }
 
-/* ─── MEMBERS DIRECTORY (COMBINED) ─── */
+/* ─── MEMBERS DIRECTORY ─── */
 function renderMembers() {
   const q = ($('memberSearch')?.value || '').toLowerCase();
   const typeFilter = $('memberTypeFilter')?.value || '';
@@ -1880,7 +2050,7 @@ function renderMembers() {
   if (typeFilter !== 'supporter') {
     db.members.forEach(m => {
       combined.push({
-        type: 'member', id: m.id, name: m.name,
+        type: 'member', id: m.id, name: m.name, photo: m.photo || '',
         province: m.province || '', unit: m.unit || '', area: m.area || '',
         phone: m.phone || '',
         monthlyFee: Number(m.fee) || 0,
@@ -1891,7 +2061,7 @@ function renderMembers() {
   if (typeFilter !== 'member') {
     db.supporters.forEach(s => {
       combined.push({
-        type: 'supporter', id: s.id, name: s.name,
+        type: 'supporter', id: s.id, name: s.name, photo: s.photo || '',
         province: s.province || '', unit: s.unit || '', area: s.area || '',
         phone: s.phone || '',
         monthlyFee: 0,
@@ -1915,7 +2085,10 @@ function renderMembers() {
       const typeBadge = isMember
         ? '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400">Member</span>'
         : '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-400">Supporter</span>';
-      const avatarBg = isMember ? 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400' : 'bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400';
+      const bgClass = isMember
+        ? 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400'
+        : 'bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400';
+      const avatar = avatarHtml(item, 'w-8 h-8', bgClass);
       const feeDisplay = isMember ? money(item.monthlyFee) : '—';
       const totalColor = isMember ? 'text-emerald-600' : 'text-teal-600';
 
@@ -1932,8 +2105,7 @@ function renderMembers() {
 
       return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
         '<td class="px-4 py-3">' +
-          '<div class="flex items-center gap-2">' +
-            '<div class="w-8 h-8 rounded-lg ' + avatarBg + ' flex items-center justify-center font-bold text-xs">' + esc((item.name || '?').slice(0,1).toUpperCase()) + '</div>' +
+          '<div class="flex items-center gap-2">' + avatar +
             '<div>' +
               '<div class="font-bold">' + esc(item.name) + '</div>' +
               '<div class="text-[10px] text-slate-500">' + esc(item.id) + (item.phone ? ' • ' + esc(item.phone) : '') + '</div>' +
@@ -1951,7 +2123,6 @@ function renderMembers() {
       '</tr>';
     }).join('') : '<tr><td colspan="7" class="text-center py-6 text-sm text-slate-400">No records found.</td></tr>';
   }
-
   const ct = $('memberCountText');
   if (ct) ct.textContent = 'Showing ' + list.length + ' of ' + (db.members.length + db.supporters.length) + ' records (' + db.members.length + ' Members, ' + db.supporters.length + ' Supporters) • Capacity: 500';
 }
@@ -1971,6 +2142,7 @@ function openMemberModal(id) {
   const email = $('memEmailInput');
   const join = $('memJoinInput');
   const address = $('memAddressInput');
+  const photoData = $('memPhotoData');
 
   if (id) {
     const m = memberById(id);
@@ -1987,6 +2159,9 @@ function openMemberModal(id) {
     if (email) email.value = m.email || '';
     if (join) join.value = m.join || todayStr();
     if (address) address.value = m.address || '';
+    if (photoData) photoData.value = m.photo || '';
+    showMemberPhotoPreview(m.photo || '');
+    updateMemberInitial();
   } else {
     if (title) title.textContent = 'Add Member';
     if (editId) editId.value = '';
@@ -2000,6 +2175,9 @@ function openMemberModal(id) {
     if (email) email.value = '';
     if (join) join.value = todayStr();
     if (address) address.value = '';
+    if (photoData) photoData.value = '';
+    showMemberPhotoPreview('');
+    updateMemberInitial();
   }
   openModal('memberModal');
 }
@@ -2018,20 +2196,20 @@ function saveMember(e) {
   const email = ($('memEmailInput').value || '').trim();
   const join = $('memJoinInput').value || todayStr();
   const address = ($('memAddressInput').value || '').trim();
+  const photo = $('memPhotoData').value || '';
 
   if (!name || !province || !unit || !area || feeVal === '' || !Number.isFinite(fee) || fee < 0) {
     toast('Please complete all required fields', 'error'); return;
   }
-
   if (id) {
     const idx = db.members.findIndex(m => m.id === id);
     if (idx !== -1) {
-      db.members[idx] = { ...db.members[idx], name, province, unit, area, fee, phone, cnic, email, join, address };
+      db.members[idx] = { ...db.members[idx], name, province, unit, area, fee, phone, cnic, email, join, address, photo };
       toast('Member updated', 'success');
     }
   } else {
     if (db.members.length >= 500) { toast('500 member limit reached', 'error'); return; }
-    db.members.push({ id: uid('MEM'), name, province, unit, area, fee, phone, cnic, email, join, address });
+    db.members.push({ id: uid('MEM'), name, province, unit, area, fee, phone, cnic, email, join, address, photo });
     toast('Member added', 'success');
   }
   saveDB();
@@ -2058,48 +2236,30 @@ function deleteMember(id) {
 function viewMemberDetail(id) {
   const m = memberById(id);
   if (!m) return;
-  const payments = db.payments.filter(p => p.memberId === id)
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const payments = db.payments.filter(p => p.memberId === id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const total = payments.reduce((s, p) => s + Number(p.amount || 0), 0);
   const cm = currentMonthStr();
   const thisMonth = memberReceived(id, cm);
   const thisMonthBalance = Math.max(0, (Number(m.fee) || 0) - thisMonth);
-
   const body = $('memberDetailBody');
   if (body) {
+    const avatar = m.photo
+      ? '<div class="w-16 h-16 rounded-2xl overflow-hidden"><img src="' + m.photo + '" class="w-full h-full object-cover" /></div>'
+      : '<div class="w-16 h-16 rounded-2xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex items-center justify-center font-extrabold text-2xl">' + esc((m.name || '?').slice(0,1).toUpperCase()) + '</div>';
     body.innerHTML =
-      '<div class="flex items-center gap-3 mb-4">' +
-        '<div class="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 flex items-center justify-center font-extrabold text-xl">' + esc((m.name || '?').slice(0,1).toUpperCase()) + '</div>' +
+      '<div class="flex items-center gap-3 mb-4">' + avatar +
         '<div>' +
           '<h2 class="text-lg font-extrabold">' + esc(m.name) + '</h2>' +
           '<p class="text-xs text-slate-500">' + esc(m.id) + ' • ' + esc(m.phone || 'No phone') + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="grid grid-cols-2 gap-3 mb-3">' +
-        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
-          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Province</div>' +
-          '<div class="text-sm font-bold">' + esc(m.province || '—') + '</div>' +
-        '</div>' +
-        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
-          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Unit / Area</div>' +
-          '<div class="text-sm font-bold">' + esc(m.unit || '—') + ' / ' + esc(m.area || '—') + '</div>' +
-        '</div>' +
-        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
-          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Fee</div>' +
-          '<div class="text-sm font-bold">' + money(m.fee) + '</div>' +
-        '</div>' +
-        '<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/30">' +
-          '<div class="text-[10px] text-emerald-700 dark:text-emerald-400 uppercase font-semibold">Lifetime Paid</div>' +
-          '<div class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">' + money(total) + '</div>' +
-        '</div>' +
-        '<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/30">' +
-          '<div class="text-[10px] text-amber-700 dark:text-amber-400 uppercase font-semibold">This Month Balance</div>' +
-          '<div class="text-sm font-extrabold text-amber-700 dark:text-amber-400">' + money(thisMonthBalance) + '</div>' +
-        '</div>' +
-        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
-          '<div class="text-[10px] text-slate-500 uppercase font-semibold">CNIC</div>' +
-          '<div class="text-sm font-bold">' + esc(m.cnic || '—') + '</div>' +
-        '</div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Province</div><div class="text-sm font-bold">' + esc(m.province || '—') + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Unit / Area</div><div class="text-sm font-bold">' + esc(m.unit || '—') + ' / ' + esc(m.area || '—') + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Fee</div><div class="text-sm font-bold">' + money(m.fee) + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/30"><div class="text-[10px] text-emerald-700 dark:text-emerald-400 uppercase font-semibold">Lifetime Paid</div><div class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400">' + money(total) + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-900/30"><div class="text-[10px] text-amber-700 dark:text-amber-400 uppercase font-semibold">This Month Balance</div><div class="text-sm font-extrabold text-amber-700 dark:text-amber-400">' + money(thisMonthBalance) + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">CNIC</div><div class="text-sm font-bold">' + esc(m.cnic || '—') + '</div></div>' +
       '</div>' +
       (m.email || m.address ? '<div class="grid grid-cols-1 gap-2 mb-3">' +
         (m.email ? '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Email</div><div class="text-sm font-bold">' + esc(m.email) + '</div></div>' : '') +
@@ -2128,14 +2288,13 @@ function viewMemberDetail(id) {
   openModal('memberDetailModal');
 }
 
-/* ─── MEMBER LEDGER ─── */
+/* ─── LEDGER ─── */
 function renderLedger() {
   const moEl = $('ledgerMonth');
   if (moEl && !moEl.value) moEl.value = currentMonthStr();
   const mo = (moEl && moEl.value) || currentMonthStr();
   const q = ($('ledgerSearch')?.value || '').toLowerCase();
   const statusFilter = $('ledgerStatusFilter')?.value || '';
-
   const list = db.members.map(m => {
     const paid = memberReceived(m.id, mo);
     const fee = Number(m.fee) || 0;
@@ -2147,22 +2306,16 @@ function renderLedger() {
     if (!q) return true;
     return [m.name, m.area, m.unit, m.id, m.province].some(x => String(x || '').toLowerCase().includes(q));
   });
-
   const tbody = $('ledgerTableBody');
   if (tbody) {
     tbody.innerHTML = list.length ? list.map(m =>
       '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
-        '<td class="px-4 py-3">' +
-          '<div class="font-bold">' + esc(m.name) + '</div>' +
-          '<div class="text-[10px] text-slate-500">' + esc(m.unit || '—') + ' / ' + esc(m.area || '—') + '</div>' +
-        '</td>' +
+        '<td class="px-4 py-3"><div class="font-bold">' + esc(m.name) + '</div><div class="text-[10px] text-slate-500">' + esc(m.unit || '—') + ' / ' + esc(m.area || '—') + '</div></td>' +
         '<td class="px-4 py-3 font-bold">' + money(m.fee) + '</td>' +
         '<td class="px-4 py-3 font-bold text-emerald-600">' + money(m.paid) + '</td>' +
         '<td class="px-4 py-3 font-bold text-rose-600">' + money(m.balance) + '</td>' +
         '<td class="px-4 py-3">' + statusBadge(m.status) + '</td>' +
-        '<td class="px-4 py-3 text-right">' +
-          '<button onclick="quickPay(\'' + esc(m.id) + '\', \'' + esc(mo) + '\')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg">+ Pay</button>' +
-        '</td>' +
+        '<td class="px-4 py-3 text-right"><button onclick="quickPay(\'' + esc(m.id) + '\', \'' + esc(mo) + '\')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-lg">+ Pay</button></td>' +
       '</tr>'
     ).join('') : '<tr><td colspan="6" class="text-center py-6 text-sm text-slate-400">No records.</td></tr>';
   }
@@ -2181,29 +2334,21 @@ function renderSupporters() {
   const q = ($('supporterSearch')?.value || '').toLowerCase();
   const provinceFilter = $('supporterProvinceFilter')?.value || '';
   const unitFilter = $('supporterUnitFilter')?.value || '';
-
   const list = db.supporters.filter(s => {
     if (provinceFilter && s.province !== provinceFilter) return false;
     if (unitFilter && s.unit !== unitFilter) return false;
     if (!q) return true;
-    return [s.name, s.id, s.phone, s.province, s.unit, s.area, s.cnic]
-      .some(x => String(x || '').toLowerCase().includes(q));
+    return [s.name, s.id, s.phone, s.province, s.unit, s.area, s.cnic].some(x => String(x || '').toLowerCase().includes(q));
   });
-
   const tbody = $('supportersTableBody');
   if (tbody) {
     tbody.innerHTML = list.length ? list.map(s => {
       const total = supporterTotal(s.id);
+      const avatar = avatarHtml(s, 'w-8 h-8', 'bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400');
       return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
-        '<td class="px-4 py-3">' +
-          '<div class="flex items-center gap-2">' +
-            '<div class="w-8 h-8 rounded-lg bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400 flex items-center justify-center font-bold text-xs">' + esc((s.name || '?').slice(0,1).toUpperCase()) + '</div>' +
-            '<div>' +
-              '<div class="font-bold">' + esc(s.name) + '</div>' +
-              '<div class="text-[10px] text-slate-500">' + esc(s.id) + '</div>' +
-            '</div>' +
-          '</div>' +
-        '</td>' +
+        '<td class="px-4 py-3"><div class="flex items-center gap-2">' + avatar +
+          '<div><div class="font-bold">' + esc(s.name) + '</div><div class="text-[10px] text-slate-500">' + esc(s.id) + '</div></div>' +
+        '</div></td>' +
         '<td class="px-4 py-3 text-xs">' + esc(s.province || '—') + '</td>' +
         '<td class="px-4 py-3 text-xs">' + esc(s.unit || '—') + ' / ' + esc(s.area || '—') + '</td>' +
         '<td class="px-4 py-3 text-xs">' + esc(s.phone || '—') + '</td>' +
@@ -2218,7 +2363,6 @@ function renderSupporters() {
       '</tr>';
     }).join('') : '<tr><td colspan="6" class="text-center py-6 text-sm text-slate-400">No supporters found.</td></tr>';
   }
-
   const ct = $('supporterCountText');
   if (ct) ct.textContent = 'Showing ' + list.length + ' of ' + db.supporters.length + ' supporters';
 }
@@ -2238,6 +2382,7 @@ function openSupporterModal(id) {
   const join = $('supJoinInput');
   const address = $('supAddressInput');
   const notes = $('supNotesInput');
+  const photoData = $('supPhotoData');
 
   if (id) {
     const s = supporterById(id);
@@ -2254,6 +2399,9 @@ function openSupporterModal(id) {
     if (join) join.value = s.join || todayStr();
     if (address) address.value = s.address || '';
     if (notes) notes.value = s.notes || '';
+    if (photoData) photoData.value = s.photo || '';
+    showSupporterPhotoPreview(s.photo || '');
+    updateSupporterInitial();
   } else {
     if (title) title.textContent = 'Add Supporter';
     if (editId) editId.value = '';
@@ -2267,6 +2415,9 @@ function openSupporterModal(id) {
     if (join) join.value = todayStr();
     if (address) address.value = '';
     if (notes) notes.value = '';
+    if (photoData) photoData.value = '';
+    showSupporterPhotoPreview('');
+    updateSupporterInitial();
   }
   openModal('supporterModal');
 }
@@ -2284,21 +2435,18 @@ function saveSupporter(e) {
   const join = $('supJoinInput').value || todayStr();
   const address = ($('supAddressInput').value || '').trim();
   const notes = ($('supNotesInput').value || '').trim();
+  const photo = $('supPhotoData').value || '';
 
-  if (!name || !province || !unit || !area) {
-    toast('Please fill all required fields (Name, Province, Unit, Area)', 'error'); return;
-  }
+  if (!name || !province || !unit || !area) { toast('Please fill all required fields', 'error'); return; }
 
   if (id) {
     const idx = db.supporters.findIndex(s => s.id === id);
     if (idx !== -1) {
-      db.supporters[idx] = { ...db.supporters[idx], name, province, unit, area, phone, cnic, email, join, address, notes };
+      db.supporters[idx] = { ...db.supporters[idx], name, province, unit, area, phone, cnic, email, join, address, notes, photo };
       toast('Supporter updated', 'success');
     }
   } else {
-    db.supporters.push({
-      id: uid('SUP'), name, province, unit, area, phone, cnic, email, join, address, notes
-    });
+    db.supporters.push({ id: uid('SUP'), name, province, unit, area, phone, cnic, email, join, address, notes, photo });
     toast('Supporter added', 'success');
   }
   saveDB();
@@ -2326,55 +2474,32 @@ function deleteSupporter(id) {
 function viewSupporterDetail(id) {
   const s = supporterById(id);
   if (!s) return;
-  const contribs = db.contributions.filter(c => c.supporterId === id)
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const contribs = db.contributions.filter(c => c.supporterId === id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const totalMonthly = contribs.filter(c => c.type === 'Monthly').reduce((s2, c) => s2 + Number(c.amount || 0), 0);
   const totalEmergency = contribs.filter(c => c.type === 'Emergency').reduce((s2, c) => s2 + Number(c.amount || 0), 0);
   const total = totalMonthly + totalEmergency;
-
   const body = $('supporterDetailBody');
   if (body) {
+    const avatar = s.photo
+      ? '<div class="w-16 h-16 rounded-2xl overflow-hidden"><img src="' + s.photo + '" class="w-full h-full object-cover" /></div>'
+      : '<div class="w-16 h-16 rounded-2xl bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400 flex items-center justify-center font-extrabold text-2xl">' + esc((s.name || '?').slice(0,1).toUpperCase()) + '</div>';
     body.innerHTML =
-      '<div class="flex items-center gap-3 mb-4">' +
-        '<div class="w-14 h-14 rounded-2xl bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400 flex items-center justify-center font-extrabold text-xl">' + esc((s.name || '?').slice(0,1).toUpperCase()) + '</div>' +
-        '<div>' +
-          '<h2 class="text-lg font-extrabold">' + esc(s.name) + '</h2>' +
-          '<p class="text-xs text-slate-500">' + esc(s.id) + ' • ' + esc(s.phone || 'No phone') + '</p>' +
-        '</div>' +
+      '<div class="flex items-center gap-3 mb-4">' + avatar +
+        '<div><h2 class="text-lg font-extrabold">' + esc(s.name) + '</h2>' +
+        '<p class="text-xs text-slate-500">' + esc(s.id) + ' • ' + esc(s.phone || 'No phone') + '</p></div>' +
       '</div>' +
       '<div class="grid grid-cols-2 gap-3 mb-3">' +
-        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
-          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Province</div>' +
-          '<div class="text-sm font-bold">' + esc(s.province || '—') + '</div>' +
-        '</div>' +
-        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
-          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Unit / Area</div>' +
-          '<div class="text-sm font-bold">' + esc(s.unit || '—') + ' / ' + esc(s.area || '—') + '</div>' +
-        '</div>' +
-        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
-          '<div class="text-[10px] text-slate-500 uppercase font-semibold">CNIC</div>' +
-          '<div class="text-sm font-bold">' + esc(s.cnic || '—') + '</div>' +
-        '</div>' +
-        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
-          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Email</div>' +
-          '<div class="text-sm font-bold">' + esc(s.email || '—') + '</div>' +
-        '</div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Province</div><div class="text-sm font-bold">' + esc(s.province || '—') + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Unit / Area</div><div class="text-sm font-bold">' + esc(s.unit || '—') + ' / ' + esc(s.area || '—') + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">CNIC</div><div class="text-sm font-bold">' + esc(s.cnic || '—') + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Email</div><div class="text-sm font-bold">' + esc(s.email || '—') + '</div></div>' +
       '</div>' +
       (s.address ? '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 mb-3"><div class="text-[10px] text-slate-500 uppercase font-semibold">Address</div><div class="text-sm font-bold">' + esc(s.address) + '</div></div>' : '') +
       (s.notes ? '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 mb-3"><div class="text-[10px] text-slate-500 uppercase font-semibold">Notes</div><div class="text-sm">' + esc(s.notes) + '</div></div>' : '') +
       '<div class="grid grid-cols-3 gap-2 mb-4">' +
-        '<div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-900/30">' +
-          '<div class="text-[10px] text-indigo-700 dark:text-indigo-400 uppercase font-semibold">Monthly</div>' +
-          '<div class="text-sm font-extrabold text-indigo-700 dark:text-indigo-400">' + money(totalMonthly) + '</div>' +
-        '</div>' +
-        '<div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30">' +
-          '<div class="text-[10px] text-rose-700 dark:text-rose-400 uppercase font-semibold">🚨 Emergency</div>' +
-          '<div class="text-sm font-extrabold text-rose-700 dark:text-rose-400">' + money(totalEmergency) + '</div>' +
-        '</div>' +
-        '<div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-900/30">' +
-          '<div class="text-[10px] text-teal-700 dark:text-teal-400 uppercase font-semibold">Total</div>' +
-          '<div class="text-sm font-extrabold text-teal-700 dark:text-teal-400">' + money(total) + '</div>' +
-        '</div>' +
+        '<div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-900/30"><div class="text-[10px] text-indigo-700 dark:text-indigo-400 uppercase font-semibold">Monthly</div><div class="text-sm font-extrabold text-indigo-700 dark:text-indigo-400">' + money(totalMonthly) + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30"><div class="text-[10px] text-rose-700 dark:text-rose-400 uppercase font-semibold">🚨 Emergency</div><div class="text-sm font-extrabold text-rose-700 dark:text-rose-400">' + money(totalEmergency) + '</div></div>' +
+        '<div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-900/30"><div class="text-[10px] text-teal-700 dark:text-teal-400 uppercase font-semibold">Total</div><div class="text-sm font-extrabold text-teal-700 dark:text-teal-400">' + money(total) + '</div></div>' +
       '</div>' +
       '<h3 class="text-sm font-bold mb-2">Contribution History</h3>' +
       '<div class="overflow-x-auto">' +
@@ -2412,12 +2537,8 @@ function saveSupporterContribution(e) {
   const date = $('contribDateInput').value;
   const method = $('contribMethodInput').value;
   const remarks = ($('contribRemarksInput').value || '').trim();
-
-  if (!supporterId || !date || !Number.isFinite(amount) || amount <= 0) {
-    toast('Please fill all required fields', 'error'); return;
-  }
+  if (!supporterId || !date || !Number.isFinite(amount) || amount <= 0) { toast('Please fill all required fields', 'error'); return; }
   if (!supporterById(supporterId)) { toast('Supporter not found', 'error'); return; }
-
   let month, emergencyReason = '';
   if (type === 'Monthly') {
     month = $('contribMonthInput').value;
@@ -2427,11 +2548,9 @@ function saveSupporterContribution(e) {
     if (!emergencyReason) { toast('Emergency reason is required', 'error'); return; }
     month = date.slice(0, 7);
   }
-
   const contrib = {
-    id: uid('CON'), supporterId, type,
-    month, amount, date, method, remarks,
-    emergencyReason,
+    id: uid('CON'), receiptNo: generateReceiptNumber(),
+    supporterId, type, month, amount, date, method, remarks, emergencyReason,
     createdAt: new Date().toISOString()
   };
   db.contributions.push(contrib);
@@ -2459,7 +2578,6 @@ function renderContributions() {
   const list = db.contributions
     .filter(c => !filterType || c.type === filterType)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-
   const tbody = $('contribTableBody');
   if (tbody) {
     tbody.innerHTML = list.length ? list.map(c => {
@@ -2471,20 +2589,15 @@ function renderContributions() {
         ? (c.emergencyReason ? esc(c.emergencyReason) : '—')
         : esc(c.month ? monthLabel(c.month) : '—');
       return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
-        '<td class="px-4 py-3">' +
-          '<div class="font-bold">' + esc(s ? s.name : 'Deleted') + '</div>' +
-          '<div class="text-[10px] text-slate-500">' + esc(s ? s.id : '') + '</div>' +
-        '</td>' +
+        '<td class="px-4 py-3"><div class="font-bold">' + esc(s ? s.name : 'Deleted') + '</div><div class="text-[10px] text-slate-500">' + esc(s ? s.id : '') + '</div></td>' +
         '<td class="px-4 py-3">' + typeBadge + '</td>' +
         '<td class="px-4 py-3 text-xs">' + details + '</td>' +
         '<td class="px-4 py-3 font-bold text-teal-600">' + money(c.amount) + '</td>' +
         '<td class="px-4 py-3 text-xs">' + esc(fmtDate(c.date)) + '</td>' +
-        '<td class="px-4 py-3 text-right">' +
-          '<div class="flex justify-end gap-1">' +
-            '<button onclick="showSupporterReceipt(\'' + esc(c.id) + '\')" class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-bold rounded-lg">Receipt</button>' +
-            '<button onclick="deleteContribution(\'' + esc(c.id) + '\')" class="px-2 py-1 bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-400 text-[10px] font-bold rounded-lg">Delete</button>' +
-          '</div>' +
-        '</td>' +
+        '<td class="px-4 py-3 text-right"><div class="flex justify-end gap-1">' +
+          '<button onclick="showSupporterReceipt(\'' + esc(c.id) + '\')" class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-bold rounded-lg">Receipt</button>' +
+          '<button onclick="deleteContribution(\'' + esc(c.id) + '\')" class="px-2 py-1 bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-400 text-[10px] font-bold rounded-lg">Delete</button>' +
+        '</div></td>' +
       '</tr>';
     }).join('') : '<tr><td colspan="6" class="text-center py-6 text-sm text-slate-400">No contributions yet.</td></tr>';
   }
@@ -2499,7 +2612,9 @@ function deleteContribution(id) {
   renderDashboard();
 }
 
-/* ─── RECEIPTS ─── */
+/* ─── RECEIPTS — SMART ─── */
+let currentReceiptData = null;
+
 function showMemberReceipt(paymentId) {
   const p = db.payments.find(x => x.id === paymentId);
   if (!p) return;
@@ -2507,31 +2622,61 @@ function showMemberReceipt(paymentId) {
   const body = $('receiptBody');
   if (!body) return;
 
+  const rcptNo = p.receiptNo || ('SQE-' + (p.month || 'X') + '-OLD');
+  const verify = generateVerifyCode(p.id);
+  const words = amountInWords(p.amount);
+  const avatar = m && m.photo
+    ? '<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-emerald-200 mx-auto mb-2"><img src="' + m.photo + '" class="w-full h-full object-cover" /></div>'
+    : '<div class="w-16 h-16 rounded-full bg-emerald-100 border-2 border-emerald-200 mx-auto mb-2 flex items-center justify-center font-extrabold text-2xl text-emerald-700">' + esc((m && m.name ? m.name : '?').slice(0,1).toUpperCase()) + '</div>';
+
   body.innerHTML =
-    '<div class="text-center border-b border-dashed border-slate-300 pb-3 mb-3">' +
-      '<div class="w-14 h-14 mx-auto rounded-xl bg-gradient-to-br from-primary to-navy2 flex items-center justify-center text-white font-black text-xl mb-2">S</div>' +
-      '<h2 class="text-base font-extrabold text-navy dark:text-white">SUIKHAL-QUMI-ETTIHAD</h2>' +
-      '<p class="text-[10px] text-slate-500 uppercase tracking-wider">Member Fee Receipt</p>' +
-    '</div>' +
-    '<div class="space-y-1.5 text-xs mb-3">' +
-      '<div class="flex justify-between"><span class="text-slate-500">Receipt #:</span><b>' + esc(p.id) + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Member:</span><b>' + esc(m ? m.name : 'Deleted') + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Member ID:</span><b>' + esc(p.memberId) + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Province:</span><b>' + esc(m ? (m.province || '—') : '—') + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Unit / Area:</span><b>' + esc(m ? (m.unit || '—') + ' / ' + (m.area || '—') : '—') + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Month:</span><b>' + esc(monthLabel(p.month)) + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Date:</span><b>' + esc(fmtDate(p.date)) + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Method:</span><b>' + esc(p.method) + '</b></div>' +
-      (p.remarks ? '<div class="flex justify-between"><span class="text-slate-500">Remarks:</span><b class="text-right">' + esc(p.remarks) + '</b></div>' : '') +
-    '</div>' +
-    '<div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-3 text-center mb-3">' +
-      '<div class="text-[10px] text-emerald-700 uppercase font-bold">Amount Received</div>' +
-      '<div class="text-2xl font-extrabold text-emerald-700">' + money(p.amount) + '</div>' +
-    '</div>' +
-    '<div class="text-center text-[10px] text-slate-500 border-t border-dashed border-slate-300 pt-2">' +
-      '<p>Thank you for your contribution.</p>' +
-      '<p class="mt-1">Powered by Usman Qureshi • 03463997211</p>' +
+    '<div class="paid-watermark bg-white rounded-xl p-4">' +
+      '<div class="text-center border-b border-dashed border-slate-300 pb-3 mb-3">' +
+        '<div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-primary to-navy2 flex items-center justify-center text-white font-black text-lg mb-2">S</div>' +
+        '<h2 class="text-base font-extrabold text-navy">SUIKHAL-QUMI-ETTIHAD</h2>' +
+        '<p class="text-[10px] text-slate-500 uppercase tracking-wider">Member Fee Receipt</p>' +
+        '<p class="text-[9px] text-slate-400 mt-0.5">📞 03463997211</p>' +
+      '</div>' +
+      '<div class="text-center mb-3">' +
+        '<p class="text-[10px] font-bold text-slate-500 uppercase">Receipt No:</p>' +
+        '<p class="text-sm font-extrabold text-navy">' + esc(rcptNo) + '</p>' +
+      '</div>' +
+      avatar +
+      '<div class="text-center mb-3">' +
+        '<h3 class="text-base font-extrabold">' + esc(m ? m.name : 'Deleted Member') + '</h3>' +
+        '<p class="text-[10px] text-slate-500">' + esc(p.memberId) + '</p>' +
+        '<p class="text-[10px] text-slate-500">' + esc(m ? (m.province || '—') : '—') + ' • ' + esc(m ? (m.unit || '—') + ' / ' + (m.area || '—') : '—') + '</p>' +
+      '</div>' +
+      '<div class="space-y-1.5 text-xs mb-3 border-t border-slate-200 pt-3">' +
+        '<div class="flex justify-between"><span class="text-slate-500">Month:</span><b>' + esc(monthLabel(p.month)) + '</b></div>' +
+        '<div class="flex justify-between"><span class="text-slate-500">Date:</span><b>' + esc(smartDate(p.date)) + '</b></div>' +
+        '<div class="flex justify-between"><span class="text-slate-500">Method:</span><b>' + esc(p.method) + '</b></div>' +
+        (p.remarks ? '<div class="flex justify-between"><span class="text-slate-500">Remarks:</span><b class="text-right">' + esc(p.remarks) + '</b></div>' : '') +
+      '</div>' +
+      '<div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-3 text-center mb-3">' +
+        '<div class="text-[10px] text-emerald-700 uppercase font-bold">Amount Received</div>' +
+        '<div class="text-2xl font-extrabold text-emerald-700">' + money(p.amount) + '</div>' +
+        '<div class="text-[10px] text-emerald-600 italic mt-1">' + esc(words) + '</div>' +
+      '</div>' +
+      '<div class="text-center text-[10px] text-slate-500 border-t border-dashed border-slate-300 pt-2">' +
+        '<p class="font-bold text-slate-700">VERIFY: ' + esc(verify) + '</p>' +
+        '<p class="mt-1">Thank you for your contribution.</p>' +
+        '<p class="mt-1 font-semibold">Powered by Usman Qureshi</p>' +
+      '</div>' +
     '</div>';
+
+  currentReceiptData = {
+    type: 'member',
+    receiptNo: rcptNo,
+    personName: m ? m.name : 'Deleted Member',
+    personId: p.memberId,
+    amount: p.amount,
+    month: p.month,
+    date: p.date,
+    method: p.method,
+    remarks: p.remarks,
+    verify: verify
+  };
 
   openModal('receiptModal');
 }
@@ -2544,44 +2689,312 @@ function showSupporterReceipt(contribId) {
   if (!body) return;
 
   const isEmergency = c.type === 'Emergency';
+  const rcptNo = c.receiptNo || ('SQE-' + (c.month || 'X') + '-OLD');
+  const verify = generateVerifyCode(c.id);
+  const words = amountInWords(c.amount);
+
   const headerColor = isEmergency ? 'from-rose-600 to-rose-800' : 'from-teal-600 to-teal-800';
   const amountBg = isEmergency ? 'bg-rose-50 border-rose-200' : 'bg-teal-50 border-teal-200';
   const amountText = isEmergency ? 'text-rose-700' : 'text-teal-700';
   const title = isEmergency ? '🚨 Emergency Contribution Receipt' : 'Supporter Contribution Receipt';
-  const typeLabel = isEmergency ? '🚨 Emergency Contribution' : 'Monthly Contribution';
+  const typeLabel = isEmergency ? 'Emergency Contribution' : 'Monthly Contribution';
+
+  const avatar = s && s.photo
+    ? '<div class="w-16 h-16 rounded-full overflow-hidden border-2 ' + (isEmergency ? 'border-rose-200' : 'border-teal-200') + ' mx-auto mb-2"><img src="' + s.photo + '" class="w-full h-full object-cover" /></div>'
+    : '<div class="w-16 h-16 rounded-full ' + (isEmergency ? 'bg-rose-100 border-rose-200 text-rose-700' : 'bg-teal-100 border-teal-200 text-teal-700') + ' border-2 mx-auto mb-2 flex items-center justify-center font-extrabold text-2xl">' + esc((s && s.name ? s.name : '?').slice(0,1).toUpperCase()) + '</div>';
 
   body.innerHTML =
-    '<div class="text-center border-b border-dashed border-slate-300 pb-3 mb-3">' +
-      '<div class="w-14 h-14 mx-auto rounded-xl bg-gradient-to-br ' + headerColor + ' flex items-center justify-center text-white font-black text-xl mb-2">S</div>' +
-      '<h2 class="text-base font-extrabold ' + (isEmergency ? 'text-rose-800' : 'text-teal-800') + '">SUIKHAL-QUMI-ETTIHAD</h2>' +
-      '<p class="text-[10px] text-slate-500 uppercase tracking-wider">' + title + '</p>' +
-    '</div>' +
-    '<div class="space-y-1.5 text-xs mb-3">' +
-      '<div class="flex justify-between"><span class="text-slate-500">Receipt #:</span><b>' + esc(c.id) + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Supporter:</span><b>' + esc(s ? s.name : 'Deleted') + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Supporter ID:</span><b>' + esc(c.supporterId) + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Province:</span><b>' + esc(s ? (s.province || '—') : '—') + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Unit / Area:</span><b>' + esc(s ? (s.unit || '—') + ' / ' + (s.area || '—') : '—') + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Type:</span><b>' + typeLabel + '</b></div>' +
-      (isEmergency && c.emergencyReason ? '<div class="flex justify-between"><span class="text-slate-500">Reason:</span><b class="text-right text-rose-700">' + esc(c.emergencyReason) + '</b></div>' : '') +
-      (!isEmergency && c.month ? '<div class="flex justify-between"><span class="text-slate-500">Month:</span><b>' + esc(monthLabel(c.month)) + '</b></div>' : '') +
-      '<div class="flex justify-between"><span class="text-slate-500">Date:</span><b>' + esc(fmtDate(c.date)) + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Method:</span><b>' + esc(c.method) + '</b></div>' +
-      (c.remarks ? '<div class="flex justify-between"><span class="text-slate-500">Remarks:</span><b class="text-right">' + esc(c.remarks) + '</b></div>' : '') +
-    '</div>' +
-    '<div class="' + amountBg + ' border-2 rounded-xl p-3 text-center mb-3">' +
-      '<div class="text-[10px] ' + amountText + ' uppercase font-bold">' + (isEmergency ? 'Emergency Contribution' : 'Contribution Received') + '</div>' +
-      '<div class="text-2xl font-extrabold ' + amountText + '">' + money(c.amount) + '</div>' +
-    '</div>' +
-    '<div class="text-center text-[10px] text-slate-500 border-t border-dashed border-slate-300 pt-2">' +
-      '<p>' + (isEmergency ? 'Thank you for your urgent support.' : 'Thank you for your generous support.') + '</p>' +
-      '<p class="mt-1">Powered by Usman Qureshi • 03463997211</p>' +
+    '<div class="paid-watermark ' + (isEmergency ? 'paid-watermark-emergency' : '') + ' bg-white rounded-xl p-4">' +
+      '<div class="text-center border-b border-dashed border-slate-300 pb-3 mb-3">' +
+        '<div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br ' + headerColor + ' flex items-center justify-center text-white font-black text-lg mb-2">S</div>' +
+        '<h2 class="text-base font-extrabold ' + (isEmergency ? 'text-rose-800' : 'text-teal-800') + '">SUIKHAL-QUMI-ETTIHAD</h2>' +
+        '<p class="text-[10px] text-slate-500 uppercase tracking-wider">' + title + '</p>' +
+        '<p class="text-[9px] text-slate-400 mt-0.5">📞 03463997211</p>' +
+      '</div>' +
+      '<div class="text-center mb-3">' +
+        '<p class="text-[10px] font-bold text-slate-500 uppercase">Receipt No:</p>' +
+        '<p class="text-sm font-extrabold ' + (isEmergency ? 'text-rose-800' : 'text-teal-800') + '">' + esc(rcptNo) + '</p>' +
+      '</div>' +
+      avatar +
+      '<div class="text-center mb-3">' +
+        '<h3 class="text-base font-extrabold">' + esc(s ? s.name : 'Deleted Supporter') + '</h3>' +
+        '<p class="text-[10px] text-slate-500">' + esc(c.supporterId) + '</p>' +
+        '<p class="text-[10px] text-slate-500">' + esc(s ? (s.province || '—') : '—') + ' • ' + esc(s ? (s.unit || '—') + ' / ' + (s.area || '—') : '—') + '</p>' +
+      '</div>' +
+      '<div class="space-y-1.5 text-xs mb-3 border-t border-slate-200 pt-3">' +
+        '<div class="flex justify-between"><span class="text-slate-500">Type:</span><b>' + typeLabel + '</b></div>' +
+        (isEmergency && c.emergencyReason ? '<div class="flex justify-between"><span class="text-slate-500">Reason:</span><b class="text-right text-rose-700">' + esc(c.emergencyReason) + '</b></div>' : '') +
+        (!isEmergency && c.month ? '<div class="flex justify-between"><span class="text-slate-500">Month:</span><b>' + esc(monthLabel(c.month)) + '</b></div>' : '') +
+        '<div class="flex justify-between"><span class="text-slate-500">Date:</span><b>' + esc(smartDate(c.date)) + '</b></div>' +
+        '<div class="flex justify-between"><span class="text-slate-500">Method:</span><b>' + esc(c.method) + '</b></div>' +
+        (c.remarks ? '<div class="flex justify-between"><span class="text-slate-500">Remarks:</span><b class="text-right">' + esc(c.remarks) + '</b></div>' : '') +
+      '</div>' +
+      '<div class="' + amountBg + ' border-2 rounded-xl p-3 text-center mb-3">' +
+        '<div class="text-[10px] ' + amountText + ' uppercase font-bold">' + (isEmergency ? 'Emergency Contribution' : 'Contribution Received') + '</div>' +
+        '<div class="text-2xl font-extrabold ' + amountText + '">' + money(c.amount) + '</div>' +
+        '<div class="text-[10px] ' + amountText + ' italic mt-1">' + esc(words) + '</div>' +
+      '</div>' +
+      '<div class="text-center text-[10px] text-slate-500 border-t border-dashed border-slate-300 pt-2">' +
+        '<p class="font-bold text-slate-700">VERIFY: ' + esc(verify) + '</p>' +
+        '<p class="mt-1">' + (isEmergency ? 'Thank you for your urgent support.' : 'Thank you for your generous support.') + '</p>' +
+        '<p class="mt-1 font-semibold">Powered by Usman Qureshi</p>' +
+      '</div>' +
     '</div>';
+
+  currentReceiptData = {
+    type: isEmergency ? 'emergency' : 'supporter',
+    receiptNo: rcptNo,
+    personName: s ? s.name : 'Deleted Supporter',
+    personId: c.supporterId,
+    amount: c.amount,
+    month: c.month,
+    date: c.date,
+    method: c.method,
+    remarks: c.remarks,
+    emergencyReason: c.emergencyReason,
+    verify: verify
+  };
 
   openModal('receiptModal');
 }
 
-function printReceipt() { window.print(); }
+/* ─── PRINT ─── */
+function printReceipt() {
+  const receipt = $('receiptBody');
+  if (!receipt) return;
+  const printWindow = window.open('', '_blank', 'width=400,height=600');
+  if (!printWindow) { toast('Please allow pop-ups to print', 'error'); return; }
+  const content = receipt.innerHTML;
+  printWindow.document.write('<!DOCTYPE html><html><head><title>Receipt</title><style>' +
+    '*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}' +
+    'body{background:#fff;padding:15px;max-width:148mm;margin:0 auto;color:#000}' +
+    '.receipt-container{position:relative;overflow:hidden}' +
+    '.text-center{text-align:center}.text-xs{font-size:11px}.text-sm{font-size:13px}.text-base{font-size:15px}.text-2xl{font-size:22px}.text-\[10px\]{font-size:10px}.text-\[9px\]{font-size:9px}' +
+    '.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-black{font-weight:900}.uppercase{text-transform:uppercase}.italic{font-style:italic}' +
+    '.mb-1{margin-bottom:4px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.mt-0\.5{margin-top:2px}.mt-1{margin-top:4px}' +
+    '.p-3{padding:10px}.p-4{padding:14px}.pb-2{padding-bottom:8px}.pb-3{padding-bottom:12px}.pt-2{padding-top:8px}.pt-3{padding-top:12px}' +
+    '.rounded-xl{border-radius:10px}.rounded-full{border-radius:50%}.border-2{border:2px solid}.border-b-2{border-bottom:2px solid}' +
+    '.flex{display:flex}.justify-between{justify-content:space-between}.items-center{align-items:center}' +
+    '.space-y-1\.5>*+*{margin-top:6px}.mx-auto{margin-left:auto;margin-right:auto}' +
+    '.w-12{width:48px}.h-12{height:48px}.w-16{width:64px}.h-16{height:64px}.w-full{width:100%}.h-full{height:100%}' +
+    '.flex-1{flex:1}.flex-shrink-0{flex-shrink:0}.grid{display:grid}.grid-cols-2{grid-template-columns:1fr 1fr}.gap-2{gap:8px}.gap-3{gap:12px}' +
+    'img{max-width:100%;display:block}.overflow-hidden{overflow:hidden}.object-cover{object-fit:cover}' +
+    '.bg-white{background:#fff}.bg-emerald-50{background:#ecfdf5}.bg-teal-50{background:#f0fdfa}.bg-rose-50{background:#fff1f2}' +
+    '.bg-teal-100{background:#ccfbf1}.bg-rose-100{background:#ffe4e6}.bg-emerald-100{background:#d1fae5}.bg-primary{background:#3478d4}.bg-navy{background:#14243b}.bg-navy2{background:#1d3555}' +
+    '.text-white{color:#fff}.text-slate-500{color:#64748b}.text-slate-400{color:#94a3b8}.text-slate-700{color:#334155}.text-slate-300{color:#cbd5e1}' +
+    '.text-emerald-700{color:#047857}.text-emerald-600{color:#059669}.text-emerald-200{color:#a7f3d0}.text-teal-800{color:#115e59}.text-teal-700{color:#0f766e}.text-teal-200{color:#99f6e4}' +
+    '.text-rose-800{color:#9f1239}.text-rose-700{color:#be123c}.text-rose-200{color:#fecdd3}.text-navy{color:#14243b}.text-indigo-700{color:#4338ca}' +
+    '.border-emerald-200{border-color:#a7f3d0}.border-teal-200{border-color:#99f6e4}.border-rose-200{border-color:#fecdd3}.border-slate-200{border-color:#e2e8f0}.border-slate-300{border-color:#cbd5e1}' +
+    '.border-dashed{border-style:dashed}' +
+    '.from-primary{background:linear-gradient(135deg,#3478d4,#1d3555)}.from-teal-600{background:linear-gradient(135deg,#0d9488,#115e59)}.from-rose-600{background:linear-gradient(135deg,#e11d48,#881337)}' +
+    '.bg-gradient-to-br{background-attachment:fixed}' +
+    '.paid-watermark::before{content:"PAID";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-25deg);font-size:64px;font-weight:900;color:rgba(21,150,107,0.08);letter-spacing:4px;pointer-events:none;z-index:0}' +
+    '.paid-watermark-emergency::before{color:rgba(220,83,83,0.08)}' +
+    '.paid-watermark>*{position:relative;z-index:1}' +
+    '@page{size:A5 portrait;margin:8mm}' +
+    '</style></head><body><div class="paid-watermark">' + content + '</div></body></html>');
+  printWindow.document.close();
+  setTimeout(() => { printWindow.focus(); printWindow.print(); }, 300);
+}
+
+/* ─── COPY RECEIPT TEXT ─── */
+function copyReceiptText() {
+  if (!currentReceiptData) { toast('No receipt to copy', 'error'); return; }
+  const d = currentReceiptData;
+  let text = '';
+  if (d.type === 'member') {
+    text = '╔══════════════════════════════════╗\n' +
+      '   SUIKHAL-QUMI-ETTIHAD — Member Fee Receipt\n' +
+      '╚══════════════════════════════════╝\n\n' +
+      'Receipt No: ' + d.receiptNo + '\n' +
+      'Member:     ' + d.personName + '\n' +
+      'Member ID:  ' + d.personId + '\n' +
+      'Month:      ' + monthLabel(d.month) + '\n' +
+      'Date:       ' + smartDate(d.date) + '\n' +
+      'Method:     ' + d.method + '\n' +
+      (d.remarks ? 'Remarks:    ' + d.remarks + '\n' : '') +
+      '\n─────────────────────────────────\n' +
+      'Amount:     ' + money(d.amount) + '\n' +
+      '(' + amountInWords(d.amount) + ')\n' +
+      '─────────────────────────────────\n\n' +
+      'VERIFY: ' + d.verify + '\n' +
+      'Powered by Usman Qureshi\n' +
+      '📞 03463997211';
+  } else if (d.type === 'emergency') {
+    text = '╔══════════════════════════════════╗\n' +
+      '   SUIKHAL-QUMI-ETTIHAD — 🚨 Emergency Receipt\n' +
+      '╚══════════════════════════════════╝\n\n' +
+      'Receipt No: ' + d.receiptNo + '\n' +
+      'Supporter:  ' + d.personName + '\n' +
+      'ID:         ' + d.personId + '\n' +
+      'Reason:     ' + (d.emergencyReason || '—') + '\n' +
+      'Date:       ' + smartDate(d.date) + '\n' +
+      'Method:     ' + d.method + '\n' +
+      (d.remarks ? 'Remarks:    ' + d.remarks + '\n' : '') +
+      '\n─────────────────────────────────\n' +
+      'Amount:     ' + money(d.amount) + '\n' +
+      '(' + amountInWords(d.amount) + ')\n' +
+      '─────────────────────────────────\n\n' +
+      'VERIFY: ' + d.verify + '\n' +
+      'Powered by Usman Qureshi\n' +
+      '📞 03463997211';
+  } else {
+    text = '╔══════════════════════════════════╗\n' +
+      '   SUIKHAL-QUMI-ETTIHAD — Supporter Receipt\n' +
+      '╚══════════════════════════════════╝\n\n' +
+      'Receipt No: ' + d.receiptNo + '\n' +
+      'Supporter:  ' + d.personName + '\n' +
+      'ID:         ' + d.personId + '\n' +
+      'Type:       Monthly Contribution\n' +
+      'Month:      ' + monthLabel(d.month) + '\n' +
+      'Date:       ' + smartDate(d.date) + '\n' +
+      'Method:     ' + d.method + '\n' +
+      (d.remarks ? 'Remarks:    ' + d.remarks + '\n' : '') +
+      '\n─────────────────────────────────\n' +
+      'Amount:     ' + money(d.amount) + '\n' +
+      '(' + amountInWords(d.amount) + ')\n' +
+      '─────────────────────────────────\n\n' +
+      'VERIFY: ' + d.verify + '\n' +
+      'Powered by Usman Qureshi\n' +
+      '📞 03463997211';
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      toast('Receipt text copied! Paste in WhatsApp', 'success');
+    }).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    toast('Receipt text copied!', 'success');
+  } catch (e) {
+    toast('Copy failed — please select manually', 'error');
+  }
+  ta.remove();
+}
+
+/* ─── DOWNLOAD RECEIPT AS IMAGE ─── */
+function downloadReceiptImage() {
+  const body = $('receiptBody');
+  if (!body || !currentReceiptData) { toast('No receipt', 'error'); return; }
+  if (typeof html2canvas === 'undefined') {
+    // Fallback: use SVG foreignObject
+    fallbackDownloadImage();
+    return;
+  }
+  html2canvas(body, { scale: 2, backgroundColor: '#ffffff' }).then(canvas => {
+    canvas.toBlob(blob => {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Receipt-' + currentReceiptData.receiptNo + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      toast('Image downloaded!', 'success');
+    });
+  });
+}
+
+function fallbackDownloadImage() {
+  // Simple fallback: use text file download
+  const d = currentReceiptData;
+  const lines = [
+    'SUIKHAL-QUMI-ETTIHAD',
+    'Receipt No: ' + d.receiptNo,
+    'Name: ' + d.personName,
+    'Amount: ' + money(d.amount),
+    'Date: ' + smartDate(d.date),
+    'VERIFY: ' + d.verify
+  ].join('\n');
+  const blob = new Blob([lines], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Receipt-' + d.receiptNo + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast('Text receipt downloaded', 'info');
+}
+
+/* ─── WHATSAPP SHARE ─── */
+function shareReceiptWhatsApp() {
+  if (!currentReceiptData) { toast('No receipt', 'error'); return; }
+  const d = currentReceiptData;
+  let text = '';
+  if (d.type === 'member') {
+    text = 'SUIKHAL-QUMI-ETTIHAD\n' +
+      'Member Fee Receipt\n\n' +
+      'Receipt: ' + d.receiptNo + '\n' +
+      'Member: ' + d.personName + '\n' +
+      'Month: ' + monthLabel(d.month) + '\n' +
+      'Amount: ' + money(d.amount) + '\n' +
+      '(' + amountInWords(d.amount) + ')\n' +
+      'Date: ' + smartDate(d.date) + '\n' +
+      'Method: ' + d.method + '\n\n' +
+      'VERIFY: ' + d.verify + '\n' +
+      '— Powered by Usman Qureshi';
+  } else if (d.type === 'emergency') {
+    text = 'SUIKHAL-QUMI-ETTIHAD\n' +
+      '🚨 Emergency Contribution Receipt\n\n' +
+      'Receipt: ' + d.receiptNo + '\n' +
+      'Supporter: ' + d.personName + '\n' +
+      'Reason: ' + (d.emergencyReason || '—') + '\n' +
+      'Amount: ' + money(d.amount) + '\n' +
+      '(' + amountInWords(d.amount) + ')\n' +
+      'Date: ' + smartDate(d.date) + '\n' +
+      'Method: ' + d.method + '\n\n' +
+      'VERIFY: ' + d.verify + '\n' +
+      '— Powered by Usman Qureshi';
+  } else {
+    text = 'SUIKHAL-QUMI-ETTIHAD\n' +
+      'Supporter Contribution Receipt\n\n' +
+      'Receipt: ' + d.receiptNo + '\n' +
+      'Supporter: ' + d.personName + '\n' +
+      'Type: Monthly Contribution\n' +
+      'Month: ' + monthLabel(d.month) + '\n' +
+      'Amount: ' + money(d.amount) + '\n' +
+      '(' + amountInWords(d.amount) + ')\n' +
+      'Date: ' + smartDate(d.date) + '\n' +
+      'Method: ' + d.method + '\n\n' +
+      'VERIFY: ' + d.verify + '\n' +
+      '— Powered by Usman Qureshi';
+  }
+
+  if (navigator.share) {
+    navigator.share({
+      title: 'SUIKHAL-QUMI-ETTIHAD Receipt',
+      text: text
+    }).then(() => {
+      toast('Shared!', 'success');
+    }).catch((err) => {
+      if (err && err.name !== 'AbortError') {
+        // Fallback to WhatsApp URL
+        const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+        window.open(url, '_blank');
+      }
+    });
+  } else {
+    // Fallback: WhatsApp URL
+    const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+    window.open(url, '_blank');
+    toast('Opening WhatsApp...', 'success');
+  }
+}
 
 /* ─── REPORTS ─── */
 function renderReports() {
@@ -2653,8 +3066,7 @@ function renderReports() {
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
+  a.href = url; a.download = filename;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -2698,9 +3110,9 @@ function renderBackupStats() {
 
 function downloadBackup() {
   const payload = {
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
-    app: 'SUIKHAL-QUMI-ETTIHAD ERP PRO V2',
+    app: 'SUIKHAL-QUMI-ETTIHAD ERP PRO V3',
     data: db
   };
   const json = JSON.stringify(payload, null, 2);
@@ -2725,10 +3137,8 @@ function restoreBackup(e) {
       db.supporters = Array.isArray(incoming.supporters) ? incoming.supporters : [];
       db.contributions = Array.isArray(incoming.contributions) ? incoming.contributions : [];
       db.units = Array.isArray(incoming.units) ? incoming.units : [];
-      // Migrate OneTime → Emergency
-      db.contributions.forEach(c => {
-        if (c.type === 'OneTime') c.type = 'Emergency';
-      });
+      db.receiptCounter = (incoming.receiptCounter && typeof incoming.receiptCounter === 'object') ? incoming.receiptCounter : {};
+      db.contributions.forEach(c => { if (c.type === 'OneTime') c.type = 'Emergency'; });
       saveDB();
       toast('Backup restored successfully', 'success');
       bootApp();
@@ -2761,7 +3171,6 @@ function bootApp() {
     const el = $(id);
     if (el && !el.value) el.value = td;
   });
-
   applyTheme();
   fillAllProvinceUnitDropdowns();
   fillProvinceFilters();
@@ -2771,7 +3180,6 @@ function bootApp() {
   go('dashboard');
 }
 
-/* ─── STARTUP ─── */
 function startup() {
   applyTheme();
   const pinInput = $('pinInput');
@@ -2780,7 +3188,7 @@ function startup() {
       if (ev.key === 'Enter') unlockApp();
     });
   }
-  console.log('SQE ERP V2.0 initialized. PIN screen ready.');
+  console.log('SQE ERP V3.0 initialized. PIN screen ready.');
 }
 
 if (document.readyState === 'loading') {
@@ -2798,5 +3206,6 @@ if ('serviceWorker' in navigator) {
 }
 
 </script>
+
 </body>
 </html>
