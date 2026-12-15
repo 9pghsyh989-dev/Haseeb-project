@@ -132,11 +132,21 @@
         <span>Dashboard</span>
       </button>
 
-      <p class="px-3 py-2 mt-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Members</p>
+      <p class="px-3 py-2 mt-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Directory</p>
       <button onclick="go('members')" data-page="members" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        <span>Members Directory</span>
+        <span>Members & Supporters</span>
       </button>
+      <button onclick="go('supporters')" data-page="supporters" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <span>Supporters Only</span>
+      </button>
+      <button onclick="go('units')" data-page="units" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        <span>Units & Provinces</span>
+      </button>
+
+      <p class="px-3 py-2 mt-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Finances</p>
       <button onclick="go('memberPayments')" data-page="memberPayments" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
         <span>Payment Adjustment</span>
@@ -144,12 +154,6 @@
       <button onclick="go('memberLedger')" data-page="memberLedger" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
         <span>Monthly Ledger</span>
-      </button>
-
-      <p class="px-3 py-2 mt-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Supporters</p>
-      <button onclick="go('supporters')" data-page="supporters" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-        <span>Supporters Directory</span>
       </button>
       <button onclick="go('supporterContributions')" data-page="supporterContributions" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -267,14 +271,14 @@
             <div class="text-[10px] text-slate-500 mt-1">This month</div>
           </div>
 
-          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-rose-300 dark:border-rose-800 shadow-sm">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">One-Time Support</span>
-              <div class="w-8 h-8 rounded-lg bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600">🚨 Emergency</span>
+              <div class="w-8 h-8 rounded-lg bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
               </div>
             </div>
-            <div id="kpiSupOneTime" class="text-2xl font-extrabold text-purple-600">PKR 0</div>
+            <div id="kpiSupEmergency" class="text-2xl font-extrabold text-rose-600">PKR 0</div>
             <div class="text-[10px] text-slate-500 mt-1">This month</div>
           </div>
 
@@ -311,7 +315,61 @@
       </section>
 
       <!-- ══════════════════════════════════════════════════ -->
-      <!-- PAGE: MEMBERS DIRECTORY (WITH TYPE FILTER)         -->
+      <!-- PAGE: UNITS & PROVINCES MANAGEMENT                 -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <section id="page-units" class="page space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold">Units & Provinces</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Manage organizational units and provinces</p>
+          </div>
+          <button onclick="openUnitModal()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl shadow-sm flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+            <span>Add Unit</span>
+          </button>
+        </div>
+
+        <!-- Provinces Info -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4">
+          <h3 class="text-sm font-bold mb-2">📍 Available Provinces (Fixed)</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Punjab</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Sindh</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold">KPK</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Balochistan</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Gilgit-Baltistan</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold">AJK</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Islamabad</span>
+          </div>
+        </div>
+
+        <!-- Units Table -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <h3 class="text-sm font-bold">🏢 Registered Units</h3>
+            <span id="unitCountText" class="text-xs text-slate-500"></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead class="bg-slate-50 dark:bg-slate-800/50">
+                <tr class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
+                  <th class="px-4 py-3">Unit Name</th>
+                  <th class="px-4 py-3">Province</th>
+                  <th class="px-4 py-3">Area</th>
+                  <th class="px-4 py-3">Description</th>
+                  <th class="px-4 py-3">Members</th>
+                  <th class="px-4 py-3">Supporters</th>
+                  <th class="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="unitsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- PAGE: MEMBERS & SUPPORTERS DIRECTORY               -->
       <!-- ══════════════════════════════════════════════════ -->
       <section id="page-members" class="page space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -330,15 +388,18 @@
         </div>
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input type="text" id="memberSearch" oninput="renderMembers()" placeholder="Search name, ID, area, unit..." class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <input type="text" id="memberSearch" oninput="renderMembers()" placeholder="Search name, ID, phone..." class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
             <select id="memberTypeFilter" onchange="renderMembers()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
               <option value="">All (Members + Supporters)</option>
               <option value="member">Members Only</option>
               <option value="supporter">Supporters Only</option>
             </select>
-            <select id="memberAreaFilter" onchange="renderMembers()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
-              <option value="">All Areas</option>
+            <select id="memberProvinceFilter" onchange="renderMembers()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+              <option value="">All Provinces</option>
+            </select>
+            <select id="memberUnitFilter" onchange="renderMembers()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+              <option value="">All Units</option>
             </select>
           </div>
         </div>
@@ -350,7 +411,8 @@
                 <tr class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
                   <th class="px-4 py-3">Name</th>
                   <th class="px-4 py-3">Type</th>
-                  <th class="px-4 py-3">Area / Unit</th>
+                  <th class="px-4 py-3">Province</th>
+                  <th class="px-4 py-3">Unit / Area</th>
                   <th class="px-4 py-3">Monthly Fee</th>
                   <th class="px-4 py-3">Total Paid</th>
                   <th class="px-4 py-3 text-right">Actions</th>
@@ -364,7 +426,54 @@
       </section>
 
       <!-- ══════════════════════════════════════════════════ -->
-      <!-- PAGE: PAYMENT ADJUSTMENT (COMBINED)                -->
+      <!-- PAGE: SUPPORTERS ONLY                              -->
+      <!-- ══════════════════════════════════════════════════ -->
+      <section id="page-supporters" class="page space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold">Supporters Directory</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">All registered supporters with full details</p>
+          </div>
+          <button onclick="openSupporterModal()" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold rounded-xl shadow-sm flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+            <span>Add Supporter</span>
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input type="text" id="supporterSearch" oninput="renderSupporters()" placeholder="Search name, ID, phone..." class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            <select id="supporterProvinceFilter" onchange="renderSupporters()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+              <option value="">All Provinces</option>
+            </select>
+            <select id="supporterUnitFilter" onchange="renderSupporters()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+              <option value="">All Units</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead class="bg-slate-50 dark:bg-slate-800/50">
+                <tr class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
+                  <th class="px-4 py-3">Supporter</th>
+                  <th class="px-4 py-3">Province</th>
+                  <th class="px-4 py-3">Unit / Area</th>
+                  <th class="px-4 py-3">Phone</th>
+                  <th class="px-4 py-3">Total Contributions</th>
+                  <th class="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="supportersTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+        <p id="supporterCountText" class="text-xs text-slate-500 dark:text-slate-400 text-center"></p>
+      </section>
+
+      <!-- ══════════════════════════════════════════════════ -->
+      <!-- PAGE: PAYMENT ADJUSTMENT                           -->
       <!-- ══════════════════════════════════════════════════ -->
       <section id="page-memberPayments" class="page space-y-5">
         <div>
@@ -416,13 +525,17 @@
                   <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Contribution Type *</label>
                   <select id="paySupporterType" onchange="togglePaymentSupMonth()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
                     <option value="Monthly">Monthly Contribution</option>
-                    <option value="OneTime">One-Time Contribution</option>
+                    <option value="Emergency">🚨 Emergency Contribution</option>
                   </select>
                 </div>
               </div>
               <div id="paySupporterMonthWrap">
                 <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Month *</label>
                 <input type="month" id="paySupporterMonth" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+              </div>
+              <div id="paySupporterEmergencyWrap" class="hidden">
+                <label class="block text-xs font-bold uppercase text-rose-600 dark:text-rose-400 mb-1.5">🚨 Emergency Reason *</label>
+                <input type="text" id="paySupporterEmergencyReason" placeholder="e.g., Medical Emergency, Flood Relief, Urgent Help..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-900/20 text-sm" />
               </div>
             </div>
 
@@ -463,11 +576,11 @@
               <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
             <h3 class="text-base font-bold mb-2">Instant Receipt</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">Har payment save karte hi receipt banti hai — Member ke liye green, Supporter ke liye teal.</p>
+            <p class="text-xs text-slate-300 leading-relaxed">Har payment save karte hi receipt banti hai — Member ke liye green, Supporter ke liye teal, Emergency ke liye red.</p>
             <ul class="mt-4 space-y-1.5 text-xs text-slate-300">
               <li>✓ Member Monthly Fee → Member Receipt</li>
               <li>✓ Supporter Monthly → Supporter Receipt</li>
-              <li>✓ Supporter One-Time → Supporter Receipt</li>
+              <li>✓ 🚨 Emergency Contribution → Emergency Receipt</li>
               <li>✓ Print Ready</li>
             </ul>
           </div>
@@ -475,7 +588,7 @@
       </section>
 
       <!-- ══════════════════════════════════════════════════ -->
-      <!-- PAGE: MEMBER MONTHLY LEDGER                        -->
+      <!-- PAGE: MONTHLY LEDGER                               -->
       <!-- ══════════════════════════════════════════════════ -->
       <section id="page-memberLedger" class="page space-y-5">
         <div>
@@ -525,49 +638,12 @@
       </section>
 
       <!-- ══════════════════════════════════════════════════ -->
-      <!-- PAGE: SUPPORTERS DIRECTORY                         -->
-      <!-- ══════════════════════════════════════════════════ -->
-      <section id="page-supporters" class="page space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold">Supporters Directory</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Separate Supporter category — independent from Members</p>
-          </div>
-          <button onclick="openSupporterModal()" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold rounded-xl shadow-sm flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
-            <span>Add Supporter</span>
-          </button>
-        </div>
-
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4">
-          <input type="text" id="supporterSearch" oninput="renderSupporters()" placeholder="Search supporter name, ID, phone..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
-        </div>
-
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left">
-              <thead class="bg-slate-50 dark:bg-slate-800/50">
-                <tr class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
-                  <th class="px-4 py-3">Supporter</th>
-                  <th class="px-4 py-3">Phone</th>
-                  <th class="px-4 py-3">Total Contributions</th>
-                  <th class="px-4 py-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="supportersTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
-            </table>
-          </div>
-        </div>
-        <p id="supporterCountText" class="text-xs text-slate-500 dark:text-slate-400 text-center"></p>
-      </section>
-
-      <!-- ══════════════════════════════════════════════════ -->
       <!-- PAGE: SUPPORTER CONTRIBUTIONS                      -->
       <!-- ══════════════════════════════════════════════════ -->
       <section id="page-supporterContributions" class="page space-y-5">
         <div>
           <h1 class="text-xl sm:text-2xl font-extrabold">Supporter Contributions</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Monthly & One-Time contributions from Supporters</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Monthly & Emergency contributions from Supporters</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -583,7 +659,7 @@
                 <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Type *</label>
                 <select id="contribTypeInput" required onchange="toggleContribMonth()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
                   <option value="Monthly">Monthly Contribution</option>
-                  <option value="OneTime">One-Time Contribution</option>
+                  <option value="Emergency">🚨 Emergency Contribution</option>
                 </select>
               </div>
             </div>
@@ -591,6 +667,11 @@
             <div id="contribMonthWrapper">
               <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Month *</label>
               <input type="month" id="contribMonthInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+            </div>
+
+            <div id="contribEmergencyWrapper" class="hidden">
+              <label class="block text-xs font-bold uppercase text-rose-600 dark:text-rose-400 mb-1.5">🚨 Emergency Reason *</label>
+              <input type="text" id="contribEmergencyReason" placeholder="e.g., Medical Emergency, Flood Relief, Urgent Help..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-900/20 text-sm" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -633,7 +714,7 @@
             <p class="text-xs text-teal-100 leading-relaxed mb-3">Supporters Member fees se bilkul alag hain. Har contribution ka apna receipt banta hai.</p>
             <div class="space-y-1.5 text-xs text-teal-100">
               <p>📅 <b>Monthly:</b> Recurring support</p>
-              <p>💝 <b>One-Time:</b> Single gift</p>
+              <p>🚨 <b>Emergency:</b> Urgent help</p>
               <p>🧾 <b>Separate Receipts</b></p>
             </div>
           </div>
@@ -646,7 +727,7 @@
               <select id="contribFilterType" onchange="renderContributions()" class="text-xs px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
                 <option value="">All Types</option>
                 <option value="Monthly">Monthly</option>
-                <option value="OneTime">One-Time</option>
+                <option value="Emergency">Emergency</option>
               </select>
             </div>
           </div>
@@ -656,7 +737,7 @@
                 <tr class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
                   <th class="px-4 py-3">Supporter</th>
                   <th class="px-4 py-3">Type</th>
-                  <th class="px-4 py-3">Month</th>
+                  <th class="px-4 py-3">Month / Reason</th>
                   <th class="px-4 py-3">Amount</th>
                   <th class="px-4 py-3">Date</th>
                   <th class="px-4 py-3 text-right">Action</th>
@@ -694,6 +775,7 @@
               <thead class="bg-slate-50 dark:bg-slate-800/50">
                 <tr class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
                   <th class="px-4 py-3">Member</th>
+                  <th class="px-4 py-3">Province</th>
                   <th class="px-4 py-3">Fee</th>
                   <th class="px-4 py-3">Paid</th>
                   <th class="px-4 py-3">Balance</th>
@@ -708,15 +790,16 @@
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div class="p-4 border-b border-slate-200 dark:border-slate-800">
             <h3 class="text-sm font-bold">💝 Supporter Contributions Report</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Monthly & one-time contributions by supporter</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Monthly & emergency contributions by supporter</p>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left">
               <thead class="bg-slate-50 dark:bg-slate-800/50">
                 <tr class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">
                   <th class="px-4 py-3">Supporter</th>
+                  <th class="px-4 py-3">Province</th>
                   <th class="px-4 py-3">Monthly</th>
-                  <th class="px-4 py-3">One-Time</th>
+                  <th class="px-4 py-3">🚨 Emergency</th>
                   <th class="px-4 py-3">Total</th>
                 </tr>
               </thead>
@@ -737,7 +820,7 @@
                   <th class="px-4 py-3">Month</th>
                   <th class="px-4 py-3">Member Fees</th>
                   <th class="px-4 py-3">Supporter Monthly</th>
-                  <th class="px-4 py-3">Supporter One-Time</th>
+                  <th class="px-4 py-3">🚨 Emergency</th>
                   <th class="px-4 py-3">Total</th>
                 </tr>
               </thead>
@@ -775,12 +858,12 @@
                 <div id="backupStatsSupporters" class="text-lg font-extrabold">0</div>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                <div class="text-[10px] text-slate-500 uppercase font-semibold">Member Payments</div>
-                <div id="backupStatsPayments" class="text-lg font-extrabold">0</div>
+                <div class="text-[10px] text-slate-500 uppercase font-semibold">Units</div>
+                <div id="backupStatsUnits" class="text-lg font-extrabold">0</div>
               </div>
               <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-                <div class="text-[10px] text-slate-500 uppercase font-semibold">Contributions</div>
-                <div id="backupStatsContribs" class="text-lg font-extrabold">0</div>
+                <div class="text-[10px] text-slate-500 uppercase font-semibold">Payments & Contribs</div>
+                <div id="backupStatsPayments" class="text-lg font-extrabold">0</div>
               </div>
             </div>
           </div>
@@ -830,7 +913,7 @@
           <div class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
             <p><b class="text-slate-800 dark:text-slate-200">App:</b> SUIKHAL-QUMI-ETTIHAD ERP PRO</p>
             <p><b class="text-slate-800 dark:text-slate-200">Storage Key:</b> SQE_PRO_ERP_2026</p>
-            <p><b class="text-slate-800 dark:text-slate-200">Version:</b> 1.1</p>
+            <p><b class="text-slate-800 dark:text-slate-200">Version:</b> 2.0 (Pro)</p>
             <p><b class="text-slate-800 dark:text-slate-200">Developer:</b> Usman Qureshi</p>
             <p><b class="text-slate-800 dark:text-slate-200">Contact:</b> 03463997211</p>
           </div>
@@ -849,6 +932,7 @@
 <!-- MODALS                                                     -->
 <!-- ══════════════════════════════════════════════════════════ -->
 
+<!-- Member Modal -->
 <div id="memberModal" class="modal fixed inset-0 bg-black/60 z-50 items-center justify-center p-4 no-print">
   <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-navy text-white flex items-center justify-between rounded-t-2xl">
@@ -865,12 +949,20 @@
           <input type="text" id="memNameInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Area *</label>
-          <input type="text" id="memAreaInput" required placeholder="e.g., Central Area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Province *</label>
+          <select id="memProvinceInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+            <option value="">-- Choose Province --</option>
+          </select>
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Unit *</label>
-          <input type="text" id="memUnitInput" required placeholder="e.g., Unit-01" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+          <select id="memUnitInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+            <option value="">-- Choose Unit --</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Area *</label>
+          <input type="text" id="memAreaInput" required placeholder="e.g., Central Area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Monthly Fee (PKR) *</label>
@@ -880,9 +972,21 @@
           <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Phone</label>
           <input type="text" id="memPhoneInput" placeholder="03XX-XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         </div>
-        <div class="sm:col-span-2">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">CNIC</label>
+          <input type="text" id="memCnicInput" placeholder="XXXXX-XXXXXXX-X" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Email</label>
+          <input type="email" id="memEmailInput" placeholder="Optional" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+        </div>
+        <div>
           <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Join Date</label>
           <input type="date" id="memJoinInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Address</label>
+          <input type="text" id="memAddressInput" placeholder="Optional" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
@@ -893,6 +997,7 @@
   </div>
 </div>
 
+<!-- Supporter Modal -->
 <div id="supporterModal" class="modal fixed inset-0 bg-black/60 z-50 items-center justify-center p-4 no-print">
   <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-teal-700 text-white flex items-center justify-between rounded-t-2xl">
@@ -903,18 +1008,46 @@
     </div>
     <form onsubmit="saveSupporter(event)" class="p-5 space-y-4">
       <input type="hidden" id="editSupporterId" />
-      <div>
-        <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Full Name *</label>
-        <input type="text" id="supNameInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
-      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Full Name *</label>
+          <input type="text" id="supNameInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Province *</label>
+          <select id="supProvinceInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+            <option value="">-- Choose Province --</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Unit *</label>
+          <select id="supUnitInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+            <option value="">-- Choose Unit --</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Area *</label>
+          <input type="text" id="supAreaInput" required placeholder="e.g., Central Area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+        </div>
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Phone</label>
           <input type="text" id="supPhoneInput" placeholder="03XX-XXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         </div>
         <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">CNIC</label>
+          <input type="text" id="supCnicInput" placeholder="XXXXX-XXXXXXX-X" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Email</label>
+          <input type="email" id="supEmailInput" placeholder="Optional" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+        </div>
+        <div>
           <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Joined Date</label>
           <input type="date" id="supJoinInput" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Address</label>
+          <input type="text" id="supAddressInput" placeholder="Optional" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
         </div>
         <div class="sm:col-span-2">
           <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Notes</label>
@@ -929,6 +1062,44 @@
   </div>
 </div>
 
+<!-- Unit Modal -->
+<div id="unitModal" class="modal fixed inset-0 bg-black/60 z-50 items-center justify-center p-4 no-print">
+  <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full shadow-2xl">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 bg-indigo-700 text-white flex items-center justify-between rounded-t-2xl">
+      <h3 id="unitModalTitle" class="text-base font-bold">Add New Unit</h3>
+      <button onclick="closeModal('unitModal')" class="p-1.5 rounded-lg hover:bg-white/10 text-indigo-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form onsubmit="saveUnit(event)" class="p-5 space-y-4">
+      <input type="hidden" id="editUnitId" />
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Unit Name *</label>
+        <input type="text" id="unitNameInput" required placeholder="e.g., Unit-03 / Ward A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Province *</label>
+        <select id="unitProvinceInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+          <option value="">-- Choose Province --</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Area *</label>
+        <input type="text" id="unitAreaInput" required placeholder="e.g., Central Area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">Description</label>
+        <input type="text" id="unitDescInput" placeholder="Optional details..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('unitModal')" class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-semibold rounded-xl">Cancel</button>
+        <button type="submit" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold rounded-xl shadow-sm">Save Unit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Receipt Modal -->
 <div id="receiptModal" class="modal fixed inset-0 bg-black/70 z-50 items-center justify-center p-4 no-print">
   <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="p-3 bg-navy text-white flex items-center justify-between no-print rounded-t-2xl">
@@ -944,6 +1115,7 @@
   </div>
 </div>
 
+<!-- Member Detail Modal -->
 <div id="memberDetailModal" class="modal fixed inset-0 bg-black/70 z-50 items-center justify-center p-4 no-print">
   <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="p-3 bg-navy text-white flex items-center justify-between rounded-t-2xl">
@@ -956,6 +1128,7 @@
   </div>
 </div>
 
+<!-- Supporter Detail Modal -->
 <div id="supporterDetailModal" class="modal fixed inset-0 bg-black/70 z-50 items-center justify-center p-4 no-print">
   <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
     <div class="p-3 bg-teal-700 text-white flex items-center justify-between rounded-t-2xl">
@@ -968,13 +1141,18 @@
   </div>
 </div>
 
+<!-- Toast Container -->
 <div id="toastContainer" class="fixed top-4 right-4 z-[200] space-y-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ═══════════════════ PART B: JAVASCRIPT ═══════════════════ -->
+<!-- ══════════════════════════════════════════════════════════ -->
 
 <script>
 'use strict';
 
 /* ══════════════════════════════════════════════════════════
-   SUIKHAL-QUMI-ETTIHAD ERP PRO — COMPLETE JAVASCRIPT
+   SUIKHAL-QUMI-ETTIHAD ERP PRO — V2.0 PROFESSIONAL
    ══════════════════════════════════════════════════════════ */
 
 const DB_KEY = 'SQE_PRO_ERP_2026';
@@ -982,11 +1160,17 @@ const PIN_KEY = 'SQE_PIN_HASH';
 const THEME_KEY = 'SQE_THEME';
 const DEFAULT_PIN = '1234';
 
+const PROVINCES = [
+  'Punjab', 'Sindh', 'KPK', 'Balochistan',
+  'Gilgit-Baltistan', 'AJK', 'Islamabad'
+];
+
 let db = {
   members: [],
   payments: [],
   supporters: [],
-  contributions: []
+  contributions: [],
+  units: []
 };
 
 try {
@@ -998,6 +1182,11 @@ try {
       db.payments = Array.isArray(parsed.payments) ? parsed.payments : [];
       db.supporters = Array.isArray(parsed.supporters) ? parsed.supporters : [];
       db.contributions = Array.isArray(parsed.contributions) ? parsed.contributions : [];
+      db.units = Array.isArray(parsed.units) ? parsed.units : [];
+      // Migrate old OneTime → Emergency
+      db.contributions.forEach(c => {
+        if (c.type === 'OneTime') c.type = 'Emergency';
+      });
     }
   }
 } catch (e) { console.error('DB load error:', e); }
@@ -1058,7 +1247,7 @@ function toast(msg, type) {
   }, 2800);
 }
 
-/* ─── PIN / LOCK ─── */
+/* ─── PIN ─── */
 function getStoredPin() {
   try { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN; }
   catch (e) { return DEFAULT_PIN; }
@@ -1135,10 +1324,11 @@ function go(page) {
   toggleSidebar(false);
 
   if (page === 'dashboard') renderDashboard();
-  if (page === 'members') renderMembers();
+  if (page === 'members') { fillProvinceFilters(); renderMembers(); }
+  if (page === 'supporters') { fillProvinceFilters(); renderSupporters(); }
+  if (page === 'units') renderUnits();
   if (page === 'memberPayments') { switchPaymentType(currentPaymentType || 'member'); updatePayPreview(); }
   if (page === 'memberLedger') renderLedger();
-  if (page === 'supporters') renderSupporters();
   if (page === 'supporterContributions') { fillSupporterSelect(); renderContributions(); }
   if (page === 'reports') renderReports();
   if (page === 'backup') renderBackupStats();
@@ -1183,10 +1373,93 @@ function supporterMonthlyTotal(supporterId, month) {
     .filter(c => c.supporterId === supporterId && c.type === 'Monthly' && c.month === month)
     .reduce((s, c) => s + Number(c.amount || 0), 0);
 }
-function supporterOneTimeTotal(supporterId, month) {
+function supporterEmergencyTotal(supporterId, month) {
   return db.contributions
-    .filter(c => c.supporterId === supporterId && c.type === 'OneTime' && c.month === month)
+    .filter(c => c.supporterId === supporterId && c.type === 'Emergency' && c.month === month)
     .reduce((s, c) => s + Number(c.amount || 0), 0);
+}
+
+/* ─── UNIT HELPERS ─── */
+function unitById(id) { return db.units.find(u => u.id === id); }
+function unitByName(name) { return db.units.find(u => u.name === name); }
+
+/* ─── PROVINCE / UNIT DROPDOWNS ─── */
+function fillProvinceDropdown(selectId, placeholder) {
+  const sel = $(selectId);
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">' + (placeholder || '-- Choose Province --') + '</option>' +
+    PROVINCES.map(p => '<option value="' + p + '">' + p + '</option>').join('');
+  if (cur && PROVINCES.includes(cur)) sel.value = cur;
+}
+
+function fillUnitDropdown(selectId, placeholder) {
+  const sel = $(selectId);
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">' + (placeholder || '-- Choose Unit --') + '</option>' +
+    db.units.map(u =>
+      '<option value="' + esc(u.name) + '">' + esc(u.name) + (u.province ? ' • ' + esc(u.province) : '') + '</option>'
+    ).join('');
+  if (cur) {
+    const exists = db.units.some(u => u.name === cur);
+    if (exists) sel.value = cur;
+  }
+}
+
+function fillAllProvinceUnitDropdowns() {
+  fillProvinceDropdown('memProvinceInput', '-- Choose Province --');
+  fillProvinceDropdown('supProvinceInput', '-- Choose Province --');
+  fillProvinceDropdown('unitProvinceInput', '-- Choose Province --');
+
+  fillUnitDropdown('memUnitInput', '-- Choose Unit --');
+  fillUnitDropdown('supUnitInput', '-- Choose Unit --');
+}
+
+function fillProvinceFilters() {
+  // Members Page
+  const mp = $('memberProvinceFilter');
+  if (mp) {
+    const cur = mp.value;
+    const provincesInUse = [...new Set([
+      ...db.members.map(m => m.province).filter(Boolean),
+      ...db.supporters.map(s => s.province).filter(Boolean)
+    ])].sort();
+    mp.innerHTML = '<option value="">All Provinces</option>' +
+      provincesInUse.map(p => '<option value="' + esc(p) + '">' + esc(p) + '</option>').join('');
+    mp.value = provincesInUse.includes(cur) ? cur : '';
+  }
+
+  const mu = $('memberUnitFilter');
+  if (mu) {
+    const cur = mu.value;
+    const unitsInUse = [...new Set([
+      ...db.members.map(m => m.unit).filter(Boolean),
+      ...db.supporters.map(s => s.unit).filter(Boolean)
+    ])].sort();
+    mu.innerHTML = '<option value="">All Units</option>' +
+      unitsInUse.map(u => '<option value="' + esc(u) + '">' + esc(u) + '</option>').join('');
+    mu.value = unitsInUse.includes(cur) ? cur : '';
+  }
+
+  // Supporters Page
+  const sp = $('supporterProvinceFilter');
+  if (sp) {
+    const cur = sp.value;
+    const provincesInUse = [...new Set(db.supporters.map(s => s.province).filter(Boolean))].sort();
+    sp.innerHTML = '<option value="">All Provinces</option>' +
+      provincesInUse.map(p => '<option value="' + esc(p) + '">' + esc(p) + '</option>').join('');
+    sp.value = provincesInUse.includes(cur) ? cur : '';
+  }
+
+  const su = $('supporterUnitFilter');
+  if (su) {
+    const cur = su.value;
+    const unitsInUse = [...new Set(db.supporters.map(s => s.unit).filter(Boolean))].sort();
+    su.innerHTML = '<option value="">All Units</option>' +
+      unitsInUse.map(u => '<option value="' + esc(u) + '">' + esc(u) + '</option>').join('');
+    su.value = unitsInUse.includes(cur) ? cur : '';
+  }
 }
 
 /* ─── DROPDOWN FILLERS ─── */
@@ -1196,10 +1469,11 @@ function fillMemberSelect() {
   const cur = sel.value;
   sel.innerHTML = '<option value="">-- Choose Member --</option>' +
     db.members.map(m =>
-      '<option value="' + m.id + '">' + esc(m.name) + ' (' + esc(m.area || '—') + ' - ' + esc(m.unit || '—') + ')</option>'
+      '<option value="' + m.id + '">' + esc(m.name) + ' (' + esc(m.unit || '—') + ' • ' + esc(m.province || '—') + ')</option>'
     ).join('');
   if (cur && memberById(cur)) sel.value = cur;
 }
+
 function fillSupporterSelect() {
   const sel = $('paySupporterSelect');
   if (sel) {
@@ -1219,6 +1493,129 @@ function fillSupporterSelect() {
       ).join('');
     if (cur2 && supporterById(cur2)) sel2.value = cur2;
   }
+}
+
+/* ─── UNITS MANAGEMENT ─── */
+function renderUnits() {
+  const tbody = $('unitsTableBody');
+  if (!tbody) return;
+
+  const list = db.units;
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="7" class="text-center py-8 text-sm text-slate-400">No units registered. Click "+ Add Unit" to create one.</td></tr>';
+    const ct = $('unitCountText');
+    if (ct) ct.textContent = '0 units registered';
+    return;
+  }
+
+  tbody.innerHTML = list.map(u => {
+    const membersInUnit = db.members.filter(m => m.unit === u.name).length;
+    const supportersInUnit = db.supporters.filter(s => s.unit === u.name).length;
+    return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
+      '<td class="px-4 py-3 font-bold">' + esc(u.name) + '</td>' +
+      '<td class="px-4 py-3 text-xs">' + esc(u.province || '—') + '</td>' +
+      '<td class="px-4 py-3 text-xs">' + esc(u.area || '—') + '</td>' +
+      '<td class="px-4 py-3 text-xs text-slate-500">' + esc(u.description || '—') + '</td>' +
+      '<td class="px-4 py-3 font-bold text-blue-600">' + membersInUnit + '</td>' +
+      '<td class="px-4 py-3 font-bold text-teal-600">' + supportersInUnit + '</td>' +
+      '<td class="px-4 py-3 text-right">' +
+        '<div class="flex justify-end gap-1">' +
+          '<button onclick="openUnitModal(\'' + esc(u.id) + '\')" class="px-2 py-1 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 text-[10px] font-bold rounded-lg">Edit</button>' +
+          '<button onclick="deleteUnit(\'' + esc(u.id) + '\')" class="px-2 py-1 bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-400 text-[10px] font-bold rounded-lg">Delete</button>' +
+        '</div>' +
+      '</td>' +
+    '</tr>';
+  }).join('');
+
+  const ct = $('unitCountText');
+  if (ct) ct.textContent = list.length + ' unit' + (list.length !== 1 ? 's' : '') + ' registered';
+}
+
+function openUnitModal(id) {
+  fillAllProvinceUnitDropdowns();
+  const title = $('unitModalTitle');
+  const editId = $('editUnitId');
+  const name = $('unitNameInput');
+  const province = $('unitProvinceInput');
+  const area = $('unitAreaInput');
+  const desc = $('unitDescInput');
+
+  if (id) {
+    const u = unitById(id);
+    if (!u) return;
+    if (title) title.textContent = 'Edit Unit';
+    if (editId) editId.value = u.id;
+    if (name) name.value = u.name || '';
+    if (province) province.value = u.province || '';
+    if (area) area.value = u.area || '';
+    if (desc) desc.value = u.description || '';
+  } else {
+    if (title) title.textContent = 'Add New Unit';
+    if (editId) editId.value = '';
+    if (name) name.value = '';
+    if (province) province.value = '';
+    if (area) area.value = '';
+    if (desc) desc.value = '';
+  }
+  openModal('unitModal');
+}
+
+function saveUnit(e) {
+  e.preventDefault();
+  const id = ($('editUnitId').value || '').trim();
+  const name = ($('unitNameInput').value || '').trim();
+  const province = ($('unitProvinceInput').value || '').trim();
+  const area = ($('unitAreaInput').value || '').trim();
+  const description = ($('unitDescInput').value || '').trim();
+
+  if (!name || !province || !area) {
+    toast('Please fill all required fields', 'error'); return;
+  }
+
+  // Check duplicate name (unless editing same unit)
+  const duplicate = db.units.find(u => u.name.toLowerCase() === name.toLowerCase() && u.id !== id);
+  if (duplicate) {
+    toast('Unit with this name already exists', 'error'); return;
+  }
+
+  if (id) {
+    const idx = db.units.findIndex(u => u.id === id);
+    if (idx !== -1) {
+      db.units[idx] = { ...db.units[idx], name, province, area, description };
+      toast('Unit updated', 'success');
+    }
+  } else {
+    db.units.push({
+      id: uid('UNIT'),
+      name, province, area, description,
+      createdAt: new Date().toISOString()
+    });
+    toast('Unit added', 'success');
+  }
+  saveDB();
+  closeModal('unitModal');
+  renderUnits();
+  fillAllProvinceUnitDropdowns();
+}
+
+function deleteUnit(id) {
+  const u = unitById(id);
+  if (!u) return;
+
+  const membersInUnit = db.members.filter(m => m.unit === u.name).length;
+  const supportersInUnit = db.supporters.filter(s => s.unit === u.name).length;
+
+  if (membersInUnit > 0 || supportersInUnit > 0) {
+    if (!confirm('This unit has ' + membersInUnit + ' member(s) and ' + supportersInUnit + ' supporter(s). Delete anyway? (Members/Supporters will keep their unit name as text.)')) return;
+  } else {
+    if (!confirm('Delete this unit?')) return;
+  }
+
+  db.units = db.units.filter(u2 => u2.id !== id);
+  saveDB();
+  toast('Unit deleted', 'info');
+  renderUnits();
+  fillAllProvinceUnitDropdowns();
 }
 
 /* ─── PAYMENT ADJUSTMENT STATE ─── */
@@ -1265,16 +1662,47 @@ function togglePaymentSupMonth() {
   const type = $('paySupporterType')?.value || 'Monthly';
   const wrap = $('paySupporterMonthWrap');
   const input = $('paySupporterMonth');
-  if (!wrap || !input) return;
-  if (type === 'OneTime') {
-    wrap.style.opacity = '0.4';
-    input.disabled = true;
-    input.required = false;
+  const emWrap = $('paySupporterEmergencyWrap');
+  const emInput = $('paySupporterEmergencyReason');
+
+  if (type === 'Emergency') {
+    if (wrap) wrap.classList.add('hidden');
+    if (input) { input.disabled = true; input.required = false; }
+    if (emWrap) emWrap.classList.remove('hidden');
+    if (emInput) emInput.required = true;
   } else {
-    wrap.style.opacity = '1';
-    input.disabled = false;
-    input.required = true;
-    if (!input.value) input.value = currentMonthStr();
+    if (wrap) wrap.classList.remove('hidden');
+    if (input) {
+      input.disabled = false;
+      input.required = true;
+      if (!input.value) input.value = currentMonthStr();
+    }
+    if (emWrap) emWrap.classList.add('hidden');
+    if (emInput) emInput.required = false;
+  }
+}
+
+function toggleContribMonth() {
+  const type = $('contribTypeInput')?.value || 'Monthly';
+  const wrap = $('contribMonthWrapper');
+  const input = $('contribMonthInput');
+  const emWrap = $('contribEmergencyWrapper');
+  const emInput = $('contribEmergencyReason');
+
+  if (type === 'Emergency') {
+    if (wrap) wrap.classList.add('hidden');
+    if (input) { input.disabled = true; input.required = false; }
+    if (emWrap) emWrap.classList.remove('hidden');
+    if (emInput) emInput.required = true;
+  } else {
+    if (wrap) wrap.classList.remove('hidden');
+    if (input) {
+      input.disabled = false;
+      input.required = true;
+      if (!input.value) input.value = currentMonthStr();
+    }
+    if (emWrap) emWrap.classList.add('hidden');
+    if (emInput) emInput.required = false;
   }
 }
 
@@ -1324,7 +1752,6 @@ function savePaymentAdjustment(e) {
   } else {
     const supporterId = $('paySupporterSelect').value;
     const contribType = $('paySupporterType').value;
-    const month = contribType === 'Monthly' ? $('paySupporterMonth').value : '';
     const amount = Number($('payAmountInput').value);
     const date = $('payDateInput').value;
     const method = $('payMethodInput').value;
@@ -1333,20 +1760,27 @@ function savePaymentAdjustment(e) {
     if (!supporterId || !date || !Number.isFinite(amount) || amount <= 0) {
       toast('Please fill all required fields', 'error'); return;
     }
-    if (contribType === 'Monthly' && !month) {
-      toast('Month is required for Monthly contributions', 'error'); return;
-    }
     if (!supporterById(supporterId)) { toast('Supporter not found', 'error'); return; }
+
+    let month, emergencyReason = '';
+    if (contribType === 'Monthly') {
+      month = $('paySupporterMonth').value;
+      if (!month) { toast('Month is required for Monthly contributions', 'error'); return; }
+    } else if (contribType === 'Emergency') {
+      emergencyReason = ($('paySupporterEmergencyReason').value || '').trim();
+      if (!emergencyReason) { toast('Emergency reason is required', 'error'); return; }
+      month = date.slice(0, 7);
+    }
 
     const contrib = {
       id: uid('CON'), supporterId, type: contribType,
-      month: contribType === 'Monthly' ? month : (month || date.slice(0, 7)),
-      amount, date, method, remarks,
+      month, amount, date, method, remarks,
+      emergencyReason,
       createdAt: new Date().toISOString()
     };
     db.contributions.push(contrib);
     saveDB();
-    toast('Supporter contribution saved', 'success');
+    toast(contribType === 'Emergency' ? 'Emergency contribution saved' : 'Supporter contribution saved', 'success');
     clearPaymentForm();
     renderDashboard();
     showSupporterReceipt(contrib.id);
@@ -1362,6 +1796,7 @@ function clearPaymentForm() {
   const supMo = $('paySupporterMonth'); if (supMo) supMo.value = currentMonthStr();
   const dt = $('payDateInput'); if (dt) dt.value = todayStr();
   const supType = $('paySupporterType'); if (supType) supType.value = 'Monthly';
+  const emReason = $('paySupporterEmergencyReason'); if (emReason) emReason.value = '';
   togglePaymentSupMonth();
   updatePayPreview();
 }
@@ -1385,16 +1820,16 @@ function renderDashboard() {
   const elRec = $('kpiReceived'); if (elRec) elRec.textContent = money(received);
   const elPen = $('kpiPending'); if (elPen) elPen.textContent = money(pending);
 
-  let supMonthly = 0, supOneTime = 0;
+  let supMonthly = 0, supEmergency = 0;
   db.contributions.forEach(c => {
     if (c.month === mo) {
       if (c.type === 'Monthly') supMonthly += Number(c.amount || 0);
-      else if (c.type === 'OneTime') supOneTime += Number(c.amount || 0);
+      else if (c.type === 'Emergency') supEmergency += Number(c.amount || 0);
     }
   });
   const elSM = $('kpiSupMonthly'); if (elSM) elSM.textContent = money(supMonthly);
-  const elSO = $('kpiSupOneTime'); if (elSO) elSO.textContent = money(supOneTime);
-  const elST = $('kpiSupTotal'); if (elST) elST.textContent = money(supMonthly + supOneTime);
+  const elSE = $('kpiSupEmergency'); if (elSE) elSE.textContent = money(supEmergency);
+  const elST = $('kpiSupTotal'); if (elST) elST.textContent = money(supMonthly + supEmergency);
 
   const recentPayments = [...db.payments]
     .sort((a, b) => String(b.date).localeCompare(String(a.date)))
@@ -1420,10 +1855,13 @@ function renderDashboard() {
   if (elRC) {
     elRC.innerHTML = recentContribs.length ? recentContribs.map(c => {
       const s = supporterById(c.supporterId);
+      const badge = c.type === 'Emergency'
+        ? '<span class="text-rose-600 font-bold">🚨 Emergency</span>'
+        : '<span class="text-indigo-600 font-bold">📅 Monthly</span>';
       return '<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
         '<div class="min-w-0">' +
           '<div class="text-sm font-bold truncate">' + esc(s ? s.name : 'Deleted Supporter') + '</div>' +
-          '<div class="text-[11px] text-slate-500">' + esc(c.type === 'Monthly' ? 'Monthly' : 'One-Time') + ' • ' + esc(fmtDate(c.date)) + '</div>' +
+          '<div class="text-[11px] text-slate-500">' + badge + ' • ' + esc(fmtDate(c.date)) + '</div>' +
         '</div>' +
         '<div class="text-sm font-extrabold text-teal-600">' + money(c.amount) + '</div>' +
       '</div>';
@@ -1431,31 +1869,20 @@ function renderDashboard() {
   }
 }
 
-/* ─── MEMBERS DIRECTORY (COMBINED FILTER) ─── */
+/* ─── MEMBERS DIRECTORY (COMBINED) ─── */
 function renderMembers() {
   const q = ($('memberSearch')?.value || '').toLowerCase();
-  const areaFilter = $('memberAreaFilter')?.value || '';
   const typeFilter = $('memberTypeFilter')?.value || '';
-
-  const allAreas = [
-    ...db.members.map(m => m.area).filter(Boolean),
-    ...db.supporters.map(s => s.area).filter(Boolean)
-  ];
-  const areas = [...new Set(allAreas)].sort();
-  const af = $('memberAreaFilter');
-  if (af) {
-    const cur = af.value;
-    af.innerHTML = '<option value="">All Areas</option>' +
-      areas.map(a => '<option value="' + esc(a) + '">' + esc(a) + '</option>').join('');
-    af.value = areas.includes(cur) ? cur : '';
-  }
+  const provinceFilter = $('memberProvinceFilter')?.value || '';
+  const unitFilter = $('memberUnitFilter')?.value || '';
 
   let combined = [];
   if (typeFilter !== 'supporter') {
     db.members.forEach(m => {
       combined.push({
         type: 'member', id: m.id, name: m.name,
-        area: m.area || '', unit: m.unit || '', phone: m.phone || '',
+        province: m.province || '', unit: m.unit || '', area: m.area || '',
+        phone: m.phone || '',
         monthlyFee: Number(m.fee) || 0,
         totalPaid: memberTotalPaid(m.id)
       });
@@ -1465,7 +1892,8 @@ function renderMembers() {
     db.supporters.forEach(s => {
       combined.push({
         type: 'supporter', id: s.id, name: s.name,
-        area: s.area || '', unit: '—', phone: s.phone || '',
+        province: s.province || '', unit: s.unit || '', area: s.area || '',
+        phone: s.phone || '',
         monthlyFee: 0,
         totalPaid: supporterTotal(s.id)
       });
@@ -1473,9 +1901,10 @@ function renderMembers() {
   }
 
   const list = combined.filter(item => {
-    if (areaFilter && item.area !== areaFilter) return false;
+    if (provinceFilter && item.province !== provinceFilter) return false;
+    if (unitFilter && item.unit !== unitFilter) return false;
     if (!q) return true;
-    return [item.name, item.id, item.area, item.unit, item.phone]
+    return [item.name, item.id, item.province, item.unit, item.area, item.phone]
       .some(x => String(x || '').toLowerCase().includes(q));
   });
 
@@ -1512,30 +1941,36 @@ function renderMembers() {
           '</div>' +
         '</td>' +
         '<td class="px-4 py-3">' + typeBadge + '</td>' +
-        '<td class="px-4 py-3 text-xs">' + esc(item.area || '—') + (isMember ? ' / ' + esc(item.unit || '—') : '') + '</td>' +
+        '<td class="px-4 py-3 text-xs">' + esc(item.province || '—') + '</td>' +
+        '<td class="px-4 py-3 text-xs">' + esc(item.unit || '—') + ' / ' + esc(item.area || '—') + '</td>' +
         '<td class="px-4 py-3 font-bold">' + feeDisplay + '</td>' +
         '<td class="px-4 py-3 font-bold ' + totalColor + '">' + money(item.totalPaid) + '</td>' +
         '<td class="px-4 py-3 text-right">' +
           '<div class="flex justify-end gap-1">' + actions + '</div>' +
         '</td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="6" class="text-center py-6 text-sm text-slate-400">No records found.</td></tr>';
+    }).join('') : '<tr><td colspan="7" class="text-center py-6 text-sm text-slate-400">No records found.</td></tr>';
   }
 
   const ct = $('memberCountText');
-  if (ct) ct.textContent = 'Showing ' + list.length + ' records (' + db.members.length + ' Members, ' + db.supporters.length + ' Supporters) • Capacity: 500';
+  if (ct) ct.textContent = 'Showing ' + list.length + ' of ' + (db.members.length + db.supporters.length) + ' records (' + db.members.length + ' Members, ' + db.supporters.length + ' Supporters) • Capacity: 500';
 }
 
 /* ─── MEMBER MODAL ─── */
 function openMemberModal(id) {
+  fillAllProvinceUnitDropdowns();
   const title = $('memberModalTitle');
   const editId = $('editMemberId');
   const name = $('memNameInput');
-  const area = $('memAreaInput');
+  const province = $('memProvinceInput');
   const unit = $('memUnitInput');
+  const area = $('memAreaInput');
   const fee = $('memFeeInput');
   const phone = $('memPhoneInput');
+  const cnic = $('memCnicInput');
+  const email = $('memEmailInput');
   const join = $('memJoinInput');
+  const address = $('memAddressInput');
 
   if (id) {
     const m = memberById(id);
@@ -1543,20 +1978,28 @@ function openMemberModal(id) {
     if (title) title.textContent = 'Edit Member';
     if (editId) editId.value = m.id;
     if (name) name.value = m.name || '';
-    if (area) area.value = m.area || '';
+    if (province) province.value = m.province || '';
     if (unit) unit.value = m.unit || '';
+    if (area) area.value = m.area || '';
     if (fee) fee.value = m.fee || '';
     if (phone) phone.value = m.phone || '';
+    if (cnic) cnic.value = m.cnic || '';
+    if (email) email.value = m.email || '';
     if (join) join.value = m.join || todayStr();
+    if (address) address.value = m.address || '';
   } else {
     if (title) title.textContent = 'Add Member';
     if (editId) editId.value = '';
     if (name) name.value = '';
-    if (area) area.value = '';
+    if (province) province.value = '';
     if (unit) unit.value = '';
+    if (area) area.value = '';
     if (fee) fee.value = '';
     if (phone) phone.value = '';
+    if (cnic) cnic.value = '';
+    if (email) email.value = '';
     if (join) join.value = todayStr();
+    if (address) address.value = '';
   }
   openModal('memberModal');
 }
@@ -1565,32 +2008,38 @@ function saveMember(e) {
   e.preventDefault();
   const id = ($('editMemberId').value || '').trim();
   const name = ($('memNameInput').value || '').trim();
-  const area = ($('memAreaInput').value || '').trim();
+  const province = ($('memProvinceInput').value || '').trim();
   const unit = ($('memUnitInput').value || '').trim();
+  const area = ($('memAreaInput').value || '').trim();
   const feeVal = $('memFeeInput').value;
   const fee = Number(feeVal);
   const phone = ($('memPhoneInput').value || '').trim();
+  const cnic = ($('memCnicInput').value || '').trim();
+  const email = ($('memEmailInput').value || '').trim();
   const join = $('memJoinInput').value || todayStr();
+  const address = ($('memAddressInput').value || '').trim();
 
-  if (!name || !area || !unit || feeVal === '' || !Number.isFinite(fee) || fee < 0) {
+  if (!name || !province || !unit || !area || feeVal === '' || !Number.isFinite(fee) || fee < 0) {
     toast('Please complete all required fields', 'error'); return;
   }
 
   if (id) {
     const idx = db.members.findIndex(m => m.id === id);
     if (idx !== -1) {
-      db.members[idx] = { ...db.members[idx], name, area, unit, fee, phone, join };
+      db.members[idx] = { ...db.members[idx], name, province, unit, area, fee, phone, cnic, email, join, address };
       toast('Member updated', 'success');
     }
   } else {
     if (db.members.length >= 500) { toast('500 member limit reached', 'error'); return; }
-    db.members.push({ id: uid('MEM'), name, area, unit, fee, phone, join });
+    db.members.push({ id: uid('MEM'), name, province, unit, area, fee, phone, cnic, email, join, address });
     toast('Member added', 'success');
   }
   saveDB();
   closeModal('memberModal');
   renderMembers();
   fillMemberSelect();
+  fillProvinceFilters();
+  renderUnits();
 }
 
 function deleteMember(id) {
@@ -1601,6 +2050,8 @@ function deleteMember(id) {
   toast('Member deleted', 'info');
   renderMembers();
   fillMemberSelect();
+  fillProvinceFilters();
+  renderUnits();
 }
 
 /* ─── MEMBER DETAIL ─── */
@@ -1624,10 +2075,14 @@ function viewMemberDetail(id) {
           '<p class="text-xs text-slate-500">' + esc(m.id) + ' • ' + esc(m.phone || 'No phone') + '</p>' +
         '</div>' +
       '</div>' +
-      '<div class="grid grid-cols-2 gap-3 mb-4">' +
+      '<div class="grid grid-cols-2 gap-3 mb-3">' +
         '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
-          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Area / Unit</div>' +
-          '<div class="text-sm font-bold">' + esc(m.area || '—') + ' / ' + esc(m.unit || '—') + '</div>' +
+          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Province</div>' +
+          '<div class="text-sm font-bold">' + esc(m.province || '—') + '</div>' +
+        '</div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
+          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Unit / Area</div>' +
+          '<div class="text-sm font-bold">' + esc(m.unit || '—') + ' / ' + esc(m.area || '—') + '</div>' +
         '</div>' +
         '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
           '<div class="text-[10px] text-slate-500 uppercase font-semibold">Monthly Fee</div>' +
@@ -1641,7 +2096,15 @@ function viewMemberDetail(id) {
           '<div class="text-[10px] text-amber-700 dark:text-amber-400 uppercase font-semibold">This Month Balance</div>' +
           '<div class="text-sm font-extrabold text-amber-700 dark:text-amber-400">' + money(thisMonthBalance) + '</div>' +
         '</div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
+          '<div class="text-[10px] text-slate-500 uppercase font-semibold">CNIC</div>' +
+          '<div class="text-sm font-bold">' + esc(m.cnic || '—') + '</div>' +
+        '</div>' +
       '</div>' +
+      (m.email || m.address ? '<div class="grid grid-cols-1 gap-2 mb-3">' +
+        (m.email ? '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Email</div><div class="text-sm font-bold">' + esc(m.email) + '</div></div>' : '') +
+        (m.address ? '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Address</div><div class="text-sm font-bold">' + esc(m.address) + '</div></div>' : '') +
+      '</div>' : '') +
       '<h3 class="text-sm font-bold mb-2">Payment History</h3>' +
       '<div class="overflow-x-auto">' +
         '<table class="w-full text-left">' +
@@ -1682,7 +2145,7 @@ function renderLedger() {
   }).filter(m => {
     if (statusFilter && m.status !== statusFilter) return false;
     if (!q) return true;
-    return [m.name, m.area, m.unit, m.id].some(x => String(x || '').toLowerCase().includes(q));
+    return [m.name, m.area, m.unit, m.id, m.province].some(x => String(x || '').toLowerCase().includes(q));
   });
 
   const tbody = $('ledgerTableBody');
@@ -1691,7 +2154,7 @@ function renderLedger() {
       '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
         '<td class="px-4 py-3">' +
           '<div class="font-bold">' + esc(m.name) + '</div>' +
-          '<div class="text-[10px] text-slate-500">' + esc(m.area || '—') + ' / ' + esc(m.unit || '—') + '</div>' +
+          '<div class="text-[10px] text-slate-500">' + esc(m.unit || '—') + ' / ' + esc(m.area || '—') + '</div>' +
         '</td>' +
         '<td class="px-4 py-3 font-bold">' + money(m.fee) + '</td>' +
         '<td class="px-4 py-3 font-bold text-emerald-600">' + money(m.paid) + '</td>' +
@@ -1716,9 +2179,15 @@ function quickPay(memberId, month) {
 /* ─── SUPPORTERS DIRECTORY ─── */
 function renderSupporters() {
   const q = ($('supporterSearch')?.value || '').toLowerCase();
+  const provinceFilter = $('supporterProvinceFilter')?.value || '';
+  const unitFilter = $('supporterUnitFilter')?.value || '';
+
   const list = db.supporters.filter(s => {
+    if (provinceFilter && s.province !== provinceFilter) return false;
+    if (unitFilter && s.unit !== unitFilter) return false;
     if (!q) return true;
-    return [s.name, s.id, s.phone, s.notes].some(x => String(x || '').toLowerCase().includes(q));
+    return [s.name, s.id, s.phone, s.province, s.unit, s.area, s.cnic]
+      .some(x => String(x || '').toLowerCase().includes(q));
   });
 
   const tbody = $('supportersTableBody');
@@ -1735,6 +2204,8 @@ function renderSupporters() {
             '</div>' +
           '</div>' +
         '</td>' +
+        '<td class="px-4 py-3 text-xs">' + esc(s.province || '—') + '</td>' +
+        '<td class="px-4 py-3 text-xs">' + esc(s.unit || '—') + ' / ' + esc(s.area || '—') + '</td>' +
         '<td class="px-4 py-3 text-xs">' + esc(s.phone || '—') + '</td>' +
         '<td class="px-4 py-3 font-bold text-teal-600">' + money(total) + '</td>' +
         '<td class="px-4 py-3 text-right">' +
@@ -1745,7 +2216,7 @@ function renderSupporters() {
           '</div>' +
         '</td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="4" class="text-center py-6 text-sm text-slate-400">No supporters found.</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="text-center py-6 text-sm text-slate-400">No supporters found.</td></tr>';
   }
 
   const ct = $('supporterCountText');
@@ -1754,11 +2225,18 @@ function renderSupporters() {
 
 /* ─── SUPPORTER MODAL ─── */
 function openSupporterModal(id) {
+  fillAllProvinceUnitDropdowns();
   const title = $('supporterModalTitle');
   const editId = $('editSupporterId');
   const name = $('supNameInput');
+  const province = $('supProvinceInput');
+  const unit = $('supUnitInput');
+  const area = $('supAreaInput');
   const phone = $('supPhoneInput');
+  const cnic = $('supCnicInput');
+  const email = $('supEmailInput');
   const join = $('supJoinInput');
+  const address = $('supAddressInput');
   const notes = $('supNotesInput');
 
   if (id) {
@@ -1767,15 +2245,27 @@ function openSupporterModal(id) {
     if (title) title.textContent = 'Edit Supporter';
     if (editId) editId.value = s.id;
     if (name) name.value = s.name || '';
+    if (province) province.value = s.province || '';
+    if (unit) unit.value = s.unit || '';
+    if (area) area.value = s.area || '';
     if (phone) phone.value = s.phone || '';
+    if (cnic) cnic.value = s.cnic || '';
+    if (email) email.value = s.email || '';
     if (join) join.value = s.join || todayStr();
+    if (address) address.value = s.address || '';
     if (notes) notes.value = s.notes || '';
   } else {
     if (title) title.textContent = 'Add Supporter';
     if (editId) editId.value = '';
     if (name) name.value = '';
+    if (province) province.value = '';
+    if (unit) unit.value = '';
+    if (area) area.value = '';
     if (phone) phone.value = '';
+    if (cnic) cnic.value = '';
+    if (email) email.value = '';
     if (join) join.value = todayStr();
+    if (address) address.value = '';
     if (notes) notes.value = '';
   }
   openModal('supporterModal');
@@ -1785,27 +2275,38 @@ function saveSupporter(e) {
   e.preventDefault();
   const id = ($('editSupporterId').value || '').trim();
   const name = ($('supNameInput').value || '').trim();
+  const province = ($('supProvinceInput').value || '').trim();
+  const unit = ($('supUnitInput').value || '').trim();
+  const area = ($('supAreaInput').value || '').trim();
   const phone = ($('supPhoneInput').value || '').trim();
+  const cnic = ($('supCnicInput').value || '').trim();
+  const email = ($('supEmailInput').value || '').trim();
   const join = $('supJoinInput').value || todayStr();
+  const address = ($('supAddressInput').value || '').trim();
   const notes = ($('supNotesInput').value || '').trim();
 
-  if (!name) { toast('Supporter name is required', 'error'); return; }
+  if (!name || !province || !unit || !area) {
+    toast('Please fill all required fields (Name, Province, Unit, Area)', 'error'); return;
+  }
 
   if (id) {
     const idx = db.supporters.findIndex(s => s.id === id);
     if (idx !== -1) {
-      db.supporters[idx] = { ...db.supporters[idx], name, phone, join, notes };
+      db.supporters[idx] = { ...db.supporters[idx], name, province, unit, area, phone, cnic, email, join, address, notes };
       toast('Supporter updated', 'success');
     }
   } else {
-    db.supporters.push({ id: uid('SUP'), name, phone, join, notes });
+    db.supporters.push({
+      id: uid('SUP'), name, province, unit, area, phone, cnic, email, join, address, notes
+    });
     toast('Supporter added', 'success');
   }
   saveDB();
   closeModal('supporterModal');
   renderSupporters();
   fillSupporterSelect();
-  renderMembers();
+  fillProvinceFilters();
+  renderUnits();
 }
 
 function deleteSupporter(id) {
@@ -1816,8 +2317,9 @@ function deleteSupporter(id) {
   toast('Supporter deleted', 'info');
   renderSupporters();
   fillSupporterSelect();
+  fillProvinceFilters();
   renderContributions();
-  renderMembers();
+  renderUnits();
 }
 
 /* ─── SUPPORTER DETAIL ─── */
@@ -1827,8 +2329,8 @@ function viewSupporterDetail(id) {
   const contribs = db.contributions.filter(c => c.supporterId === id)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const totalMonthly = contribs.filter(c => c.type === 'Monthly').reduce((s2, c) => s2 + Number(c.amount || 0), 0);
-  const totalOneTime = contribs.filter(c => c.type === 'OneTime').reduce((s2, c) => s2 + Number(c.amount || 0), 0);
-  const total = totalMonthly + totalOneTime;
+  const totalEmergency = contribs.filter(c => c.type === 'Emergency').reduce((s2, c) => s2 + Number(c.amount || 0), 0);
+  const total = totalMonthly + totalEmergency;
 
   const body = $('supporterDetailBody');
   if (body) {
@@ -1840,14 +2342,34 @@ function viewSupporterDetail(id) {
           '<p class="text-xs text-slate-500">' + esc(s.id) + ' • ' + esc(s.phone || 'No phone') + '</p>' +
         '</div>' +
       '</div>' +
+      '<div class="grid grid-cols-2 gap-3 mb-3">' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
+          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Province</div>' +
+          '<div class="text-sm font-bold">' + esc(s.province || '—') + '</div>' +
+        '</div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
+          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Unit / Area</div>' +
+          '<div class="text-sm font-bold">' + esc(s.unit || '—') + ' / ' + esc(s.area || '—') + '</div>' +
+        '</div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
+          '<div class="text-[10px] text-slate-500 uppercase font-semibold">CNIC</div>' +
+          '<div class="text-sm font-bold">' + esc(s.cnic || '—') + '</div>' +
+        '</div>' +
+        '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50">' +
+          '<div class="text-[10px] text-slate-500 uppercase font-semibold">Email</div>' +
+          '<div class="text-sm font-bold">' + esc(s.email || '—') + '</div>' +
+        '</div>' +
+      '</div>' +
+      (s.address ? '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 mb-3"><div class="text-[10px] text-slate-500 uppercase font-semibold">Address</div><div class="text-sm font-bold">' + esc(s.address) + '</div></div>' : '') +
+      (s.notes ? '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 mb-3"><div class="text-[10px] text-slate-500 uppercase font-semibold">Notes</div><div class="text-sm">' + esc(s.notes) + '</div></div>' : '') +
       '<div class="grid grid-cols-3 gap-2 mb-4">' +
         '<div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-900/30">' +
           '<div class="text-[10px] text-indigo-700 dark:text-indigo-400 uppercase font-semibold">Monthly</div>' +
           '<div class="text-sm font-extrabold text-indigo-700 dark:text-indigo-400">' + money(totalMonthly) + '</div>' +
         '</div>' +
-        '<div class="p-3 rounded-xl bg-purple-50 dark:bg-purple-900/30">' +
-          '<div class="text-[10px] text-purple-700 dark:text-purple-400 uppercase font-semibold">One-Time</div>' +
-          '<div class="text-sm font-extrabold text-purple-700 dark:text-purple-400">' + money(totalOneTime) + '</div>' +
+        '<div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30">' +
+          '<div class="text-[10px] text-rose-700 dark:text-rose-400 uppercase font-semibold">🚨 Emergency</div>' +
+          '<div class="text-sm font-extrabold text-rose-700 dark:text-rose-400">' + money(totalEmergency) + '</div>' +
         '</div>' +
         '<div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-900/30">' +
           '<div class="text-[10px] text-teal-700 dark:text-teal-400 uppercase font-semibold">Total</div>' +
@@ -1858,18 +2380,22 @@ function viewSupporterDetail(id) {
       '<div class="overflow-x-auto">' +
         '<table class="w-full text-left">' +
           '<thead><tr class="text-[10px] font-bold uppercase text-slate-500 border-b border-slate-200 dark:border-slate-700">' +
-            '<th class="py-2">Date</th><th class="py-2">Type</th><th class="py-2">Month</th><th class="py-2 text-right">Amount</th><th></th>' +
+            '<th class="py-2">Date</th><th class="py-2">Type</th><th class="py-2">Details</th><th class="py-2 text-right">Amount</th><th></th>' +
           '</tr></thead>' +
           '<tbody>' +
-            (contribs.length ? contribs.map(c =>
-              '<tr class="border-b border-slate-100 dark:border-slate-800">' +
+            (contribs.length ? contribs.map(c => {
+              const badge = c.type === 'Emergency'
+                ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">🚨 Emergency</span>'
+                : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">Monthly</span>';
+              const details = c.type === 'Emergency' && c.emergencyReason ? esc(c.emergencyReason) : esc(c.month ? monthLabel(c.month) : '—');
+              return '<tr class="border-b border-slate-100 dark:border-slate-800">' +
                 '<td class="py-2 text-xs">' + esc(fmtDate(c.date)) + '</td>' +
-                '<td class="py-2 text-xs">' + esc(c.type === 'Monthly' ? 'Monthly' : 'One-Time') + '</td>' +
-                '<td class="py-2 text-xs">' + esc(c.month ? monthLabel(c.month) : '—') + '</td>' +
+                '<td class="py-2 text-xs">' + badge + '</td>' +
+                '<td class="py-2 text-xs">' + details + '</td>' +
                 '<td class="py-2 text-xs font-bold text-right">' + money(c.amount) + '</td>' +
                 '<td class="py-2 text-right"><button onclick="showSupporterReceipt(\'' + esc(c.id) + '\')" class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded">Receipt</button></td>' +
-              '</tr>'
-            ).join('') : '<tr><td colspan="5" class="text-center py-4 text-xs text-slate-400">No contributions yet.</td></tr>') +
+              '</tr>';
+            }).join('') : '<tr><td colspan="5" class="text-center py-4 text-xs text-slate-400">No contributions yet.</td></tr>') +
           '</tbody>' +
         '</table>' +
       '</div>';
@@ -1878,29 +2404,10 @@ function viewSupporterDetail(id) {
 }
 
 /* ─── SUPPORTER CONTRIBUTIONS ─── */
-function toggleContribMonth() {
-  const type = $('contribTypeInput')?.value || 'Monthly';
-  const wrap = $('contribMonthWrapper');
-  const monthInput = $('contribMonthInput');
-  if (!wrap) return;
-  if (type === 'OneTime') {
-    wrap.style.opacity = '0.4';
-    if (monthInput) { monthInput.disabled = true; monthInput.required = false; }
-  } else {
-    wrap.style.opacity = '1';
-    if (monthInput) {
-      monthInput.disabled = false;
-      monthInput.required = true;
-      if (!monthInput.value) monthInput.value = currentMonthStr();
-    }
-  }
-}
-
 function saveSupporterContribution(e) {
   e.preventDefault();
   const supporterId = $('contribSupporterSelect').value;
   const type = $('contribTypeInput').value;
-  const month = type === 'Monthly' ? $('contribMonthInput').value : '';
   const amount = Number($('contribAmountInput').value);
   const date = $('contribDateInput').value;
   const method = $('contribMethodInput').value;
@@ -1909,18 +2416,27 @@ function saveSupporterContribution(e) {
   if (!supporterId || !date || !Number.isFinite(amount) || amount <= 0) {
     toast('Please fill all required fields', 'error'); return;
   }
-  if (type === 'Monthly' && !month) { toast('Month is required for Monthly contributions', 'error'); return; }
   if (!supporterById(supporterId)) { toast('Supporter not found', 'error'); return; }
+
+  let month, emergencyReason = '';
+  if (type === 'Monthly') {
+    month = $('contribMonthInput').value;
+    if (!month) { toast('Month is required for Monthly contributions', 'error'); return; }
+  } else if (type === 'Emergency') {
+    emergencyReason = ($('contribEmergencyReason').value || '').trim();
+    if (!emergencyReason) { toast('Emergency reason is required', 'error'); return; }
+    month = date.slice(0, 7);
+  }
 
   const contrib = {
     id: uid('CON'), supporterId, type,
-    month: type === 'Monthly' ? month : (month || date.slice(0, 7)),
-    amount, date, method, remarks,
+    month, amount, date, method, remarks,
+    emergencyReason,
     createdAt: new Date().toISOString()
   };
   db.contributions.push(contrib);
   saveDB();
-  toast('Contribution saved', 'success');
+  toast(type === 'Emergency' ? 'Emergency contribution saved' : 'Contribution saved', 'success');
   clearContribForm();
   renderContributions();
   renderDashboard();
@@ -1934,6 +2450,7 @@ function clearContribForm() {
   const dt = $('contribDateInput'); if (dt) dt.value = todayStr();
   const typ = $('contribTypeInput'); if (typ) typ.value = 'Monthly';
   const mo = $('contribMonthInput'); if (mo) mo.value = currentMonthStr();
+  const emReason = $('contribEmergencyReason'); if (emReason) emReason.value = '';
   toggleContribMonth();
 }
 
@@ -1947,15 +2464,19 @@ function renderContributions() {
   if (tbody) {
     tbody.innerHTML = list.length ? list.map(c => {
       const s = supporterById(c.supporterId);
+      const typeBadge = c.type === 'Emergency'
+        ? '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-400">🚨 Emergency</span>'
+        : '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-400">Monthly</span>';
+      const details = c.type === 'Emergency'
+        ? (c.emergencyReason ? esc(c.emergencyReason) : '—')
+        : esc(c.month ? monthLabel(c.month) : '—');
       return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
         '<td class="px-4 py-3">' +
           '<div class="font-bold">' + esc(s ? s.name : 'Deleted') + '</div>' +
           '<div class="text-[10px] text-slate-500">' + esc(s ? s.id : '') + '</div>' +
         '</td>' +
-        '<td class="px-4 py-3">' +
-          '<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ' + (c.type === 'Monthly' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-400' : 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400') + '">' + esc(c.type === 'Monthly' ? 'Monthly' : 'One-Time') + '</span>' +
-        '</td>' +
-        '<td class="px-4 py-3 text-xs">' + esc(c.month ? monthLabel(c.month) : '—') + '</td>' +
+        '<td class="px-4 py-3">' + typeBadge + '</td>' +
+        '<td class="px-4 py-3 text-xs">' + details + '</td>' +
         '<td class="px-4 py-3 font-bold text-teal-600">' + money(c.amount) + '</td>' +
         '<td class="px-4 py-3 text-xs">' + esc(fmtDate(c.date)) + '</td>' +
         '<td class="px-4 py-3 text-right">' +
@@ -1996,7 +2517,8 @@ function showMemberReceipt(paymentId) {
       '<div class="flex justify-between"><span class="text-slate-500">Receipt #:</span><b>' + esc(p.id) + '</b></div>' +
       '<div class="flex justify-between"><span class="text-slate-500">Member:</span><b>' + esc(m ? m.name : 'Deleted') + '</b></div>' +
       '<div class="flex justify-between"><span class="text-slate-500">Member ID:</span><b>' + esc(p.memberId) + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Area / Unit:</span><b>' + esc(m ? (m.area || '—') + ' / ' + (m.unit || '—') : '—') + '</b></div>' +
+      '<div class="flex justify-between"><span class="text-slate-500">Province:</span><b>' + esc(m ? (m.province || '—') : '—') + '</b></div>' +
+      '<div class="flex justify-between"><span class="text-slate-500">Unit / Area:</span><b>' + esc(m ? (m.unit || '—') + ' / ' + (m.area || '—') : '—') + '</b></div>' +
       '<div class="flex justify-between"><span class="text-slate-500">Month:</span><b>' + esc(monthLabel(p.month)) + '</b></div>' +
       '<div class="flex justify-between"><span class="text-slate-500">Date:</span><b>' + esc(fmtDate(p.date)) + '</b></div>' +
       '<div class="flex justify-between"><span class="text-slate-500">Method:</span><b>' + esc(p.method) + '</b></div>' +
@@ -2021,28 +2543,38 @@ function showSupporterReceipt(contribId) {
   const body = $('receiptBody');
   if (!body) return;
 
+  const isEmergency = c.type === 'Emergency';
+  const headerColor = isEmergency ? 'from-rose-600 to-rose-800' : 'from-teal-600 to-teal-800';
+  const amountBg = isEmergency ? 'bg-rose-50 border-rose-200' : 'bg-teal-50 border-teal-200';
+  const amountText = isEmergency ? 'text-rose-700' : 'text-teal-700';
+  const title = isEmergency ? '🚨 Emergency Contribution Receipt' : 'Supporter Contribution Receipt';
+  const typeLabel = isEmergency ? '🚨 Emergency Contribution' : 'Monthly Contribution';
+
   body.innerHTML =
     '<div class="text-center border-b border-dashed border-slate-300 pb-3 mb-3">' +
-      '<div class="w-14 h-14 mx-auto rounded-xl bg-gradient-to-br from-teal-600 to-teal-800 flex items-center justify-center text-white font-black text-xl mb-2">S</div>' +
-      '<h2 class="text-base font-extrabold text-teal-800">SUIKHAL-QUMI-ETTIHAD</h2>' +
-      '<p class="text-[10px] text-slate-500 uppercase tracking-wider">Supporter Contribution Receipt</p>' +
+      '<div class="w-14 h-14 mx-auto rounded-xl bg-gradient-to-br ' + headerColor + ' flex items-center justify-center text-white font-black text-xl mb-2">S</div>' +
+      '<h2 class="text-base font-extrabold ' + (isEmergency ? 'text-rose-800' : 'text-teal-800') + '">SUIKHAL-QUMI-ETTIHAD</h2>' +
+      '<p class="text-[10px] text-slate-500 uppercase tracking-wider">' + title + '</p>' +
     '</div>' +
     '<div class="space-y-1.5 text-xs mb-3">' +
       '<div class="flex justify-between"><span class="text-slate-500">Receipt #:</span><b>' + esc(c.id) + '</b></div>' +
       '<div class="flex justify-between"><span class="text-slate-500">Supporter:</span><b>' + esc(s ? s.name : 'Deleted') + '</b></div>' +
       '<div class="flex justify-between"><span class="text-slate-500">Supporter ID:</span><b>' + esc(c.supporterId) + '</b></div>' +
-      '<div class="flex justify-between"><span class="text-slate-500">Type:</span><b>' + esc(c.type === 'Monthly' ? 'Monthly Contribution' : 'One-Time Contribution') + '</b></div>' +
-      (c.type === 'Monthly' && c.month ? '<div class="flex justify-between"><span class="text-slate-500">Month:</span><b>' + esc(monthLabel(c.month)) + '</b></div>' : '') +
+      '<div class="flex justify-between"><span class="text-slate-500">Province:</span><b>' + esc(s ? (s.province || '—') : '—') + '</b></div>' +
+      '<div class="flex justify-between"><span class="text-slate-500">Unit / Area:</span><b>' + esc(s ? (s.unit || '—') + ' / ' + (s.area || '—') : '—') + '</b></div>' +
+      '<div class="flex justify-between"><span class="text-slate-500">Type:</span><b>' + typeLabel + '</b></div>' +
+      (isEmergency && c.emergencyReason ? '<div class="flex justify-between"><span class="text-slate-500">Reason:</span><b class="text-right text-rose-700">' + esc(c.emergencyReason) + '</b></div>' : '') +
+      (!isEmergency && c.month ? '<div class="flex justify-between"><span class="text-slate-500">Month:</span><b>' + esc(monthLabel(c.month)) + '</b></div>' : '') +
       '<div class="flex justify-between"><span class="text-slate-500">Date:</span><b>' + esc(fmtDate(c.date)) + '</b></div>' +
       '<div class="flex justify-between"><span class="text-slate-500">Method:</span><b>' + esc(c.method) + '</b></div>' +
       (c.remarks ? '<div class="flex justify-between"><span class="text-slate-500">Remarks:</span><b class="text-right">' + esc(c.remarks) + '</b></div>' : '') +
     '</div>' +
-    '<div class="bg-teal-50 border-2 border-teal-200 rounded-xl p-3 text-center mb-3">' +
-      '<div class="text-[10px] text-teal-700 uppercase font-bold">Contribution Received</div>' +
-      '<div class="text-2xl font-extrabold text-teal-700">' + money(c.amount) + '</div>' +
+    '<div class="' + amountBg + ' border-2 rounded-xl p-3 text-center mb-3">' +
+      '<div class="text-[10px] ' + amountText + ' uppercase font-bold">' + (isEmergency ? 'Emergency Contribution' : 'Contribution Received') + '</div>' +
+      '<div class="text-2xl font-extrabold ' + amountText + '">' + money(c.amount) + '</div>' +
     '</div>' +
     '<div class="text-center text-[10px] text-slate-500 border-t border-dashed border-slate-300 pt-2">' +
-      '<p>Thank you for your generous support.</p>' +
+      '<p>' + (isEmergency ? 'Thank you for your urgent support.' : 'Thank you for your generous support.') + '</p>' +
       '<p class="mt-1">Powered by Usman Qureshi • 03463997211</p>' +
     '</div>';
 
@@ -2066,26 +2598,28 @@ function renderReports() {
       const st = memberStatus(paid, fee);
       return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
         '<td class="px-4 py-3 font-bold">' + esc(m.name) + '</td>' +
+        '<td class="px-4 py-3 text-xs">' + esc(m.province || '—') + '</td>' +
         '<td class="px-4 py-3">' + money(fee) + '</td>' +
         '<td class="px-4 py-3 text-emerald-600 font-bold">' + money(paid) + '</td>' +
         '<td class="px-4 py-3 text-rose-600 font-bold">' + money(bal) + '</td>' +
         '<td class="px-4 py-3">' + statusBadge(st) + '</td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="5" class="text-center py-6 text-sm text-slate-400">No members.</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="text-center py-6 text-sm text-slate-400">No members.</td></tr>';
   }
 
   const sBody = $('reportSupporterTableBody');
   if (sBody) {
     sBody.innerHTML = db.supporters.length ? db.supporters.map(s => {
       const monthly = supporterMonthlyTotal(s.id, mo);
-      const oneTime = supporterOneTimeTotal(s.id, mo);
+      const emergency = supporterEmergencyTotal(s.id, mo);
       return '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
         '<td class="px-4 py-3 font-bold">' + esc(s.name) + '</td>' +
+        '<td class="px-4 py-3 text-xs">' + esc(s.province || '—') + '</td>' +
         '<td class="px-4 py-3 text-indigo-600 font-bold">' + money(monthly) + '</td>' +
-        '<td class="px-4 py-3 text-purple-600 font-bold">' + money(oneTime) + '</td>' +
-        '<td class="px-4 py-3 font-extrabold text-teal-600">' + money(monthly + oneTime) + '</td>' +
+        '<td class="px-4 py-3 text-rose-600 font-bold">' + money(emergency) + '</td>' +
+        '<td class="px-4 py-3 font-extrabold text-teal-600">' + money(monthly + emergency) + '</td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="4" class="text-center py-6 text-sm text-slate-400">No supporters.</td></tr>';
+    }).join('') : '<tr><td colspan="5" class="text-center py-6 text-sm text-slate-400">No supporters.</td></tr>';
   }
 
   const year = mo.slice(0, 4);
@@ -2096,19 +2630,19 @@ function renderReports() {
       const ym = year + '-' + String(i).padStart(2, '0');
       let memberTotal = 0;
       db.payments.forEach(p => { if (p.month === ym) memberTotal += Number(p.amount || 0); });
-      let supMonthly = 0, supOneTime = 0;
+      let supMonthly = 0, supEmergency = 0;
       db.contributions.forEach(c => {
         if (c.month === ym) {
           if (c.type === 'Monthly') supMonthly += Number(c.amount || 0);
-          else supOneTime += Number(c.amount || 0);
+          else if (c.type === 'Emergency') supEmergency += Number(c.amount || 0);
         }
       });
       html += '<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">' +
         '<td class="px-4 py-3 font-bold">' + monthLabel(ym) + '</td>' +
         '<td class="px-4 py-3 text-emerald-600 font-bold">' + money(memberTotal) + '</td>' +
         '<td class="px-4 py-3 text-indigo-600 font-bold">' + money(supMonthly) + '</td>' +
-        '<td class="px-4 py-3 text-purple-600 font-bold">' + money(supOneTime) + '</td>' +
-        '<td class="px-4 py-3 font-extrabold">' + money(memberTotal + supMonthly + supOneTime) + '</td>' +
+        '<td class="px-4 py-3 text-rose-600 font-bold">' + money(supEmergency) + '</td>' +
+        '<td class="px-4 py-3 font-extrabold">' + money(memberTotal + supMonthly + supEmergency) + '</td>' +
       '</tr>';
     }
     yBody.innerHTML = html;
@@ -2129,12 +2663,12 @@ function downloadBlob(blob, filename) {
 
 function exportMembersCSV() {
   const mo = ($('reportMonth')?.value) || currentMonthStr();
-  const rows = [['Member ID','Name','Area','Unit','Phone','Monthly Fee','Paid (Month)','Balance (Month)','Status']];
+  const rows = [['Member ID','Name','Province','Unit','Area','Phone','CNIC','Email','Monthly Fee','Paid (Month)','Balance (Month)','Status']];
   db.members.forEach(m => {
     const fee = Number(m.fee) || 0;
     const paid = memberReceived(m.id, mo);
     const bal = Math.max(0, fee - paid);
-    rows.push([m.id, m.name, m.area || '', m.unit || '', m.phone || '', fee, paid, bal, memberStatus(paid, fee)]);
+    rows.push([m.id, m.name, m.province || '', m.unit || '', m.area || '', m.phone || '', m.cnic || '', m.email || '', fee, paid, bal, memberStatus(paid, fee)]);
   });
   const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
   downloadBlob(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }), 'SUIKHAL-Members-' + mo + '.csv');
@@ -2143,11 +2677,11 @@ function exportMembersCSV() {
 
 function exportSupportersCSV() {
   const mo = ($('reportMonth')?.value) || currentMonthStr();
-  const rows = [['Supporter ID','Name','Phone','Monthly (Month)','One-Time (Month)','Total (Month)']];
+  const rows = [['Supporter ID','Name','Province','Unit','Area','Phone','CNIC','Email','Monthly (Month)','Emergency (Month)','Total (Month)']];
   db.supporters.forEach(s => {
     const m = supporterMonthlyTotal(s.id, mo);
-    const o = supporterOneTimeTotal(s.id, mo);
-    rows.push([s.id, s.name, s.phone || '', m, o, m + o]);
+    const e = supporterEmergencyTotal(s.id, mo);
+    rows.push([s.id, s.name, s.province || '', s.unit || '', s.area || '', s.phone || '', s.cnic || '', s.email || '', m, e, m + e]);
   });
   const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
   downloadBlob(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }), 'SUIKHAL-Supporters-' + mo + '.csv');
@@ -2158,15 +2692,15 @@ function exportSupportersCSV() {
 function renderBackupStats() {
   const sm = $('backupStatsMembers'); if (sm) sm.textContent = db.members.length;
   const ss = $('backupStatsSupporters'); if (ss) ss.textContent = db.supporters.length;
-  const sp = $('backupStatsPayments'); if (sp) sp.textContent = db.payments.length;
-  const sc = $('backupStatsContribs'); if (sc) sc.textContent = db.contributions.length;
+  const su = $('backupStatsUnits'); if (su) su.textContent = db.units.length;
+  const sp = $('backupStatsPayments'); if (sp) sp.textContent = db.payments.length + ' / ' + db.contributions.length;
 }
 
 function downloadBackup() {
   const payload = {
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
-    app: 'SUIKHAL-QUMI-ETTIHAD ERP PRO',
+    app: 'SUIKHAL-QUMI-ETTIHAD ERP PRO V2',
     data: db
   };
   const json = JSON.stringify(payload, null, 2);
@@ -2190,11 +2724,18 @@ function restoreBackup(e) {
       db.payments = incoming.payments;
       db.supporters = Array.isArray(incoming.supporters) ? incoming.supporters : [];
       db.contributions = Array.isArray(incoming.contributions) ? incoming.contributions : [];
+      db.units = Array.isArray(incoming.units) ? incoming.units : [];
+      // Migrate OneTime → Emergency
+      db.contributions.forEach(c => {
+        if (c.type === 'OneTime') c.type = 'Emergency';
+      });
       saveDB();
       toast('Backup restored successfully', 'success');
+      bootApp();
       renderDashboard();
       renderMembers();
       renderSupporters();
+      renderUnits();
       renderContributions();
       renderLedger();
       renderReports();
@@ -2222,6 +2763,8 @@ function bootApp() {
   });
 
   applyTheme();
+  fillAllProvinceUnitDropdowns();
+  fillProvinceFilters();
   switchPaymentType('member');
   togglePaymentSupMonth();
   toggleContribMonth();
@@ -2237,7 +2780,7 @@ function startup() {
       if (ev.key === 'Enter') unlockApp();
     });
   }
-  console.log('SQE ERP initialized. PIN screen ready.');
+  console.log('SQE ERP V2.0 initialized. PIN screen ready.');
 }
 
 if (document.readyState === 'loading') {
@@ -2255,6 +2798,5 @@ if ('serviceWorker' in navigator) {
 }
 
 </script>
-
 </body>
 </html>
