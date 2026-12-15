@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQE Icon Generator</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: Arial, sans-serif; }
+</style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen p-4">
+<div class="max-w-md mx-auto">
+  <div class="text-center mb-6">
+    <h1 class="text-2xl font-extrabold">🎨 SQE Icon Generator</h1>
+    <p class="text-xs text-slate-400 mt-1">Apna logo upload karo → 4 icons auto-generate hongi</p>
+  </div>
+
+  <!-- Upload Area -->
+  <div class="bg-slate-800 rounded-2xl p-6 mb-4">
+    <label class="block">
+      <span class="block text-center py-8 border-2 border-dashed border-slate-600 rounded-xl cursor-pointer hover:border-blue-500 transition">
+        <span class="text-4xl block mb-2">📸</span>
+        <span class="text-sm font-bold text-slate-300">Tap to Upload Logo</span>
+        <span class="block text-[10px] text-slate-500 mt-1">PNG, JPG, JPEG — any size</span>
+      </span>
+      <input type="file" id="fileInput" accept="image/*" class="hidden" />
+    </label>
+  </div>
+
+  <!-- Preview -->
+  <div id="previewArea" class="hidden">
+    <div class="bg-slate-800 rounded-2xl p-4 mb-4">
+      <div class="flex items-center justify-center gap-4">
+        <div class="text-center">
+          <div class="w-24 h-24 rounded-2xl overflow-hidden bg-white mx-auto mb-1" id="previewAny"></div>
+          <p class="text-[10px] text-slate-400">Any</p>
+        </div>
+        <div class="text-center">
+          <div class="w-24 h-24 rounded-2xl overflow-hidden bg-teal-600 mx-auto mb-1" id="previewMaskable"></div>
+          <p class="text-[10px] text-slate-400">Maskable</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="downloads" class="space-y-2"></div>
+
+    <div class="mt-4 p-3 rounded-xl bg-amber-900/30 border border-amber-700 text-xs text-amber-200">
+      ⚠️ <b>Important:</b> Downloaded files ko GitHub par <b>icons/</b> folder mein upload karo
+    </div>
+  </div>
+
+  <div id="status" class="text-center text-xs text-slate-400 mt-4"></div>
+</div>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const previewArea = document.getElementById('previewArea');
+const previewAny = document.getElementById('previewAny');
+const previewMaskable = document.getElementById('previewMaskable');
+const downloads = document.getElementById('downloads');
+const statusEl = document.getElementById('status');
+
+fileInput.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  statusEl.textContent = 'Processing...';
+
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      generateIcons(img);
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+function generateIcons(img) {
+  // 1. Normal square icon (with white background)
+  const icon512 = makeSquareIcon(img, 512, 'white');
+  const icon192 = makeSquareIcon(img, 192, 'white');
+
+  // 2. Maskable icon (with padding — safe zone)
+  const icon512m = makeMaskableIcon(img, 512);
+  const icon192m = makeMaskableIcon(img, 192);
+
+  // Preview
+  previewAny.innerHTML = '<img src="' + icon192 + '" class="w-full h-full object-contain" />';
+  previewMaskable.innerHTML = '<img src="' + icon192m + '" class="w-full h-full object-contain" />';
+
+  previewArea.classList.remove('hidden');
+
+  downloads.innerHTML = '';
+  addDownload(icon512, 'icon-512.png', '512×512 (Standard)');
+  addDownload(icon192, 'icon-192.png', '192×192 (Standard)');
+  addDownload(icon512m, 'icon-512-maskable.png', '512×512 (Maskable)');
+  addDownload(icon192m, 'icon-192-maskable.png', '192×192 (Maskable)');
+
+  statusEl.textContent = '✅ 4 icons ready — download karo!';
+}
+
+function makeSquareIcon(img, size, bgColor) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // White background
+  ctx.fillStyle = bgColor;
+  ctx.fillRect(0, 0, size, size);
+
+  // Fit image inside with 5% padding
+  const pad = size * 0.05;
+  const avail = size - pad * 2;
+  const ratio = Math.min(avail / img.width, avail / img.height);
+  const w = img.width * ratio;
+  const h = img.height * ratio;
+  const x = (size - w) / 2;
+  const y = (size - h) / 2;
+
+  ctx.drawImage(img, x, y, w, h);
+  return canvas.toDataURL('image/png');
+}
+
+function makeMaskableIcon(img, size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Navy background (matches app theme)
+  ctx.fillStyle = '#14243b';
+  ctx.fillRect(0, 0, size, size);
+
+  // Maskable safe zone = center 80% — image must fit in circle
+  const safeZone = size * 0.72;
+  const ratio = Math.min(safeZone / img.width, safeZone / img.height);
+  const w = img.width * ratio;
+  const h = img.height * ratio;
+  const x = (size - w) / 2;
+  const y = (size - h) / 2;
+
+  // Rounded white circle background
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(size / 2, size / 2, size * 0.42, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.clip();
+
+  // Draw image inside circle with padding
+  const innerPad = size * 0.06;
+  const innerAvail = safeZone - innerPad * 2;
+  const innerRatio = Math.min(innerAvail / img.width, innerAvail / img.height);
+  const iw = img.width * innerRatio;
+  const ih = img.height * innerRatio;
+  const ix = (size - iw) / 2;
+  const iy = (size - ih) / 2;
+  ctx.drawImage(img, ix, iy, iw, ih);
+
+  ctx.restore();
+  return canvas.toDataURL('image/png');
+}
+
+function addDownload(dataUrl, filename, label) {
+  const div = document.createElement('div');
+  div.className = 'bg-slate-800 rounded-xl p-3 flex items-center justify-between gap-3';
+  div.innerHTML =
+    '<div class="flex items-center gap-3 flex-1 min-w-0">' +
+      '<img src="' + dataUrl + '" class="w-12 h-12 rounded-lg bg-white" />' +
+      '<div class="min-w-0">' +
+        '<div class="text-sm font-bold truncate">' + filename + '</div>' +
+        '<div class="text-[10px] text-slate-400">' + label + '</div>' +
+      '</div>' +
+    '</div>' +
+    '<a href="' + dataUrl + '" download="' + filename + '" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg flex-shrink-0">Download</a>';
+  downloads.appendChild(div);
+}
+</script>
+</body>
+</html>
