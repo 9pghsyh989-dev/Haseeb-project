@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
 <meta name="theme-color" content="#14243b" />
-<title>SUIKHAL-QUMI-ITTIHAD | SQI ERP PRO</title>
-<meta name="apple-mobile-web-app-title" content="SQI ERP" />
+<title>SUIKHAL-QUMI-ITTIHAD | SQE ERP PRO</title>
+<meta name="apple-mobile-web-app-title" content="SQE ERP" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="application-name" content="SQI ERP" />
+<meta name="application-name" content="SQE ERP" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="manifest" href="manifest.json" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314243b'/%3E%3Ctext x='50' y='68' font-size='34' font-weight='900' text-anchor='middle' fill='%233478d4' font-family='Arial'%3ESQI%3C/text%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2314243b'/%3E%3Ctext x='50' y='68' font-size='34' font-weight='900' text-anchor='middle' fill='%233478d4' font-family='Arial'%3ESQE%3C/text%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -72,7 +72,7 @@
       <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
     </div>
     <h1 class="text-2xl font-extrabold text-white mb-1">SUIKHAL-QUMI-ITTIHAD</h1>
-    <p class="text-sm text-slate-400 mb-8">SQI ERP — Enter PIN to Continue</p>
+    <p class="text-sm text-slate-400 mb-8">SQE ERP — Enter PIN to Continue</p>
     <div id="pinError" class="hidden mb-4 px-3 py-2 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-semibold"></div>
     <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="• • • •" class="w-full px-4 py-4 text-center text-3xl tracking-[0.5em] font-bold bg-slate-800 border-2 border-slate-700 rounded-2xl text-white placeholder-slate-600 focus:border-primary" />
     <button onclick="unlockApp()" class="w-full mt-4 py-3.5 bg-gradient-to-r from-primary to-navy2 hover:opacity-95 text-white font-bold rounded-2xl shadow-lg transition">🔓 Unlock</button>
@@ -86,7 +86,7 @@
   <header class="sticky top-0 z-30 bg-navy text-white px-3 py-2.5 flex items-center justify-between shadow-md lg:hidden no-print">
     <div class="flex items-center gap-2">
       <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-white/10"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary to-navy2 flex items-center justify-center font-black text-[10px]">SQI</div>
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary to-navy2 flex items-center justify-center font-black text-[10px]">SQE</div>
       <div>
         <div class="text-xs font-bold leading-tight">SUIKHAL-QUMI-ITTIHAD</div>
         <div class="text-[10px] text-primary font-semibold">ERP PRO</div>
@@ -100,7 +100,7 @@
   <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-64 bg-navy text-slate-300 z-40 -translate-x-full lg:translate-x-0 transition-transform flex flex-col no-print">
     <div class="p-4 border-b border-white/10 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-navy2 flex items-center justify-center font-black text-white text-xs">SQI</div>
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-primary to-navy2 flex items-center justify-center font-black text-white text-xs">SQE</div>
         <div>
           <div class="text-white font-extrabold text-xs leading-tight">SUIKHAL-QUMI</div>
           <div class="text-white font-extrabold text-xs leading-tight">ITTIHAD</div>
@@ -126,15 +126,10 @@
       <button onclick="go('backup')" data-page="backup" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg><span>Backup & Restore</span></button>
       <button onclick="go('settings')" data-page="settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-left"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Settings</span></button>
     </nav>
-    <div class="p-3 border-t border-white/10">
-      <button onclick="lockApp()" class="w-full py-2.5 px-3 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
-        🔒 Lock App
-      </button>
-    </div>
     <div class="p-4 border-t border-white/10 text-[11px] text-slate-400">
       <p class="font-semibold text-white">Powered by Usman Qureshi</p>
       <p class="text-primary font-semibold">03463997211</p>
-      <p class="mt-1 text-[10px] text-slate-500">© 2026 • SQI ERP PRO</p>
+      <p class="mt-1 text-[10px] text-slate-500">© 2026 • SQE ERP PRO</p>
     </div>
   </aside>
 
@@ -271,10 +266,7 @@
 
       <!-- LEDGER -->
       <section id="page-memberLedger" class="page space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div><h1 class="text-xl sm:text-2xl font-extrabold">Monthly Ledger</h1><p class="text-xs text-slate-500 mt-1">Track paid, partial & pending member fees</p></div>
-          <button onclick="openBulkReminders()" class="px-4 py-2.5 bg-green-600 hover:bg-green-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm flex items-center gap-1.5">📱 Bulk WhatsApp Reminders</button>
-        </div>
+        <div><h1 class="text-xl sm:text-2xl font-extrabold">Monthly Ledger</h1><p class="text-xs text-slate-500 mt-1">Track paid, partial & pending member fees</p></div>
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div><label class="block text-xs font-semibold text-slate-500 mb-1">Month</label><input type="month" id="ledgerMonth" onchange="renderLedger()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-semibold" /></div>
@@ -398,7 +390,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 max-w-lg">
           <h3 class="text-base font-bold mb-3">ℹ️ About</h3>
           <div class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
-            <p><b class="text-slate-800 dark:text-slate-200">App:</b> SQI ERP PRO — SUIKHAL-QUMI-ITTIHAD</p>
+            <p><b class="text-slate-800 dark:text-slate-200">App:</b> SQE ERP PRO — SUIKHAL-QUMI-ITTIHAD</p>
             <p><b class="text-slate-800 dark:text-slate-200">Storage Key:</b> SQE_PRO_ERP_2026</p>
             <p><b class="text-slate-800 dark:text-slate-200">Version:</b> 5.0</p>
             <p><b class="text-slate-800 dark:text-slate-200">Developer:</b> Usman Qureshi</p>
@@ -414,6 +406,7 @@
     </footer>
   </main>
 </div>
+
 <!-- MEMBER MODAL (with Contacts button) -->
 <div id="memberModal" class="modal fixed inset-0 bg-black/60 z-50 items-center justify-center p-4 no-print">
   <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
@@ -585,43 +578,6 @@
       <button onclick="closeModal('supporterDetailModal')" class="p-1.5 rounded-lg hover:bg-white/10"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
     </div>
     <div id="supporterDetailBody" class="p-5"></div>
-  </div>
-</div>
-
-<!-- ID CARD MODAL -->
-<div id="idCardModal" class="modal fixed inset-0 bg-black/75 z-50 items-center justify-center p-4 no-print">
-  <div class="bg-slate-100 dark:bg-slate-900 rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl">
-    <div class="p-3 bg-navy text-white flex items-center justify-between rounded-t-2xl no-print">
-      <span class="text-sm font-bold">🪪 Digital ID Card</span>
-      <button onclick="closeModal('idCardModal')" class="p-1.5 rounded-lg hover:bg-white/10"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
-    </div>
-    <div class="p-4 flex justify-center">
-      <div id="idCardCapture" style="width:320px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,0.15);font-family:'Inter',Arial,sans-serif;border:1px solid #cbd5e1;"></div>
-    </div>
-    <div class="p-3 border-t border-slate-200 dark:border-slate-800 no-print">
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="printIDCard()" class="py-2.5 px-3 bg-primary hover:opacity-90 text-white text-xs font-bold rounded-xl">🖨️ Print ID Card</button>
-        <button onclick="downloadIDCardImage()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">📥 Download PNG</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- BULK WHATSAPP REMINDER MODAL -->
-<div id="bulkReminderModal" class="modal fixed inset-0 bg-black/75 z-50 items-center justify-center p-4 no-print">
-  <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl">
-    <div class="p-4 bg-green-700 text-white flex items-center justify-between rounded-t-2xl">
-      <div>
-        <h3 class="text-sm font-bold">📱 Pending Fees — Bulk WhatsApp Reminder</h3>
-        <p id="bulkReminderSubtitle" class="text-[11px] text-green-100 mt-0.5"></p>
-      </div>
-      <button onclick="closeModal('bulkReminderModal')" class="p-1.5 rounded-lg hover:bg-white/10"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
-    </div>
-    <div class="p-4 overflow-y-auto flex-1 space-y-2" id="bulkReminderList"></div>
-    <div class="p-3 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center gap-2">
-      <button onclick="copyAllPendingSummary()" class="px-3.5 py-2 bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold rounded-xl">📋 Copy All List</button>
-      <button onclick="closeModal('bulkReminderModal')" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl">Close</button>
-    </div>
   </div>
 </div>
 
@@ -1274,7 +1230,7 @@ function viewMemberDetail(id) {
       '</div>'
     ) : '';
     body.innerHTML =
-      '<div class="flex items-center justify-between gap-3 mb-4"><div class="flex items-center gap-3">' + avatar + '<div><h2 class="text-lg font-extrabold">' + esc(m.name) + '</h2><p class="text-xs text-slate-500">' + esc(m.id) + ' • ' + esc(m.phone || 'No phone') + '</p></div></div><button onclick="openIDCard(\'member\', \'' + esc(m.id) + '\')" class="px-3 py-2 bg-navy hover:opacity-90 text-white text-xs font-bold rounded-xl shadow-sm flex-shrink-0">🪪 ID Card</button></div>' +
+      '<div class="flex items-center gap-3 mb-4">' + avatar + '<div><h2 class="text-lg font-extrabold">' + esc(m.name) + '</h2><p class="text-xs text-slate-500">' + esc(m.id) + ' • ' + esc(m.phone || 'No phone') + '</p></div></div>' +
       reminderBlock +
       '<div class="grid grid-cols-2 gap-3 mb-3">' +
         '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Province</div><div class="text-sm font-bold">' + esc(m.province || '—') + '</div></div>' +
@@ -1448,7 +1404,7 @@ function viewSupporterDetail(id) {
   if (body) {
     const avatar = s.photo ? '<div class="w-16 h-16 rounded-2xl overflow-hidden"><img src="' + s.photo + '" class="w-full h-full object-cover" /></div>' : '<div class="w-16 h-16 rounded-2xl bg-teal-100 dark:bg-teal-900/40 text-teal-700 flex items-center justify-center font-extrabold text-2xl">' + esc((s.name || '?').slice(0,1).toUpperCase()) + '</div>';
     body.innerHTML =
-      '<div class="flex items-center justify-between gap-3 mb-4"><div class="flex items-center gap-3">' + avatar + '<div><h2 class="text-lg font-extrabold">' + esc(s.name) + '</h2><p class="text-xs text-slate-500">' + esc(s.id) + ' • ' + esc(s.phone || 'No phone') + '</p></div></div><button onclick="openIDCard(\'supporter\', \'' + esc(s.id) + '\')" class="px-3 py-2 bg-teal-700 hover:opacity-90 text-white text-xs font-bold rounded-xl shadow-sm flex-shrink-0">🪪 ID Card</button></div>' +
+      '<div class="flex items-center gap-3 mb-4">' + avatar + '<div><h2 class="text-lg font-extrabold">' + esc(s.name) + '</h2><p class="text-xs text-slate-500">' + esc(s.id) + ' • ' + esc(s.phone || 'No phone') + '</p></div></div>' +
       '<div class="grid grid-cols-2 gap-3 mb-3">' +
         '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Province</div><div class="text-sm font-bold">' + esc(s.province || '—') + '</div></div>' +
         '<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50"><div class="text-[10px] text-slate-500 uppercase font-semibold">Unit / Area</div><div class="text-sm font-bold">' + esc(s.unit || '—') + ' / ' + esc(s.area || '—') + '</div></div>' +
@@ -1506,7 +1462,7 @@ function showMemberReceipt(paymentId) {
     : '<div style="width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:#d1fae5;border:2px solid #a7f3d0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:#047857;">' + esc((m && m.name ? m.name : '?').slice(0,1).toUpperCase()) + '</div>';
   body.innerHTML =
     '<div style="text-align:center;border-bottom:1px dashed #cbd5e1;padding-bottom:12px;margin-bottom:12px;">' +
-      '<div style="width:48px;height:48px;margin:0 auto 8px;border-radius:12px;background:linear-gradient(135deg,#3478d4,#1d3555);display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:16px;">SQI</div>' +
+      '<div style="width:48px;height:48px;margin:0 auto 8px;border-radius:12px;background:linear-gradient(135deg,#3478d4,#1d3555);display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:16px;">SQE</div>' +
       '<h2 style="font-size:16px;font-weight:800;color:#14243b;margin:0;">SUIKHAL-QUMI-ITTIHAD</h2>' +
       '<p style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;margin:2px 0;">Member Fee Receipt</p>' +
       topPhone +
@@ -1524,6 +1480,7 @@ function showMemberReceipt(paymentId) {
       '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Area:</span><b>' + esc(m ? (m.area || '—') : '—') + '</b></div>' +
       '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Unit:</span><b>' + esc(m ? (m.unit || '—') : '—') + '</b></div>' +
       '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Province:</span><b>' + esc(m ? (m.province || '—') : '—') + '</b></div>' +
+      '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Month:</span><b>' + esc(monthLabel(p.month)) + '</b></div>' +
       '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Date:</span><b>' + esc(smartDate(p.date)) + '</b></div>' +
       '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Method:</span><b>' + esc(p.method) + '</b></div>' +
       (p.remarks ? '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Remarks:</span><b style="text-align:right;">' + esc(p.remarks) + '</b></div>' : '') +
@@ -1565,7 +1522,7 @@ function showSupporterReceipt(contribId) {
     : '<div style="width:64px;height:64px;margin:0 auto 8px;border-radius:50%;background:' + amountBg + ';border:2px solid ' + amountBorder + ';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;color:' + amountText + ';">' + esc((s && s.name ? s.name : '?').slice(0,1).toUpperCase()) + '</div>';
   body.innerHTML =
     '<div style="text-align:center;border-bottom:1px dashed #cbd5e1;padding-bottom:12px;margin-bottom:12px;">' +
-      '<div style="width:48px;height:48px;margin:0 auto 8px;border-radius:12px;background:' + headerColor + ';display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:16px;">SQI</div>' +
+      '<div style="width:48px;height:48px;margin:0 auto 8px;border-radius:12px;background:' + headerColor + ';display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:16px;">SQE</div>' +
       '<h2 style="font-size:16px;font-weight:800;color:' + amountText + ';margin:0;">SUIKHAL-QUMI-ITTIHAD</h2>' +
       '<p style="font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;margin:2px 0;">' + title + '</p>' +
       topPhone +
@@ -1585,6 +1542,7 @@ function showSupporterReceipt(contribId) {
       '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Province:</span><b>' + esc(s ? (s.province || '—') : '—') + '</b></div>' +
       '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Type:</span><b>' + typeLabel + '</b></div>' +
       (isEmergency && c.emergencyReason ? '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Reason:</span><b style="text-align:right;color:#be123c;">' + esc(c.emergencyReason) + '</b></div>' : '') +
+      (!isEmergency && c.month ? '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Month:</span><b>' + esc(monthLabel(c.month)) + '</b></div>' : '') +
       '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Date:</span><b>' + esc(smartDate(c.date)) + '</b></div>' +
       '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Method:</span><b>' + esc(c.method) + '</b></div>' +
       (c.remarks ? '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Remarks:</span><b style="text-align:right;">' + esc(c.remarks) + '</b></div>' : '') +
@@ -1640,7 +1598,7 @@ function shareReceiptImageWhatsApp() {
     const filename = 'Receipt-' + currentReceiptData.receiptNo + '.png';
     const file = new File([blob], filename, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: 'SQI ERP Receipt', text: 'SUIKHAL-QUMI-ITTIHAD Receipt ' + currentReceiptData.receiptNo })
+      navigator.share({ files: [file], title: 'SQE ERP Receipt', text: 'SUIKHAL-QUMI-ITTIHAD Receipt ' + currentReceiptData.receiptNo })
         .then(() => toast('✅ Shared!', 'success'))
         .catch(err => { if (err && err.name !== 'AbortError') downloadReceiptImage(); });
     } else {
@@ -1819,177 +1777,16 @@ function bootApp() {
 
 function startup() {
   applyTheme();
+  // Always show PIN on load/refresh — sessionStorage only active during current tab session
   const pinInput = $('pinInput');
   if (pinInput) pinInput.addEventListener('keydown', function(ev) { if (ev.key === 'Enter') unlockApp(); });
-  // Refresh par login nahi ayega; sirf tab band karke dobara kholne par login screen ayegi
-  if (sessionStorage.getItem(SESSION_KEY) === '1') {
-    $('lockScreen').style.display = 'none';
-    $('app').classList.remove('hidden');
-    bootApp();
-  } else {
-    $('lockScreen').style.display = 'flex';
-    $('app').classList.add('hidden');
-  }
-  console.log('SQI ERP V5.0 — Ready.');
-}
-/* QUICK LOCK APP */
-function lockApp() {
-  sessionStorage.removeItem(SESSION_KEY);
-  toggleSidebar(false);
+  // Clear session on beforeunload (close tab)
+  window.addEventListener('beforeunload', function() { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} });
+  // Always lock on page load (refresh or new load)
   $('lockScreen').style.display = 'flex';
   $('app').classList.add('hidden');
-  const pinInput = $('pinInput');
-  if (pinInput) { pinInput.value = ''; pinInput.focus(); }
-  const err = $('pinError');
-  if (err) err.classList.add('hidden');
-  toast('App Locked 🔒', 'info');
+  console.log('SQE ERP V5.0 — PIN screen ready.');
 }
-
-/* MEMBER / SUPPORTER ID CARD GENERATOR */
-let currentIDCardName = 'SQI-ID-Card';
-function openIDCard(type, id) {
-  const isMember = type === 'member';
-  const person = isMember ? memberById(id) : supporterById(id);
-  if (!person) return;
-  currentIDCardName = 'SQI-ID-' + (person.name || 'Card').replace(/[^a-zA-Z0-9_-]/g, '_');
-  const accent = isMember ? 'linear-gradient(135deg,#14243b,#1d3555)' : 'linear-gradient(135deg,#0f766e,#115e59)';
-  const badgeBg = isMember ? '#dbeafe' : '#ccfbf1';
-  const badgeColor = isMember ? '#1d4ed8' : '#0f766e';
-  const roleLabel = isMember ? 'OFFICIAL MEMBER' : 'OFFICIAL SUPPORTER';
-  const avatar = person.photo
-    ? '<img src="' + person.photo + '" style="width:100%;height:100%;object-fit:cover;" />'
-    : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:' + badgeColor + ';background:' + badgeBg + ';">' + esc((person.name || '?').slice(0,1).toUpperCase()) + '</div>';
-
-  const card = $('idCardCapture');
-  if (!card) return;
-  card.innerHTML =
-    '<div style="background:' + accent + ';padding:16px 14px;text-align:center;color:#ffffff;position:relative;">' +
-      '<div style="width:42px;height:42px;margin:0 auto 6px;border-radius:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;letter-spacing:0.5px;">SQI</div>' +
-      '<div style="font-size:13px;font-weight:900;letter-spacing:0.5px;">SUIKHAL-QUMI-ITTIHAD</div>' +
-      '<div style="font-size:9px;color:#93c5fd;font-weight:700;margin-top:2px;letter-spacing:1px;">SQI ERP PRO • IDENTITY CARD</div>' +
-    '</div>' +
-    '<div style="padding:18px 16px 14px;text-align:center;">' +
-      '<div style="width:88px;height:88px;margin:-4px auto 10px;border-radius:50%;overflow:hidden;border:3px solid ' + (isMember ? '#3478d4' : '#0d9488') + ';box-shadow:0 4px 10px rgba(0,0,0,0.12);">' + avatar + '</div>' +
-      '<div style="display:inline-block;padding:3px 10px;border-radius:999px;background:' + badgeBg + ';color:' + badgeColor + ';font-size:9px;font-weight:800;letter-spacing:0.8px;margin-bottom:6px;">' + roleLabel + '</div>' +
-      '<div style="font-size:18px;font-weight:900;color:#0f172a;line-height:1.2;">' + esc(person.name) + '</div>' +
-      '<div style="font-size:11px;font-weight:700;color:#64748b;margin-top:2px;">ID: ' + esc(person.id) + '</div>' +
-      '<div style="margin-top:14px;border-top:1px dashed #cbd5e1;padding-top:10px;text-align:left;font-size:11px;color:#334155;">' +
-        '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Province:</span><b>' + esc(person.province || '—') + '</b></div>' +
-        '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Unit:</span><b>' + esc(person.unit || '—') + '</b></div>' +
-        '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Area:</span><b>' + esc(person.area || '—') + '</b></div>' +
-        (person.phone ? '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">Phone:</span><b>' + esc(person.phone) + '</b></div>' : '') +
-        (person.cnic ? '<div style="display:flex;justify-content:space-between;padding:3px 0;"><span style="color:#64748b;">CNIC:</span><b>' + esc(person.cnic) + '</b></div>' : '') +
-      '</div>' +
-    '</div>' +
-    '<div style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:8px 12px;text-align:center;font-size:9px;color:#64748b;">' +
-      'If found, please return to SUIKHAL-QUMI-ITTIHAD<br><b style="color:#334155;">📞 03463997211</b>' +
-    '</div>';
-  openModal('idCardModal');
-}
-
-function downloadIDCardImage() {
-  const el = $('idCardCapture');
-  if (!el || typeof html2canvas === 'undefined') { toast('Unable to generate image', 'error'); return; }
-  toast('Generating ID Card...', 'info');
-  html2canvas(el, { scale: 3, backgroundColor: '#ffffff', useCORS: true, allowTaint: true, logging: false })
-    .then(canvas => new Promise(resolve => canvas.toBlob(resolve, 'image/png', 1.0)))
-    .then(blob => {
-      downloadBlob(blob, currentIDCardName + '.png');
-      toast('✅ ID Card downloaded!', 'success');
-    })
-    .catch(err => { console.error(err); toast('ID Card download failed', 'error'); });
-}
-
-function printIDCard() {
-  const el = $('idCardCapture'); if (!el) return;
-  const w = window.open('', '_blank', 'width=420,height=600');
-  if (!w) { toast('Allow pop-ups to print', 'error'); return; }
-  w.document.write('<!DOCTYPE html><html><head><title>' + esc(currentIDCardName) + '</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#fff;display:flex;justify-content:center;padding:24px}</style></head><body><div style="width:320px;border:1px solid #cbd5e1;border-radius:16px;overflow:hidden;">' + el.innerHTML + '</div></body></html>');
-  w.document.close();
-  setTimeout(() => { w.focus(); w.print(); }, 300);
-}
-
-/* PENDING FEES BULK WHATSAPP REMINDER */
-function buildMonthReminderMessage(memberId, month) {
-  const m = memberById(memberId); if (!m) return null;
-  const paid = memberReceived(m.id, month);
-  const fee = Number(m.fee) || 0;
-  const pending = Math.max(0, fee - paid);
-  return 'Assalam-o-Alaikum ' + m.name + ',\n\n' +
-    'SUIKHAL-QUMI-ITTIHAD — Payment Reminder\n\n' +
-    '📅 Month: ' + monthLabel(month) + '\n' +
-    '💰 Monthly Fee: ' + money(fee) + '\n' +
-    '✅ Paid: ' + money(paid) + '\n' +
-    '⚠️ Pending: ' + money(pending) + '\n\n' +
-    'Barah-e-karam apni monthly fee jald ada karein.\n\n' +
-    'JazakAllah,\nSUIKHAL-QUMI-ITTIHAD\n📞 03463997211';
-}
-
-function sendMonthPaymentReminder(memberId, month) {
-  const m = memberById(memberId); if (!m) return;
-  if (!m.phone) { toast('Is member ka phone number saved nahi hai', 'error'); return; }
-  const msg = buildMonthReminderMessage(memberId, month); if (!msg) return;
-  const cleanPhone = m.phone.replace(/[^0-9]/g, '');
-  const phone = cleanPhone.startsWith('92') ? cleanPhone : '92' + cleanPhone.replace(/^0+/, '');
-  window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(msg), '_blank');
-  toast('WhatsApp opened for ' + m.name, 'success');
-}
-
-function openBulkReminders() {
-  const mo = ($('ledgerMonth')?.value) || currentMonthStr();
-  const pendingList = db.members.map(m => {
-    const fee = Number(m.fee) || 0;
-    const paid = memberReceived(m.id, mo);
-    const balance = Math.max(0, fee - paid);
-    return { ...m, fee, paid, balance };
-  }).filter(m => m.balance > 0);
-
-  const sub = $('bulkReminderSubtitle');
-  if (sub) sub.textContent = monthLabel(mo) + ' • ' + pendingList.length + ' member(s) pending';
-
-  const container = $('bulkReminderList');
-  if (!container) return;
-  if (!pendingList.length) {
-    container.innerHTML = '<div class="text-center py-8 text-sm text-emerald-600 font-bold">🎉 Is mahine sab members ki fee paid hai!</div>';
-  } else {
-    container.innerHTML = pendingList.map(m => {
-      const hasPhone = Boolean((m.phone || '').trim());
-      return '<div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">' +
-        '<div class="min-w-0">' +
-          '<div class="text-sm font-bold truncate">' + esc(m.name) + '</div>' +
-          '<div class="text-[11px] text-slate-500">' + esc(m.phone || 'No phone') + ' • Pending: <span class="text-rose-600 font-bold">' + money(m.balance) + '</span></div>' +
-        '</div>' +
-        (hasPhone
-          ? '<button onclick="sendMonthPaymentReminder('' + esc(m.id) + '', '' + esc(mo) + '')" class="px-3 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-lg flex-shrink-0">Send</button>'
-          : '<span class="px-2 py-1 bg-slate-200 dark:bg-slate-700 text-slate-500 text-[10px] font-bold rounded-lg flex-shrink-0">No #</span>') +
-      '</div>';
-    }).join('');
-  }
-  openModal('bulkReminderModal');
-}
-
-function copyAllPendingSummary() {
-  const mo = ($('ledgerMonth')?.value) || currentMonthStr();
-  const pendingList = db.members.map(m => {
-    const fee = Number(m.fee) || 0;
-    const paid = memberReceived(m.id, mo);
-    const balance = Math.max(0, fee - paid);
-    return { ...m, fee, paid, balance };
-  }).filter(m => m.balance > 0);
-  if (!pendingList.length) { toast('No pending members', 'info'); return; }
-  const totalPending = pendingList.reduce((s, m) => s + m.balance, 0);
-  const lines = ['SUIKHAL-QUMI-ITTIHAD — Pending Fees (' + monthLabel(mo) + ')', ''];
-  pendingList.forEach((m, i) => {
-    lines.push((i + 1) + '. ' + m.name + (m.phone ? ' (' + m.phone + ')' : '') + ' — Pending: ' + money(m.balance));
-  });
-  lines.push('', 'Total Pending: ' + money(totalPending));
-  const text = lines.join('
-');
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => toast('Pending list copied!', 'success')).catch(() => fallbackCopyText(text));
-  } else { fallbackCopyText(text); }
-}
-
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startup);
 else startup();
 
@@ -2002,4 +1799,3 @@ if ('serviceWorker' in navigator) {
 
 </body>
 </html>
-
